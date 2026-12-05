@@ -1,0 +1,74 @@
+# common/tests/ref: byte copies of files of earlier nnx-tfm versions that some tests compare against.
+# Never edit them, not even a comment: the tests compare against these exact bytes, and pin the sha256 of some of them.
+# The public repository has no history before 1.7.0; these copies are what the tests read.
+# label = the folder under common/tests/ref (1.4.0-metal: the last 1.4.0 state of the Metal transformer work, before 1.5.0);
+# path = the file's path in that version's tree; bytes, sha256 = of the copy; pinned = the test that pins this sha256
+# ("-": none); used_by = the test that reads the file. 1.4.0-metal/cases.sha256.tsv: path and sha256 of the 749 T1 case
+# files of that version (T18 compares their hashes, information only).
+label	path	bytes	sha256	pinned	used_by
+1.2.0	tfm/js/tfm.js	109737	fc106f50d5bdd35026c64fcae30a936185fa2f3c1a590374c368abd4ea614d63	infer/tests/t12_mlp.js	infer/tests/t12_mlp.js
+1.3.0	exp/c/crexp.h	40020	0a197ae0902c22d6632be83e6e292bb1802b467a83f24ba7a51dcc79ec4f7b3c	-	common/tests/t14_qsilu.js
+1.3.0	exp/js/crexp.js	16984	66720d8afdeabd3cd0742c167dbf465793301057664d1a9d2dcf501f23ed14f9	-	common/tests/t14_qsilu.js
+1.3.0	rsilu/c/qsilu.h	10030	67c2fdd2db8bf86c2f1886f7aa624052a559b22a901d00a7ad455077faea2ccb	-	common/tests/t14_qsilu.js
+1.3.0	rsilu/c/rsilu.h	15120	eea72d99d77bf2c89d3d7f6261be7cb3fa9dc6083fe9330d809a856593314a0c	-	common/tests/t14_qsilu.js
+1.3.0	rsilu/coeffs.json	3806	fa9509efc653b292b29417d00796ca543a87bc7fb590abec88d74cbc782ed2b1	-	common/tests/t14_qsilu.js
+1.3.0	rsilu/js/qsilu.js	4646	4e61602da8d66fb9c884a20cbe502c18d9469d256a44b966777ec8f555813e34	-	common/tests/t14_qsilu.js
+1.3.0	rsilu/js/rsilu.js	5317	488da336cfd1aa31ce4b40ac1d8d5d484159e420e8b062e7c08f8174551dbbd4	-	common/tests/t14_qsilu.js
+1.3.0	rsilu/qsilu.json	3216	e1969ab0c126933f8792a1de933f15a51205681e4fda48bb2b66bca0a5d5c85c	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_fwd.c	93374	144925f0aec2e076197a5329a3555e04b8cb1775d968d3c5c907d43aaec4fdf6	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_golden.h	39908	267f1c2571168464b0652cfc2889931a2dc4e0d953d466fb474732658ee71908	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_internal.h	17936	227f898da1c0784e11245aee1b994fd0e3ffc83dc355d9a5c1e28ade111c7533	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_json.c	19819	08d4b110a86accb477328383c027fcb3980fd7104b925c96ac5b1152e9c881ae	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_load.c	32228	cc9ceb9e9cda0dba1fe80a7a939eda5709f3a1aa068a4e2b3fdf0f04ff825572	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_probe.h	259053	4e7bcd08d106f560c706c07fe422b2a0f9ab37322a7d9c6a7c6e58c45a89f732	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_schema.h	26454	1f8f43457f3d24e3918b8de2a0b7ceb7aa93e2bdec58c5bffbaf85b1a2e72814	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_selftest.c	4205	d507fff487a6e8172b2e60a9ed3e5a0f01be77fc55d961a42d7901f73be5d16c	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_spec.c	33189	4b6f6a7ae8249c9a1c6ec046163f9391ba49b0ee3dc8ff6c2e3f3967fdc7348f	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_tfm.h	11201	f2337e9efed121d829dd2e002454d0f42b17795dc6b0d692ee5cac0822ea5209	-	common/tests/t14_qsilu.js
+1.3.0	tfm/c/nnx_util.c	4624	158db7b0ca892b10380e51995ef028654a4228e3aa67e8932e9be499b1e31099	-	common/tests/t14_qsilu.js
+1.3.0	tfm/js/sha256.js	5041	b874b81e8f62756f404680c60bd263b10c29a648d2bd86209c10ac848bc42fa6	-	common/tests/t14_qsilu.js
+1.3.0	tfm/js/tfm.js	118520	7e4cf013fd6d5e20c5f2e8ba4e65be0ee538d55e469b7f3facd12ce3486c1c17	common/tests/t14_qsilu.js	common/tests/t14_qsilu.js
+1.3.0	tfm/python/nnx_tfm/__init__.py	1135	14c777371b93ef48a8a16324edc553ac65407e2667acff894b1d35001488b46c	-	common/tests/t14_qsilu.js
+1.3.0	tfm/python/nnx_tfm/io.py	15412	d176d00345d014022416e5a9d58f051f33ca1e9b0c9c90112febd58e6729b8e1	-	common/tests/t14_qsilu.js
+1.3.0	tfm/python/nnx_tfm/spec.py	20866	699f1d728ed1a720abb5205fb63509d21902a6fbd5edb2186bdd956ab71d19f7	-	common/tests/t14_qsilu.js
+1.3.0	tfm/spec/golden/golden.json	47483	3d6b35797178c654502033a5297ffae2133c1ebdaad0511899f9ad4683207a47	common/tests/t14_qsilu.js	common/tests/t14_qsilu.js
+1.3.0	tfm/spec/schema.json	6126	8f0735244818506fdc353abe833a48571fbdd009cdf0e788c7d2d6e92d2db9f3	-	common/tests/t14_qsilu.js
+1.3.0	tfm/tests/c/build.sh	7336	ff09fb7e6572031f6651df8c1c29382b1536082825c6a71b54b2131565a307ae	-	common/tests/t14_qsilu.js
+1.3.0	tfm/tests/c/nnx_test.c	35046	6875e6c5814ecff623c19a51c43b98fc0ceadb0b5daec0f869125dd8cb25d87e	-	common/tests/t14_qsilu.js
+1.4.0-metal	tfm/c/nnx_golden.h	42338	e30868f78df1b6388c10368b92df465afeba907ce2f1957b6b1d7eb06966aee6	common/tests/t18_rmsnorm.js	common/tests/t18_rmsnorm.js
+1.4.0-metal	tfm/c/nnx_probe.h	262107	07160f24f80dd1d6dd9ba4879169646ad152264c6827fdc31ba6f88da2f737fe	common/tests/t18_rmsnorm.js	common/tests/t18_rmsnorm.js
+1.4.0-metal	tfm/js/tfm.js	123550	99f667bd3afbf0fbe5d6291ed778ec9a917960485db8ddb04c8def586c405198	common/tests/t18_rmsnorm.js	common/tests/t18_rmsnorm.js
+1.4.0-metal	tfm/python/nnx_tfm/model.py	36786	2a0d59a9f957ca02982d96fb0700fb5caf5fde3b35a941019b80cad82819bdd3	train/tests/t15_metal_fwd.py	train/tests/t15_metal_fwd.py
+1.4.0-metal	tfm/spec/golden/golden.json	50056	b11a03963efe4031e5323056e82ce78e680347232588768cfac7390ca5412770	common/tests/t18_rmsnorm.js	common/tests/t18_rmsnorm.js
+1.4.0-metal	tfm/tests/cases/index.json	80562	bf703ffa1f718fd22b3bedb8daba3b592bb96ed39e2cb1c6adc79d20f33a84cd	common/tests/t18_rmsnorm.js	common/tests/t18_rmsnorm.js
+1.5.1	common/rsilu/c/qsilu.h	10030	67c2fdd2db8bf86c2f1886f7aa624052a559b22a901d00a7ad455077faea2ccb	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/c/rsilu.h	15120	eea72d99d77bf2c89d3d7f6261be7cb3fa9dc6083fe9330d809a856593314a0c	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/coeffs.json	3806	fa9509efc653b292b29417d00796ca543a87bc7fb590abec88d74cbc782ed2b1	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/js/qsilu.js	4642	92d7c4f235a219a18d03755593869523d07d0e5b5d2d47c28ff05e3caa45d4c5	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/js/rsilu.js	5317	488da336cfd1aa31ce4b40ac1d8d5d484159e420e8b062e7c08f8174551dbbd4	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/python/qsilu.py	27824	92d069862be0eaf6ff7586b805a227b80143c07eea6f65a74c600d3959f5c6f1	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/python/rsilu.py	27731	454c7cb05c589bc48a45383be877fac656723ebe16bd569691bfaa31daf8ee3e	-	common/tests/t21_tanh.js
+1.5.1	common/rsilu/qsilu.json	3216	e1969ab0c126933f8792a1de933f15a51205681e4fda48bb2b66bca0a5d5c85c	-	common/tests/t21_tanh.js
+1.5.1	common/spec/golden/golden.json	68484	e586f409327fd58a31c63f48ecdff03a769dfdf9a359ad59a4d664e016e61353	common/tests/t21_tanh.js	common/tests/t21_tanh.js
+1.5.1	common/spec/schema.json	6475	180c2966c12e3784cea26b1c04da8e13fb63aea08bdbfa83c82316499a2de5b7	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_fwd.c	111720	adc5111c34fcbf220bd8b88dbf8f02fb2a674dd302533164b7a3125069ccb3f8	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_golden.h	57629	e0107159812421b825f3cc3721181919722a3e96776e225b614b90a7173fbd5e	common/tests/t21_tanh.js	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_internal.h	19386	bb113f334267b6a43dd03b72b8983557fd3354b3d64716da22aa70af48d12855	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_json.c	19819	08d4b110a86accb477328383c027fcb3980fd7104b925c96ac5b1152e9c881ae	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_load.c	32947	545198cd073b7cbdf9ae5ed6bf7d241ce64f6b0d1831d08a918d36a5a7be1f34	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_probe.h	323559	ece780100a28116a584a7d32491fe72f68813e95178c4a9ed223ab5644525031	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_schema.h	26817	400ff4a51de810149d615204551f1012cb308cf699602e55cf6030ff3311a35c	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_selftest.c	4212	2e04e5c314dfa3e44f38fd80fb727d370fc6f68c347611c6c3ec9d85b1e10144	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_spec.c	34624	f696abdcfe8c4719813f3617d6a2992054932626a5445fc97ab83a784e052334	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_tfm.h	11718	649498fdc1d4427b4bfca45b9e3e7ee6900544b211fd4b9b3dc4937128e6b9ff	-	common/tests/t21_tanh.js
+1.5.1	infer/c/nnx_util.c	4624	158db7b0ca892b10380e51995ef028654a4228e3aa67e8932e9be499b1e31099	-	common/tests/t21_tanh.js
+1.5.1	infer/exp/c/crexp.h	40020	0a197ae0902c22d6632be83e6e292bb1802b467a83f24ba7a51dcc79ec4f7b3c	-	common/tests/t21_tanh.js
+1.5.1	infer/exp/js/crexp.js	16984	66720d8afdeabd3cd0742c167dbf465793301057664d1a9d2dcf501f23ed14f9	-	common/tests/t21_tanh.js
+1.5.1	infer/js/sha256.js	5041	b874b81e8f62756f404680c60bd263b10c29a648d2bd86209c10ac848bc42fa6	-	common/tests/t21_tanh.js
+1.5.1	infer/js/tfm.js	139642	885c0e78c04de5426a1de29b622b585cdf73d109cc13938a5c92da1f3c747fba	common/tests/t21_tanh.js	common/tests/t21_tanh.js
+1.5.1	infer/tests/c/build.sh	7541	6529694e637cae090cf7add8ae42984f8fe2696be31b1142db7231324fb5a454	-	common/tests/t21_tanh.js
+1.5.1	infer/tests/c/nnx_test.c	40257	588dc253ec49e87eb864f8e106fae7dfd330582d2d8f1481690703be686e619b	-	common/tests/t21_tanh.js
+1.5.1	train/python/nnx_tfm/__init__.py	1722	3a3881b94efd8048d60390f539648da320d179fe29063a61609a0e9428d80920	-	common/tests/t21_tanh.js
+1.5.1	train/python/nnx_tfm/io.py	15607	9c5a6a09e310c81c0c6720d8c6988dafaff8f4fa6b2713af57c65c59765bdf0b	-	common/tests/t21_tanh.js
+1.5.1	train/python/nnx_tfm/model.py	55723	b60481ca537a2d8d5502848bad19d12edf6dd98b3ec95c797cefc0cb44197525	-	common/tests/t21_tanh.js
+1.5.1	train/python/nnx_tfm/spec.py	22698	5eb284a6d60ba8eafae8727a1416dc22d88af05fdd4ff0bc333cd303a95cb2fa	-	common/tests/t21_tanh.js

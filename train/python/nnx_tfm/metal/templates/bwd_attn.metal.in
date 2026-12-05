@@ -1,0 +1,312 @@
+// G2 bwd_attn (fast path, DESIGN-metal.md §5.1, §4.3): the backward of the ctx-full attention with candidates -> dqkv [N, 3E].
+// One threadgroup = @P@_S samples x @P@_HG heads (grid x = sample group, y = head group); @P@_LANES lanes per (sample, row, head)
+// (lane l holds the elements i * lanes + l, i < @P@_DHL; dot products summed with a fixed simd_shuffle_xor butterfly).
+// Thread (s, r, hd): r < C is context row r, r >= C candidate r - C of sample s.
+//   phase 0  every query thread: D = sum_e dO * O (registers)
+//   phase A  every query thread scans the keys it sees (the context keys, staged in threadgroup memory; a candidate also its own
+//            key, read from device memory): P = exp(s - lse), dS = P (dO . v - D), dQ += dS k; a candidate writes the dK, dV of
+//            its own key (only it sees that key): dK = scale dS q, dV = P dO.
+//   phase B  the queries' q, dO, lse, D are staged (stage per_phase: over the context K / V area after a barrier; all: in their
+//            own area); every context-key thread scans every query that sees its key (the C context queries, then this sample's
+//            candidates, in that order): dV += P dO, dK += dS q.
+// RENORM (bwd_attn.renorm): P = exp(s - lse) / Z with Z = sum_j exp(s_j - lse) over the keys the query sees (accumulated in
+// phase A, 1 / Z staged for phase B): cancels the float32 rounding of the stored lse (an absolute error of ulp(lse) / 2 in the
+// exponent, ~5e-4 relative in every P at |lse| ~ 1e4) and any score-order difference common to a row; without it P = exp(s - lse).
+// DSUMP (bwd_attn.dsum = p): D = sum_j P_j (dO . v_j) over the keys the query sees, from a first pass over them (the same
+// P as the dS pass, so sum_j dS_j = 0 up to rounding, like autograd's softmax backward); dsum = o: D = dO . O (§5.1, one pass;
+// O is the forward's, so a forward whose scores were summed in another order leaves D inconsistent with this P).
+// Long sums (over the keys in phase A, over the queries in phase B, Z and D) are two-level: a partial of @P@_SB terms, then
+// added to the total (bwd_attn.sum_block; with SB >= the number of terms this is the plain sequential sum, bit for bit).
+// Fixed loop orders, no atomics. kv_only (rp[NNX_RP_KV] != 0, §4.6): only candidate queries exist (lse, o, dO rows b * K + j);
+// phase B scans the candidates only; the context rows' dq columns are written 0.
+// Mutations (debug.mutation): MUT_BWD_NO_D (dS = P dO . v), MUT_NO_CAND_Q (phase B skips the candidate queries),
+// MUT_NO_SELF_DK (a candidate's own-key dK written 0).
+kernel void @K@(
+    device const float* qkv [[buffer(@B@)]],
+    device const float* lse [[buffer(@B@)]],
+    device const float* o [[buffer(@B@)]],
+    device const float* dout [[buffer(@B@)]],
+    device float* dqkv [[buffer(@B@)]],
+    constant long* rp [[buffer(@B@)]],
+    uint2 tgp [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]])
+{
+  threadgroup float ph[@P@_S * @P@_PHS];
+  const long B = rp[NNX_RP_B], C = rp[NNX_RP_C], K = rp[NNX_RP_K];
+  const bool kvo = rp[NNX_RP_KV] != 0;
+  const long n = C + K;
+
+  // ---- stage the context K and V of these samples and heads (rows >= C, samples >= B, heads >= H: 0)
+  for (uint e = tid; e < @P@_S * @P@_CP * @P@_HG * NNX_DH; e += @P@_NTHR) {
+    const uint dd = e % NNX_DH;
+    const uint t1 = e / NNX_DH;
+    const uint h2 = t1 % @P@_HG;
+    const uint t2 = t1 / @P@_HG;
+    const uint t = t2 % @P@_CP;
+    const uint s2 = t2 / @P@_CP;
+    const long b2 = long(tgp.x) * @P@_S + s2;
+    const uint hg = tgp.y * @P@_HG + h2;
+    float kk = 0.0f, vv = 0.0f;
+    if (b2 < B && long(t) < C && hg < NNX_H) {
+      const long base = (b2 * C + t) * NNX_NQKV + NNX_E + hg * NNX_DH + dd;
+      kk = qkv[base];
+      vv = qkv[base + NNX_E];
+    }
+    const uint ti = s2 * @P@_PHS + (t * @P@_HG + h2) * NNX_DH + dd;
+    ph[ti] = kk;
+    ph[ti + @P@_CP * @P@_HG * NNX_DH] = vv;
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+
+  const uint lane = tid % @P@_LANES;
+  const uint u1 = tid / @P@_LANES;
+  const uint hd = u1 % @P@_HG;
+  const uint u2 = u1 / @P@_HG;
+  const uint r = u2 % @P@_NP;
+  const uint s = u2 / @P@_NP;
+  const long b = long(tgp.x) * @P@_S + s;
+  const uint head = tgp.y * @P@_HG + hd;
+  const bool valid = b < B && long(r) < n && head < NNX_H;
+  const bool cand = long(r) >= C;
+  const bool qact = valid && (cand || !kvo);        // this thread has a query (phase A)
+  const bool kact = valid && !cand;                 // this thread is a context key (phase B)
+  const long row = cand ? B * C + b * K + (long(r) - C) : b * C + long(r);
+  const long orow = kvo ? b * K + (long(r) - C) : row;
+  threadgroup float* sp = ph + s * @P@_PHS;
+  threadgroup const float* kb = sp + hd * NNX_DH;
+  threadgroup const float* vb = kb + @P@_CP * @P@_HG * NNX_DH;
+  device float* dq_out = dqkv + row * NNX_NQKV + head * NNX_DH;
+
+  float q[@P@_DHL], g[@P@_DHL], acc[@P@_DHL];
+  float lv = 0.0f, dv0 = 0.0f, rz = 1.0f;
+  if (qact) {
+    float dsum = 0.0f;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      q[i] = (e < NNX_DH) ? qkv[row * NNX_NQKV + head * NNX_DH + e] : 0.0f;
+      g[i] = (e < NNX_DH) ? dout[orow * NNX_E + head * NNX_DH + e] : 0.0f;
+      const float oe = (e < NNX_DH) ? o[orow * NNX_E + head * NNX_DH + e] : 0.0f;
+      dsum += g[i] * oe;
+      acc[i] = 0.0f;
+    }
+    for (uint off = @P@_LANES / 2; off > 0; off /= 2) { dsum += simd_shuffle_xor(dsum, ushort(off)); }
+    dv0 = dsum;
+    lv = lse[orow * NNX_H + head];
+    float zs = 0.0f, p_s = 0.0f, ds_s = 0.0f;
+//@if DSUMP
+    {
+      // ---- first pass: Z and sum_j e_j (dO . v_j) -> the D of this P
+      float dc = 0.0f, zb = 0.0f, dcb = 0.0f;
+      uint cnt = 0;
+      for (long j = 0; j < C + (cand ? 1 : 0); ++j) {
+        const bool self = j == C;
+        threadgroup const float* kj = kb + j * (@P@_HG * NNX_DH);
+        threadgroup const float* vj = vb + j * (@P@_HG * NNX_DH);
+        device const float* ks = qkv + row * NNX_NQKV + NNX_E + head * NNX_DH;
+        float sd = 0.0f, pd = 0.0f;
+        for (uint i = 0; i < @P@_DHL; ++i) {
+          const uint e = i * @P@_LANES + lane;
+          if (e < NNX_DH) {
+            sd += q[i] * (self ? ks[e] : kj[e]);
+            pd += g[i] * (self ? ks[NNX_E + e] : vj[e]);
+          }
+        }
+        for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+          sd += simd_shuffle_xor(sd, ushort(off));
+          pd += simd_shuffle_xor(pd, ushort(off));
+        }
+        const float p = precise::exp(sd * NNX_SCALE - lv);
+        zb += p;
+        dcb += p * pd;
+        if (++cnt == @P@_SB) { zs += zb; dc += dcb; zb = 0.0f; dcb = 0.0f; cnt = 0; }
+      }
+      zs += zb;
+      dc += dcb;
+//@if RENORM
+      dv0 = dc * (1.0f / zs);
+//@else
+      dv0 = dc;
+//@endif
+      zs = 0.0f;
+    }
+//@endif
+    // ---- phase A: dQ over the context keys (unnormalised: e = exp(s - lse); the 1 / Z factor is applied at the end)
+    float accb[@P@_DHL];
+    for (uint i = 0; i < @P@_DHL; ++i) { accb[i] = 0.0f; }
+    float zb = 0.0f;
+    uint cnt = 0;
+    for (long j = 0; j < C; ++j) {
+      threadgroup const float* kj = kb + j * (@P@_HG * NNX_DH);
+      threadgroup const float* vj = vb + j * (@P@_HG * NNX_DH);
+      float sd = 0.0f, pd = 0.0f;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) { sd += q[i] * kj[e]; pd += g[i] * vj[e]; }
+      }
+      for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+        sd += simd_shuffle_xor(sd, ushort(off));
+        pd += simd_shuffle_xor(pd, ushort(off));
+      }
+      const float p = precise::exp(sd * NNX_SCALE - lv);
+//@if MUT_BWD_NO_D
+      const float ds = p * pd;
+//@else
+      const float ds = p * (pd - dv0);
+//@endif
+      zb += p;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) { accb[i] += ds * kj[e]; }
+      }
+      if (++cnt == @P@_SB) {
+        zs += zb;
+        zb = 0.0f;
+        for (uint i = 0; i < @P@_DHL; ++i) { acc[i] += accb[i]; accb[i] = 0.0f; }
+        cnt = 0;
+      }
+    }
+    zs += zb;
+    for (uint i = 0; i < @P@_DHL; ++i) { acc[i] += accb[i]; }
+    if (cand) {
+      // the candidate's own key: dQ term, and the whole dK, dV of that key
+      device const float* ks = qkv + row * NNX_NQKV + NNX_E + head * NNX_DH;
+      device const float* vs = ks + NNX_E;
+      float sd = 0.0f, pd = 0.0f;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) { sd += q[i] * ks[e]; pd += g[i] * vs[e]; }
+      }
+      for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+        sd += simd_shuffle_xor(sd, ushort(off));
+        pd += simd_shuffle_xor(pd, ushort(off));
+      }
+      p_s = precise::exp(sd * NNX_SCALE - lv);
+//@if MUT_BWD_NO_D
+      ds_s = p_s * pd;
+//@else
+      ds_s = p_s * (pd - dv0);
+//@endif
+      zs += p_s;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) { acc[i] += ds_s * ks[e]; }
+      }
+    }
+//@if RENORM
+    rz = 1.0f / zs;
+//@endif
+    if (cand) {
+      const float pn = p_s * rz, dsn = ds_s * rz;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) {
+//@if MUT_NO_SELF_DK
+          dq_out[NNX_E + e] = 0.0f;
+//@else
+          dq_out[NNX_E + e] = NNX_SCALE * (dsn * q[i]);
+//@endif
+          dq_out[NNX_E + NNX_E + e] = pn * g[i];
+        }
+      }
+    }
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) { dq_out[e] = NNX_SCALE * (acc[i] * rz); }
+    }
+  } else if (valid) {
+    // kv_only context row: no query, dq columns 0
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) { dq_out[e] = 0.0f; }
+    }
+  }
+
+  // ---- this thread's key (context rows) into registers, before the K / V area may be overwritten
+  float kr[@P@_DHL], vr[@P@_DHL];
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+    kr[i] = (kact && e < NNX_DH) ? kb[r * (@P@_HG * NNX_DH) + e] : 0.0f;
+    vr[i] = (kact && e < NNX_DH) ? vb[r * (@P@_HG * NNX_DH) + e] : 0.0f;
+  }
+//@if !ALL
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+//@endif
+  // ---- stage the queries: q, dO [NP][HG][DH], lse, D (, 1 / Z) [NP][HG] of each sample
+  threadgroup float* qs = sp + @P@_PHB;
+  threadgroup float* gs = qs + @P@_NP * @P@_HG * NNX_DH;
+  threadgroup float* ls = gs + @P@_NP * @P@_HG * NNX_DH;
+  threadgroup float* ds_ = ls + @P@_NP * @P@_HG;
+//@if RENORM
+  threadgroup float* rzs = ds_ + @P@_NP * @P@_HG;
+//@endif
+  if (qact) {
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) {
+        qs[(r * @P@_HG + hd) * NNX_DH + e] = q[i];
+        gs[(r * @P@_HG + hd) * NNX_DH + e] = g[i];
+      }
+    }
+    if (lane == 0) {
+      ls[r * @P@_HG + hd] = lv;
+      ds_[r * @P@_HG + hd] = dv0;
+//@if RENORM
+      rzs[r * @P@_HG + hd] = rz;
+//@endif
+    }
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+  if (!kact) { return; }
+
+  // ---- phase B: dK, dV of context key r over the queries that see it
+  float dk[@P@_DHL], dvv[@P@_DHL], dkb[@P@_DHL], dvb[@P@_DHL];
+  for (uint i = 0; i < @P@_DHL; ++i) { dk[i] = 0.0f; dvv[i] = 0.0f; dkb[i] = 0.0f; dvb[i] = 0.0f; }
+  uint cntb = 0;
+//@if MUT_NO_CAND_Q
+  const long iend = C;
+//@else
+  const long iend = n;
+//@endif
+  for (long qi = kvo ? C : 0; qi < iend; ++qi) {
+    threadgroup const float* qq = qs + (qi * @P@_HG + hd) * NNX_DH;
+    threadgroup const float* gg = gs + (qi * @P@_HG + hd) * NNX_DH;
+    float sd = 0.0f, pd = 0.0f;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) { sd += qq[e] * kr[i]; pd += gg[e] * vr[i]; }
+    }
+    for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+      sd += simd_shuffle_xor(sd, ushort(off));
+      pd += simd_shuffle_xor(pd, ushort(off));
+    }
+//@if RENORM
+    const float p = precise::exp(sd * NNX_SCALE - ls[qi * @P@_HG + hd]) * rzs[qi * @P@_HG + hd];
+//@else
+    const float p = precise::exp(sd * NNX_SCALE - ls[qi * @P@_HG + hd]);
+//@endif
+//@if MUT_BWD_NO_D
+    const float dsv = p * pd;
+//@else
+    const float dsv = p * (pd - ds_[qi * @P@_HG + hd]);
+//@endif
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) {
+        dvb[i] += p * gg[e];
+        dkb[i] += dsv * qq[e];
+      }
+    }
+    if (++cntb == @P@_SB) {
+      for (uint i = 0; i < @P@_DHL; ++i) { dk[i] += dkb[i]; dvv[i] += dvb[i]; dkb[i] = 0.0f; dvb[i] = 0.0f; }
+      cntb = 0;
+    }
+  }
+  for (uint i = 0; i < @P@_DHL; ++i) { dk[i] += dkb[i]; dvv[i] += dvb[i]; }
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+    if (e < NNX_DH) {
+      dq_out[NNX_E + e] = NNX_SCALE * dk[i];
+      dq_out[NNX_E + NNX_E + e] = dvv[i];
+    }
+  }
+}

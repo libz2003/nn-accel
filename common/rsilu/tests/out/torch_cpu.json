@@ -1,0 +1,255 @@
+{
+ "gradcheck_eager": {
+  "passed": true,
+  "rsilu": true,
+  "rswiglu": true,
+  "rswiglu_ab": true,
+  "gradgradcheck_rsilu_informative": "ok"
+ },
+ "gradcheck_naive": {
+  "passed": true,
+  "rsilu": true,
+  "rswiglu": true,
+  "rswiglu_ab": true,
+  "gradgradcheck_rsilu_informative": "ok"
+ },
+ "forward_f64_eager_eq_naive_bitwise": {
+  "passed": true
+ },
+ "forward_f64_eager_eq_numpy_ref_bitwise": {
+  "passed": true,
+  "note": "incl. +-0, denormals, +-1e300, +-inf, nan, 1e6 guard"
+ },
+ "backward_f64_eager_eq_numpy_ref_deriv_bitwise": {
+  "passed": true
+ },
+ "backward_f64_eager_vs_naive_nonzero_x": {
+  "passed": true,
+  "max_abs_diff": 2.220446049250313e-16,
+  "max_rel_diff": 1.0
+ },
+ "backward_at_zero": {
+  "passed": true,
+  "eager_at_0": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "naive_at_0": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   "+0",
+   "-0"
+  ],
+  "note": "both give the true 1/2 (naive: t = where(x < 0, -x, x) + 0.0 has autograd slope 1 at 0)"
+ },
+ "float32_eager_vs_f64_ref": {
+  "passed": true,
+  "max_rel_err_value": 4.1787099150070374e-07,
+  "max_abs_err_deriv": 1.1585881809494936e-07,
+  "note": "relative to max(|y|, 1e-2)"
+ },
+ "float32_naive_vs_f64_ref": {
+  "passed": true,
+  "max_rel_err_value": 4.1787099150070374e-07,
+  "max_abs_err_deriv": 1.3779823559989524e-07,
+  "note": "relative to max(|y|, 1e-2)"
+ },
+ "float32_eager_eq_naive_forward_bitwise": {
+  "passed": true
+ },
+ "float32_forward_eq_canonical_f32_bitwise": {
+  "passed": true,
+  "eager": true,
+  "naive": true,
+  "eager_backward_eq_rsilu_ref_deriv_f32": true,
+  "n": 255015,
+  "note": "rsilu_ref_f32 = C rsilu_f = JS rsiluF32 (tests/out/parity.json)"
+ },
+ "rswiglu_ab_grads_eager_vs_naive": {
+  "passed": true,
+  "fwd_bitwise": true,
+  "grad_a_max_abs_diff": 8.881784197001252e-16,
+  "grad_b_bitwise": true
+ },
+ "rswiglu_ab_partial_requires_grad": {
+  "passed": true,
+  "only_a": true,
+  "only_b": true
+ },
+ "rswiglu_u_eq_rswiglu_ab": {
+  "passed": true
+ },
+ "module_RSiLU": {
+  "passed": true,
+  "repr": "RSiLU(backend='eager')"
+ },
+ "module_RSwiGLUFFN": {
+  "passed": true,
+  "shape": [
+   8,
+   5,
+   16
+  ],
+  "param_grad_max_abs_diff": 2.384185791015625e-07,
+  "n_params": 1216,
+  "ff1": [
+   48,
+   16
+  ],
+  "ff2": [
+   16,
+   24
+  ]
+ },
+ "module_RSwiGLU": {
+  "passed": true
+ },
+ "non_contiguous": {
+  "passed": true,
+  "transposed": true,
+  "u_transposed": true,
+  "strided": true
+ },
+ "empty_tensors": {
+  "passed": true
+ },
+ "nan_inf": {
+  "passed": true,
+  "inputs": [
+   "nan",
+   "inf",
+   "-inf",
+   "-0.0",
+   "0.0"
+  ],
+  "eager": {
+   "y": [
+    "nan",
+    "inf",
+    "-7.064005339540168e-13",
+    "-0.0",
+    "0.0"
+   ],
+   "grad": [
+    "nan",
+    "1.0",
+    "-1.412783622145766e-18",
+    "0.5",
+    "0.5"
+   ]
+  },
+  "naive": {
+   "y": [
+    "nan",
+    "inf",
+    "-7.064005339540168e-13",
+    "-0.0",
+    "0.0"
+   ],
+   "grad": [
+    "1.0",
+    "1.0",
+    "0.0",
+    "0.5",
+    "0.5"
+   ]
+  },
+  "note": "values: nan -> nan, inf -> inf, -inf -> R(1e6) = -7.06e-13, -0 -> -0 (both backends). eager grad: nan at nan; naive grad at nan is autograd's 1 (where/clamp masks), not nan; both give 1/2 at +-0"
+ },
+ "half_dtypes_cpu": {
+  "passed": true,
+  "torch.float16_eager": {
+   "finite": true,
+   "y_eq_rounded_ref": false,
+   "grad_max_abs_diff_vs_rounded_ref": 0.000244140625,
+   "dtype_ok": true
+  },
+  "torch.float16_naive": {
+   "finite": true,
+   "y_eq_rounded_ref": false,
+   "grad_max_abs_diff_vs_rounded_ref": 3.0517578125e-05,
+   "dtype_ok": true
+  },
+  "torch.bfloat16_eager": {
+   "finite": true,
+   "y_eq_rounded_ref": true,
+   "grad_max_abs_diff_vs_rounded_ref": 0.0,
+   "dtype_ok": true
+  },
+  "torch.bfloat16_naive": {
+   "finite": true,
+   "y_eq_rounded_ref": true,
+   "grad_max_abs_diff_vs_rounded_ref": 0.0,
+   "dtype_ok": true
+  }
+ },
+ "errors": {
+  "passed": true,
+  "odd_last_dim": "ValueError: rswiglu needs an even last dim, got shape (3, 5)",
+  "metal_on_cpu": "ValueError: rsilu backend 'metal' needs MPS tensors, got cpu",
+  "bad_backend": "ValueError: unknown rsilu backend 'fast'; one of ('auto', 'metal', 'eager', 'naive')",
+  "shape_mismatch": "ValueError: rswiglu(a, b) needs a and b of the same shape, got (3,) and (4,)",
+  "int_eager": "TypeError: rsilu needs floating-point tensors, got torch.int64",
+  "int_auto": "TypeError: rsilu needs floating-point tensors, got torch.int64",
+  "int_naive": "TypeError: rsilu needs floating-point tensors, got torch.int64",
+  "bool_rswiglu": "TypeError: rsilu needs floating-point tensors, got torch.bool",
+  "int_rswiglu_ab_b": "TypeError: rsilu needs floating-point tensors, got torch.int64",
+  "backend_twice": "TypeError: rswiglu: backend given twice"
+ },
+ "rswiglu_call_forms": {
+  "passed": true,
+  "u": true,
+  "u_pos": true,
+  "u_naive_kw": true,
+  "ab": true,
+  "ab_pos": true,
+  "ab_kw": true
+ },
+ "auto_cpu_is_eager": {
+  "passed": true
+ },
+ "torch_func": {
+  "passed": true,
+  "eager": {
+   "grad_vs_ref": 0.0,
+   "jac_offdiag": 0.0,
+   "vmap_eq": true,
+   "rswiglu_ab_grad_vs_ref": 0.0,
+   "rswiglu_jac_shape": [
+    3,
+    6
+   ],
+   "ok": true
+  },
+  "naive": {
+   "grad_vs_ref": 4.163336342344337e-17,
+   "jac_offdiag": 0.0,
+   "vmap_eq": true,
+   "rswiglu_ab_grad_vs_ref": 1.1102230246251565e-16,
+   "rswiglu_jac_shape": [
+    3,
+    6
+   ],
+   "ok": true
+  },
+  "auto": {
+   "grad_vs_ref": 0.0,
+   "jac_offdiag": 0.0,
+   "vmap_eq": true,
+   "rswiglu_ab_grad_vs_ref": 0.0,
+   "rswiglu_jac_shape": [
+    3,
+    6
+   ],
+   "ok": true
+  }
+ },
+ "passed": true,
+ "torch": "2.13.0"
+}

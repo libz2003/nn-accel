@@ -1,0 +1,242 @@
+{
+ "note": "err = s + yl - e^x/2^q of the fast path (absolute, the quantity the proof bounds); E = rounding-test bound; max over the records each worker kept (its 2048 largest |err| by the C double-double reference), recomputed with mpmath",
+ "E": 1.6543612251060553e-23,
+ "search_log2": 30,
+ "runs": {},
+ "variants": {
+  "fma": {
+   "proven_bound_abs": 1.5905669578556578e-23,
+   "log2_proven_bound": -75.73480507633951,
+   "proven_bound_over_E": 0.9614387315887992,
+   "runs": {
+    "narrow": {
+     "mode": "edge",
+     "j_range": [
+      120,
+      127
+     ],
+     "r_over_RMAX": [
+      0.999,
+      1
+     ],
+     "workers": 8,
+     "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "samples": 8589934592,
+     "fast_path_samples": 8589933273,
+     "kept_records_checked": 16384,
+     "max_abs_err_over_E": 0.918412254428147,
+     "max_abs_err": 1.5193856223881635e-23,
+     "log2_max_abs_err": -75.8008581078941,
+     "argmax_x": "-0x1.4ecc579279cadp+8",
+     "err_sign_at_max": "-",
+     "count_ge_0.85E": 677048,
+     "count_ge_0.90E": 370,
+     "max_abs_c_minus_mpmath_over_E": 4.461324087934315e-09,
+     "within_bound": true,
+     "margin_bound_over_max": 0.04684876203817945
+    },
+    "wide": {
+     "mode": "edge",
+     "j_range": [
+      96,
+      127
+     ],
+     "r_over_RMAX": [
+      0.995,
+      1
+     ],
+     "workers": 2,
+     "seeds": [
+      101,
+      102
+     ],
+     "samples": 536870912,
+     "fast_path_samples": 536870822,
+     "kept_records_checked": 4096,
+     "max_abs_err_over_E": 0.8947141774320079,
+     "max_abs_err": 1.480180442696173e-23,
+     "log2_max_abs_err": -75.8385731228289,
+     "argmax_x": "-0x1.70131ed700e8fp+8",
+     "err_sign_at_max": "+",
+     "count_ge_0.85E": 2248,
+     "count_ge_0.90E": 0,
+     "max_abs_c_minus_mpmath_over_E": 3.451297692080857e-09,
+     "within_bound": true,
+     "margin_bound_over_max": 0.07457639080706535
+    },
+    "all": {
+     "mode": "all",
+     "j_range": [
+      0,
+      127
+     ],
+     "r_over_RMAX": [
+      -1,
+      1
+     ],
+     "workers": 2,
+     "seeds": [
+      201,
+      202
+     ],
+     "samples": 536870912,
+     "fast_path_samples": 536870836,
+     "kept_records_checked": 4096,
+     "max_abs_err_over_E": 0.8662006605461027,
+     "max_abs_err": 1.4330087859687248e-23,
+     "log2_max_abs_err": -75.8852987274257,
+     "argmax_x": "-0x1.65c2ec148da59p+6",
+     "err_sign_at_max": "+",
+     "count_ge_0.85E": 5,
+     "count_ge_0.90E": 0,
+     "max_abs_c_minus_mpmath_over_E": 4.126557651140672e-09,
+     "within_bound": true,
+     "margin_bound_over_max": 0.10994920158875532
+    }
+   },
+   "max_found_over_E": 0.9212420052740836,
+   "max_found_from": "pinned -0x1.6ca4e73dbbecdp+7",
+   "slack_E_minus_bound_minus_test": 0.0135612684112008,
+   "log2_max_found": -75.79641980573963,
+   "bound_above_max_found": 0.04363318876537381
+  },
+  "nofma": {
+   "proven_bound_abs": 1.5589285100516627e-23,
+   "log2_proven_bound": -75.76379141252552,
+   "proven_bound_over_E": 0.9423144633674095,
+   "runs": {
+    "narrow": {
+     "mode": "edge",
+     "j_range": [
+      120,
+      127
+     ],
+     "r_over_RMAX": [
+      0.999,
+      1
+     ],
+     "workers": 8,
+     "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ],
+     "samples": 8589934592,
+     "fast_path_samples": 8589933274,
+     "kept_records_checked": 16384,
+     "max_abs_err_over_E": 0.9031566258246337,
+     "max_abs_err": 1.4941473019618924e-23,
+     "log2_max_abs_err": -75.82502379778,
+     "argmax_x": "0x1.f25d5cfb2699ap+8",
+     "err_sign_at_max": "+",
+     "count_ge_0.85E": 267910,
+     "count_ge_0.90E": 1,
+     "max_abs_c_minus_mpmath_over_E": 4.223509875167508e-09,
+     "within_bound": true,
+     "margin_bound_over_max": 0.04335664094477787
+    },
+    "wide": {
+     "mode": "edge",
+     "j_range": [
+      96,
+      127
+     ],
+     "r_over_RMAX": [
+      0.995,
+      1
+     ],
+     "workers": 2,
+     "seeds": [
+      101,
+      102
+     ],
+     "samples": 536870912,
+     "fast_path_samples": 536870822,
+     "kept_records_checked": 4096,
+     "max_abs_err_over_E": 0.8840946338627234,
+     "max_abs_err": 1.4626118815868245e-23,
+     "log2_max_abs_err": -75.85579919543171,
+     "argmax_x": "0x1.7ffaaae08efbep+8",
+     "err_sign_at_max": "+",
+     "count_ge_0.85E": 856,
+     "count_ge_0.90E": 0,
+     "max_abs_c_minus_mpmath_over_E": 4.015963783743359e-09,
+     "within_bound": true,
+     "margin_bound_over_max": 0.06585248600629567
+    },
+    "all": {
+     "mode": "all",
+     "j_range": [
+      0,
+      127
+     ],
+     "r_over_RMAX": [
+      -1,
+      1
+     ],
+     "workers": 2,
+     "seeds": [
+      201,
+      202
+     ],
+     "samples": 536870912,
+     "fast_path_samples": 536870835,
+     "kept_records_checked": 4096,
+     "max_abs_err_over_E": 0.8538281406023673,
+     "max_abs_err": 1.4125401687169576e-23,
+     "log2_max_abs_err": -75.90605428806045,
+     "argmax_x": "0x1.446226bba941ap+9",
+     "err_sign_at_max": "-",
+     "count_ge_0.85E": 3,
+     "count_ge_0.90E": 0,
+     "max_abs_c_minus_mpmath_over_E": 3.749917487638754e-09,
+     "within_bound": true,
+     "margin_bound_over_max": 0.1036348166067893
+    }
+   },
+   "max_found_over_E": 0.9031566258246337,
+   "max_found_from": "search narrow: 0x1.f25d5cfb2699ap+8",
+   "slack_E_minus_bound_minus_test": 0.03268553663259048,
+   "log2_max_found": -75.82502379778,
+   "bound_above_max_found": 0.04335664094477787
+  }
+ },
+ "pinned": {
+  "-0x1.6ca4e73dbbecdp+7": {
+   "source": "stage-3 review, fma: 0.9212 E (review/out_errc.jsonl)",
+   "fma": 0.9212420052740836,
+   "nofma": 0.6712420052740836
+  },
+  "0x1.5bf3a6a973df2p+8": {
+   "source": "stage-3 review, no fma: 0.8998 E (review/out_errc.jsonl)",
+   "fma": -0.6998121828980383,
+   "nofma": -0.8998121828980382
+  },
+  "-0x1.4ecc579279cadp+8": {
+   "source": "this search (SEARCH_LOG2=30), fma narrow: 0.9184 E",
+   "fma": -0.918412254428147,
+   "nofma": -0.668412254428147
+  },
+  "0x1.f25d5cfb2699ap+8": {
+   "source": "this search (SEARCH_LOG2=30), no fma narrow: 0.9032 E",
+   "fma": 0.6531566258246337,
+   "nofma": 0.9031566258246337
+  }
+ },
+ "total_samples": 19327352832,
+ "passed": true
+}

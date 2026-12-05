@@ -1,0 +1,6786 @@
+[
+{
+"id": "v-kv",
+"file": "v-kv.json",
+"expect": "ok",
+"what": "canonical kv"
+},
+{
+"id": "v-pooled",
+"file": "v-pooled.json",
+"expect": "ok",
+"what": "canonical pooled"
+},
+{
+"id": "v-ctx",
+"file": "v-ctx.json",
+"expect": "ok",
+"what": "canonical ctx"
+},
+{
+"id": "v-d1",
+"file": "v-d1.json",
+"expect": "ok",
+"what": "canonical d1"
+},
+{
+"id": "v-mlp",
+"file": "v-mlp.json",
+"expect": "ok",
+"what": "canonical mlp"
+},
+{
+"id": "v-mlp0",
+"file": "v-mlp0.json",
+"expect": "ok",
+"what": "canonical mlp0"
+},
+{
+"id": "v-kv-b64",
+"file": "v-kv-b64.json",
+"expect": "ok",
+"what": "embedded base64 kv"
+},
+{
+"id": "v-mlp0-b64",
+"file": "v-mlp0-b64.json",
+"expect": "ok",
+"what": "embedded base64 mlp0"
+},
+{
+"id": "v01",
+"file": "v01.json",
+"expect": "ok",
+"what": "integers written as 4.0"
+},
+{
+"id": "v02",
+"file": "v02.json",
+"expect": "ok",
+"what": "defaults left out"
+},
+{
+"id": "v03",
+"file": "v03.json",
+"expect": "ok",
+"what": "keys in reverse order"
+},
+{
+"id": "v04",
+"file": "v04.json",
+"expect": "ok",
+"what": "eps exactly 1e-05"
+},
+{
+"id": "v05",
+"file": "v05.json",
+"expect": "ok",
+"what": "meta with unicode, big numbers, lone surrogate escape"
+},
+{
+"id": "v06",
+"file": "v06.json",
+"expect": "ok",
+"what": "nesting depth exactly 64"
+},
+{
+"id": "v07",
+"file": "v07.json",
+"expect": "ok",
+"what": "app object, empty name"
+},
+{
+"id": "v-ws",
+"file": "v-ws.json",
+"expect": "ok",
+"what": "whitespace / newlines"
+},
+{
+"id": "v-r4",
+"file": "v-r4.json",
+"expect": "ok",
+"what": "meta: 5000-digit integer (+inf as a double) and its negative"
+},
+{
+"id": "v-r5a",
+"file": "v-r5a.json",
+"expect": "ok",
+"what": "meta: integer literal -0 (the double -0)"
+},
+{
+"id": "v-r5b",
+"file": "v-r5b.json",
+"expect": "ok",
+"what": "meta / app with the keys __proto__ and constructor"
+},
+{
+"id": "v-r6",
+"file": "v-r6.json",
+"expect": "ok",
+"what": "eps = 2^-126 (the smallest allowed)"
+},
+{
+"id": "v08",
+"file": "v08.json",
+"expect": "ok",
+"what": "v-pooled with version 1.0"
+},
+{
+"id": "v09",
+"file": "v09.json",
+"expect": "ok",
+"what": "v-pooled keys in reverse order"
+},
+{
+"id": "v10",
+"file": "v10.json",
+"expect": "ok",
+"what": "v-pooled without name, with meta"
+},
+{
+"id": "v11",
+"file": "v11.json",
+"expect": "ok",
+"what": "v-ctx with version 1.0"
+},
+{
+"id": "v12",
+"file": "v12.json",
+"expect": "ok",
+"what": "v-ctx keys in reverse order"
+},
+{
+"id": "v13",
+"file": "v13.json",
+"expect": "ok",
+"what": "v-ctx without name, with meta"
+},
+{
+"id": "v14",
+"file": "v14.json",
+"expect": "ok",
+"what": "v-d1 with version 1.0"
+},
+{
+"id": "v15",
+"file": "v15.json",
+"expect": "ok",
+"what": "v-d1 keys in reverse order"
+},
+{
+"id": "v16",
+"file": "v16.json",
+"expect": "ok",
+"what": "v-d1 without name, with meta"
+},
+{
+"id": "v17",
+"file": "v17.json",
+"expect": "ok",
+"what": "v-mlp with version 1.0"
+},
+{
+"id": "v18",
+"file": "v18.json",
+"expect": "ok",
+"what": "v-mlp keys in reverse order"
+},
+{
+"id": "v19",
+"file": "v19.json",
+"expect": "ok",
+"what": "v-mlp without name, with meta"
+},
+{
+"id": "v20",
+"file": "v20.json",
+"expect": "ok",
+"what": "v-mlp0 with version 1.0"
+},
+{
+"id": "v21",
+"file": "v21.json",
+"expect": "ok",
+"what": "v-mlp0 keys in reverse order"
+},
+{
+"id": "v22",
+"file": "v22.json",
+"expect": "ok",
+"what": "v-mlp0 without name, with meta"
+},
+{
+"id": "v-x0",
+"file": "v-x0.json",
+"expect": "ok",
+"what": "H*dh != d"
+},
+{
+"id": "v-x1",
+"file": "v-x1.json",
+"expect": "ok",
+"what": "rswiglu odd hidden"
+},
+{
+"id": "v-x2",
+"file": "v-x2.json",
+"expect": "ok",
+"what": "C = 1"
+},
+{
+"id": "v-x3",
+"file": "v-x3.json",
+"expect": "ok",
+"what": "no biases"
+},
+{
+"id": "v-x4",
+"file": "v-x4.json",
+"expect": "ok",
+"what": "token without parts + both heads"
+},
+{
+"id": "v-x5",
+"file": "v-x5.json",
+"expect": "ok",
+"what": "MLP widths 1"
+},
+{
+"id": "v-x6",
+"file": "v-x6.json",
+"expect": "ok",
+"what": "3 layers, dh 1"
+},
+{
+"id": "v-x7",
+"file": "v-x7.json",
+"expect": "ok",
+"what": "input wider than read"
+},
+{
+"id": "v-x8",
+"file": "v-x8.json",
+"expect": "ok",
+"what": "swiglu default hidden, eps 0.1"
+},
+{
+"id": "s001",
+"file": "s001.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ bogusKey"
+},
+{
+"id": "s002",
+"file": "s002.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: reserved key positions @ positions"
+},
+{
+"id": "s003",
+"file": "s003.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: reserved key cache @ cache"
+},
+{
+"id": "s004",
+"file": "s004.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: wrong type @ name"
+},
+{
+"id": "s005",
+"file": "s005.json",
+"expect": "E_SCHEMA",
+"what": "kv: d: wrong type @ d"
+},
+{
+"id": "s006",
+"file": "s006.json",
+"expect": "E_SCHEMA",
+"what": "kv: d: missing @ d"
+},
+{
+"id": "s007",
+"file": "s007.json",
+"expect": "E_SCHEMA",
+"what": "kv: d: 64.5 @ d"
+},
+{
+"id": "s008",
+"file": "s008.json",
+"expect": "E_SCHEMA",
+"what": "kv: d: true @ d"
+},
+{
+"id": "s009",
+"file": "s009.json",
+"expect": "E_VALUE",
+"what": "kv: d: below min @ d"
+},
+{
+"id": "s010",
+"file": "s010.json",
+"expect": "E_VALUE",
+"what": "kv: d: above max @ d"
+},
+{
+"id": "s011",
+"file": "s011.json",
+"expect": "E_SCHEMA",
+"what": "kv: layers: wrong type @ layers"
+},
+{
+"id": "s012",
+"file": "s012.json",
+"expect": "E_SCHEMA",
+"what": "kv: layers: missing @ layers"
+},
+{
+"id": "s013",
+"file": "s013.json",
+"expect": "E_SCHEMA",
+"what": "kv: layers: 64.5 @ layers"
+},
+{
+"id": "s014",
+"file": "s014.json",
+"expect": "E_SCHEMA",
+"what": "kv: layers: true @ layers"
+},
+{
+"id": "s015",
+"file": "s015.json",
+"expect": "E_VALUE",
+"what": "kv: layers: below min @ layers"
+},
+{
+"id": "s016",
+"file": "s016.json",
+"expect": "E_VALUE",
+"what": "kv: layers: above max @ layers"
+},
+{
+"id": "s017",
+"file": "s017.json",
+"expect": "E_SCHEMA",
+"what": "kv: attention: wrong type @ attention"
+},
+{
+"id": "s018",
+"file": "s018.json",
+"expect": "E_SCHEMA",
+"what": "kv: attention: missing @ attention"
+},
+{
+"id": "s019",
+"file": "s019.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ attention.bogusKey"
+},
+{
+"id": "s020",
+"file": "s020.json",
+"expect": "E_SCHEMA",
+"what": "kv: heads: wrong type @ attention.heads"
+},
+{
+"id": "s021",
+"file": "s021.json",
+"expect": "E_SCHEMA",
+"what": "kv: heads: missing @ attention.heads"
+},
+{
+"id": "s022",
+"file": "s022.json",
+"expect": "E_SCHEMA",
+"what": "kv: heads: 64.5 @ attention.heads"
+},
+{
+"id": "s023",
+"file": "s023.json",
+"expect": "E_SCHEMA",
+"what": "kv: heads: true @ attention.heads"
+},
+{
+"id": "s024",
+"file": "s024.json",
+"expect": "E_VALUE",
+"what": "kv: heads: below min @ attention.heads"
+},
+{
+"id": "s025",
+"file": "s025.json",
+"expect": "E_VALUE",
+"what": "kv: heads: above max @ attention.heads"
+},
+{
+"id": "s026",
+"file": "s026.json",
+"expect": "E_SCHEMA",
+"what": "kv: headDim: wrong type @ attention.headDim"
+},
+{
+"id": "s027",
+"file": "s027.json",
+"expect": "E_SCHEMA",
+"what": "kv: headDim: 64.5 @ attention.headDim"
+},
+{
+"id": "s028",
+"file": "s028.json",
+"expect": "E_SCHEMA",
+"what": "kv: headDim: true @ attention.headDim"
+},
+{
+"id": "s029",
+"file": "s029.json",
+"expect": "E_VALUE",
+"what": "kv: headDim: below min @ attention.headDim"
+},
+{
+"id": "s030",
+"file": "s030.json",
+"expect": "E_VALUE",
+"what": "kv: headDim: above max @ attention.headDim"
+},
+{
+"id": "s031",
+"file": "s031.json",
+"expect": "E_SCHEMA",
+"what": "kv: bias: wrong type @ attention.bias"
+},
+{
+"id": "s032",
+"file": "s032.json",
+"expect": "E_SCHEMA",
+"what": "kv: mask: wrong type @ attention.mask"
+},
+{
+"id": "s033",
+"file": "s033.json",
+"expect": "E_VALUE",
+"what": "kv: mask: unknown value @ attention.mask"
+},
+{
+"id": "s034",
+"file": "s034.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: mask: unsupported causal @ attention.mask"
+},
+{
+"id": "s035",
+"file": "s035.json",
+"expect": "E_SCHEMA",
+"what": "kv: ffn: wrong type @ ffn"
+},
+{
+"id": "s036",
+"file": "s036.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ ffn.bogusKey"
+},
+{
+"id": "s037",
+"file": "s037.json",
+"expect": "E_SCHEMA",
+"what": "kv: kind: wrong type @ ffn.kind"
+},
+{
+"id": "s038",
+"file": "s038.json",
+"expect": "E_VALUE",
+"what": "kv: kind: unknown value @ ffn.kind"
+},
+{
+"id": "s039",
+"file": "s039.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: kind: unsupported reglu @ ffn.kind"
+},
+{
+"id": "s040",
+"file": "s040.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: kind: unsupported relu2 @ ffn.kind"
+},
+{
+"id": "s041",
+"file": "s041.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: kind: unsupported gelu @ ffn.kind"
+},
+{
+"id": "s042",
+"file": "s042.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: kind: unsupported geglu @ ffn.kind"
+},
+{
+"id": "s043",
+"file": "s043.json",
+"expect": "E_SCHEMA",
+"what": "kv: hidden: wrong type @ ffn.hidden"
+},
+{
+"id": "s044",
+"file": "s044.json",
+"expect": "E_SCHEMA",
+"what": "kv: hidden: 64.5 @ ffn.hidden"
+},
+{
+"id": "s045",
+"file": "s045.json",
+"expect": "E_SCHEMA",
+"what": "kv: hidden: true @ ffn.hidden"
+},
+{
+"id": "s046",
+"file": "s046.json",
+"expect": "E_VALUE",
+"what": "kv: hidden: below min @ ffn.hidden"
+},
+{
+"id": "s047",
+"file": "s047.json",
+"expect": "E_VALUE",
+"what": "kv: hidden: above max @ ffn.hidden"
+},
+{
+"id": "s048",
+"file": "s048.json",
+"expect": "E_SCHEMA",
+"what": "kv: bias: wrong type @ ffn.bias"
+},
+{
+"id": "s049",
+"file": "s049.json",
+"expect": "E_SCHEMA",
+"what": "kv: norm: wrong type @ norm"
+},
+{
+"id": "s050",
+"file": "s050.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ norm.bogusKey"
+},
+{
+"id": "s051",
+"file": "s051.json",
+"expect": "E_SCHEMA",
+"what": "kv: kind: wrong type @ norm.kind"
+},
+{
+"id": "s052",
+"file": "s052.json",
+"expect": "E_VALUE",
+"what": "kv: kind: unknown value @ norm.kind"
+},
+{
+"id": "s053",
+"file": "s053.json",
+"expect": "ok",
+"what": "kv: kind: rmsnorm with bias on and the LayerNorm tensors (1.5.0; E_UNSUPPORTED before) @ norm.kind"
+},
+{
+"id": "s054",
+"file": "s054.json",
+"expect": "E_SCHEMA",
+"what": "kv: eps: wrong type @ norm.eps"
+},
+{
+"id": "s055",
+"file": "s055.json",
+"expect": "E_VALUE",
+"what": "kv: eps: zero @ norm.eps"
+},
+{
+"id": "s056",
+"file": "s056.json",
+"expect": "E_VALUE",
+"what": "kv: eps: negative @ norm.eps"
+},
+{
+"id": "s057",
+"file": "s057.json",
+"expect": "E_SCHEMA",
+"what": "kv: eps: true @ norm.eps"
+},
+{
+"id": "s058",
+"file": "s058.json",
+"expect": "E_VALUE",
+"what": "kv: eps: below min @ norm.eps"
+},
+{
+"id": "s059",
+"file": "s059.json",
+"expect": "E_VALUE",
+"what": "kv: eps: smallest double @ norm.eps"
+},
+{
+"id": "s060",
+"file": "s060.json",
+"expect": "E_SCHEMA",
+"what": "kv: typeEmbedding: wrong type @ typeEmbedding"
+},
+{
+"id": "s061",
+"file": "s061.json",
+"expect": "E_SCHEMA",
+"what": "kv: inputs: wrong type @ inputs"
+},
+{
+"id": "s062",
+"file": "s062.json",
+"expect": "E_SCHEMA",
+"what": "kv: inputs: missing @ inputs"
+},
+{
+"id": "s063",
+"file": "s063.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ inputs.bogusKey"
+},
+{
+"id": "s064",
+"file": "s064.json",
+"expect": "E_SCHEMA",
+"what": "kv: ctx: wrong type @ inputs.ctx"
+},
+{
+"id": "s065",
+"file": "s065.json",
+"expect": "E_SCHEMA",
+"what": "kv: ctx: missing @ inputs.ctx"
+},
+{
+"id": "s066",
+"file": "s066.json",
+"expect": "E_SCHEMA",
+"what": "kv: ctx: 64.5 @ inputs.ctx"
+},
+{
+"id": "s067",
+"file": "s067.json",
+"expect": "E_SCHEMA",
+"what": "kv: ctx: true @ inputs.ctx"
+},
+{
+"id": "s068",
+"file": "s068.json",
+"expect": "E_VALUE",
+"what": "kv: ctx: below min @ inputs.ctx"
+},
+{
+"id": "s069",
+"file": "s069.json",
+"expect": "E_VALUE",
+"what": "kv: ctx: above max @ inputs.ctx"
+},
+{
+"id": "s070",
+"file": "s070.json",
+"expect": "E_SCHEMA",
+"what": "kv: cand: wrong type @ inputs.cand"
+},
+{
+"id": "s071",
+"file": "s071.json",
+"expect": "E_SCHEMA",
+"what": "kv: cand: 64.5 @ inputs.cand"
+},
+{
+"id": "s072",
+"file": "s072.json",
+"expect": "E_SCHEMA",
+"what": "kv: cand: true @ inputs.cand"
+},
+{
+"id": "s073",
+"file": "s073.json",
+"expect": "E_VALUE",
+"what": "kv: cand: below min @ inputs.cand"
+},
+{
+"id": "s074",
+"file": "s074.json",
+"expect": "E_VALUE",
+"what": "kv: cand: above max @ inputs.cand"
+},
+{
+"id": "s075",
+"file": "s075.json",
+"expect": "E_SCHEMA",
+"what": "kv: projections: wrong type @ projections"
+},
+{
+"id": "s076",
+"file": "s076.json",
+"expect": "E_SCHEMA",
+"what": "kv: projections: missing @ projections"
+},
+{
+"id": "s077",
+"file": "s077.json",
+"expect": "E_VALUE",
+"what": "kv: projections: empty @ projections"
+},
+{
+"id": "s078",
+"file": "s078.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ projections.0.bogusKey"
+},
+{
+"id": "s079",
+"file": "s079.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: wrong type @ projections.0.name"
+},
+{
+"id": "s080",
+"file": "s080.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: missing @ projections.0.name"
+},
+{
+"id": "s081",
+"file": "s081.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: breaks pattern @ projections.0.name"
+},
+{
+"id": "s082",
+"file": "s082.json",
+"expect": "E_SCHEMA",
+"what": "kv: in: wrong type @ projections.0.in"
+},
+{
+"id": "s083",
+"file": "s083.json",
+"expect": "E_SCHEMA",
+"what": "kv: in: missing @ projections.0.in"
+},
+{
+"id": "s084",
+"file": "s084.json",
+"expect": "E_SCHEMA",
+"what": "kv: in: 64.5 @ projections.0.in"
+},
+{
+"id": "s085",
+"file": "s085.json",
+"expect": "E_SCHEMA",
+"what": "kv: in: true @ projections.0.in"
+},
+{
+"id": "s086",
+"file": "s086.json",
+"expect": "E_VALUE",
+"what": "kv: in: below min @ projections.0.in"
+},
+{
+"id": "s087",
+"file": "s087.json",
+"expect": "E_VALUE",
+"what": "kv: in: above max @ projections.0.in"
+},
+{
+"id": "s088",
+"file": "s088.json",
+"expect": "E_SCHEMA",
+"what": "kv: bias: wrong type @ projections.0.bias"
+},
+{
+"id": "s089",
+"file": "s089.json",
+"expect": "E_SCHEMA",
+"what": "kv: tokens: wrong type @ tokens"
+},
+{
+"id": "s090",
+"file": "s090.json",
+"expect": "E_SCHEMA",
+"what": "kv: tokens: missing @ tokens"
+},
+{
+"id": "s091",
+"file": "s091.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ tokens.bogusKey"
+},
+{
+"id": "s092",
+"file": "s092.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: reserved key step @ tokens.step"
+},
+{
+"id": "s093",
+"file": "s093.json",
+"expect": "E_SCHEMA",
+"what": "kv: ctx: wrong type @ tokens.ctx"
+},
+{
+"id": "s094",
+"file": "s094.json",
+"expect": "E_SCHEMA",
+"what": "kv: ctx: missing @ tokens.ctx"
+},
+{
+"id": "s095",
+"file": "s095.json",
+"expect": "E_VALUE",
+"what": "kv: ctx: empty @ tokens.ctx"
+},
+{
+"id": "s096",
+"file": "s096.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ tokens.ctx.0.bogusKey"
+},
+{
+"id": "s097",
+"file": "s097.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: wrong type @ tokens.ctx.0.name"
+},
+{
+"id": "s098",
+"file": "s098.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: missing @ tokens.ctx.0.name"
+},
+{
+"id": "s099",
+"file": "s099.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: breaks pattern @ tokens.ctx.0.name"
+},
+{
+"id": "s100",
+"file": "s100.json",
+"expect": "E_SCHEMA",
+"what": "kv: parts: wrong type @ tokens.ctx.0.parts"
+},
+{
+"id": "s101",
+"file": "s101.json",
+"expect": "E_SCHEMA",
+"what": "kv: parts: missing @ tokens.ctx.0.parts"
+},
+{
+"id": "s102",
+"file": "s102.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ tokens.ctx.0.parts.0.bogusKey"
+},
+{
+"id": "s103",
+"file": "s103.json",
+"expect": "E_SCHEMA",
+"what": "kv: proj: wrong type @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s104",
+"file": "s104.json",
+"expect": "E_SCHEMA",
+"what": "kv: proj: missing @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s105",
+"file": "s105.json",
+"expect": "E_SCHEMA",
+"what": "kv: proj: breaks pattern @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s106",
+"file": "s106.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols: wrong type @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s107",
+"file": "s107.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols: missing @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s108",
+"file": "s108.json",
+"expect": "E_VALUE",
+"what": "kv: cols: empty @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s109",
+"file": "s109.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols[0]: not a pair @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "s110",
+"file": "s110.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols[0]: float @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "s111",
+"file": "s111.json",
+"expect": "E_SCHEMA",
+"what": "kv: cand: wrong type @ tokens.cand"
+},
+{
+"id": "s112",
+"file": "s112.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ tokens.cand.bogusKey"
+},
+{
+"id": "s113",
+"file": "s113.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: wrong type @ tokens.cand.name"
+},
+{
+"id": "s114",
+"file": "s114.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: missing @ tokens.cand.name"
+},
+{
+"id": "s115",
+"file": "s115.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: breaks pattern @ tokens.cand.name"
+},
+{
+"id": "s116",
+"file": "s116.json",
+"expect": "E_SCHEMA",
+"what": "kv: parts: wrong type @ tokens.cand.parts"
+},
+{
+"id": "s117",
+"file": "s117.json",
+"expect": "E_SCHEMA",
+"what": "kv: parts: missing @ tokens.cand.parts"
+},
+{
+"id": "s118",
+"file": "s118.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ tokens.cand.parts.0.bogusKey"
+},
+{
+"id": "s119",
+"file": "s119.json",
+"expect": "E_SCHEMA",
+"what": "kv: proj: wrong type @ tokens.cand.parts.0.proj"
+},
+{
+"id": "s120",
+"file": "s120.json",
+"expect": "E_SCHEMA",
+"what": "kv: proj: missing @ tokens.cand.parts.0.proj"
+},
+{
+"id": "s121",
+"file": "s121.json",
+"expect": "E_SCHEMA",
+"what": "kv: proj: breaks pattern @ tokens.cand.parts.0.proj"
+},
+{
+"id": "s122",
+"file": "s122.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols: wrong type @ tokens.cand.parts.0.cols"
+},
+{
+"id": "s123",
+"file": "s123.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols: missing @ tokens.cand.parts.0.cols"
+},
+{
+"id": "s124",
+"file": "s124.json",
+"expect": "E_VALUE",
+"what": "kv: cols: empty @ tokens.cand.parts.0.cols"
+},
+{
+"id": "s125",
+"file": "s125.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols[0]: not a pair @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "s126",
+"file": "s126.json",
+"expect": "E_SCHEMA",
+"what": "kv: cols[0]: float @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "s127",
+"file": "s127.json",
+"expect": "E_SCHEMA",
+"what": "kv: outputs: wrong type @ outputs"
+},
+{
+"id": "s128",
+"file": "s128.json",
+"expect": "E_SCHEMA",
+"what": "kv: outputs: missing @ outputs"
+},
+{
+"id": "s129",
+"file": "s129.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ outputs.bogusKey"
+},
+{
+"id": "s130",
+"file": "s130.json",
+"expect": "E_SCHEMA",
+"what": "kv: cand: wrong type @ outputs.cand"
+},
+{
+"id": "s131",
+"file": "s131.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ outputs.cand.bogusKey"
+},
+{
+"id": "s132",
+"file": "s132.json",
+"expect": "E_SCHEMA",
+"what": "kv: n: wrong type @ outputs.cand.n"
+},
+{
+"id": "s133",
+"file": "s133.json",
+"expect": "E_SCHEMA",
+"what": "kv: n: missing @ outputs.cand.n"
+},
+{
+"id": "s134",
+"file": "s134.json",
+"expect": "E_SCHEMA",
+"what": "kv: n: 64.5 @ outputs.cand.n"
+},
+{
+"id": "s135",
+"file": "s135.json",
+"expect": "E_SCHEMA",
+"what": "kv: n: true @ outputs.cand.n"
+},
+{
+"id": "s136",
+"file": "s136.json",
+"expect": "E_VALUE",
+"what": "kv: n: below min @ outputs.cand.n"
+},
+{
+"id": "s137",
+"file": "s137.json",
+"expect": "E_VALUE",
+"what": "kv: n: above max @ outputs.cand.n"
+},
+{
+"id": "s138",
+"file": "s138.json",
+"expect": "E_SCHEMA",
+"what": "kv: pooled: wrong type @ outputs.cand.pooled"
+},
+{
+"id": "s139",
+"file": "s139.json",
+"expect": "E_SCHEMA",
+"what": "kv: weights: wrong type @ weights"
+},
+{
+"id": "s140",
+"file": "s140.json",
+"expect": "E_SCHEMA",
+"what": "kv: weights: missing @ weights"
+},
+{
+"id": "s141",
+"file": "s141.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ weights.bogusKey"
+},
+{
+"id": "s142",
+"file": "s142.json",
+"expect": "E_SCHEMA",
+"what": "kv: dtype: wrong type @ weights.dtype"
+},
+{
+"id": "s143",
+"file": "s143.json",
+"expect": "E_SCHEMA",
+"what": "kv: dtype: missing @ weights.dtype"
+},
+{
+"id": "s144",
+"file": "s144.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: dtype: unknown value @ weights.dtype"
+},
+{
+"id": "s145",
+"file": "s145.json",
+"expect": "E_SCHEMA",
+"what": "kv: endian: wrong type @ weights.endian"
+},
+{
+"id": "s146",
+"file": "s146.json",
+"expect": "E_SCHEMA",
+"what": "kv: endian: missing @ weights.endian"
+},
+{
+"id": "s147",
+"file": "s147.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: endian: unknown value @ weights.endian"
+},
+{
+"id": "s148",
+"file": "s148.json",
+"expect": "E_SCHEMA",
+"what": "kv: align: wrong type @ weights.align"
+},
+{
+"id": "s149",
+"file": "s149.json",
+"expect": "E_SCHEMA",
+"what": "kv: align: missing @ weights.align"
+},
+{
+"id": "s150",
+"file": "s150.json",
+"expect": "E_SCHEMA",
+"what": "kv: align: 64.5 @ weights.align"
+},
+{
+"id": "s151",
+"file": "s151.json",
+"expect": "E_SCHEMA",
+"what": "kv: align: true @ weights.align"
+},
+{
+"id": "s152",
+"file": "s152.json",
+"expect": "E_UNSUPPORTED",
+"what": "kv: align: not in enum @ weights.align"
+},
+{
+"id": "s153",
+"file": "s153.json",
+"expect": "E_SCHEMA",
+"what": "kv: file: wrong type @ weights.file"
+},
+{
+"id": "s154",
+"file": "s154.json",
+"expect": "E_SCHEMA",
+"what": "kv: file: breaks pattern @ weights.file"
+},
+{
+"id": "s155",
+"file": "s155.json",
+"expect": "E_SCHEMA",
+"what": "kv: bytes: wrong type @ weights.bytes"
+},
+{
+"id": "s156",
+"file": "s156.json",
+"expect": "E_SCHEMA",
+"what": "kv: bytes: missing @ weights.bytes"
+},
+{
+"id": "s157",
+"file": "s157.json",
+"expect": "E_SCHEMA",
+"what": "kv: bytes: 64.5 @ weights.bytes"
+},
+{
+"id": "s158",
+"file": "s158.json",
+"expect": "E_SCHEMA",
+"what": "kv: bytes: true @ weights.bytes"
+},
+{
+"id": "s159",
+"file": "s159.json",
+"expect": "E_SCHEMA",
+"what": "kv: sha256: wrong type @ weights.sha256"
+},
+{
+"id": "s160",
+"file": "s160.json",
+"expect": "E_SCHEMA",
+"what": "kv: sha256: missing @ weights.sha256"
+},
+{
+"id": "s161",
+"file": "s161.json",
+"expect": "E_SCHEMA",
+"what": "kv: sha256: breaks pattern @ weights.sha256"
+},
+{
+"id": "s162",
+"file": "s162.json",
+"expect": "E_SCHEMA",
+"what": "kv: tensors: wrong type @ weights.tensors"
+},
+{
+"id": "s163",
+"file": "s163.json",
+"expect": "E_SCHEMA",
+"what": "kv: tensors: missing @ weights.tensors"
+},
+{
+"id": "s164",
+"file": "s164.json",
+"expect": "E_SCHEMA",
+"what": "kv: unknown key @ weights.tensors.0.bogusKey"
+},
+{
+"id": "s165",
+"file": "s165.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: wrong type @ weights.tensors.0.name"
+},
+{
+"id": "s166",
+"file": "s166.json",
+"expect": "E_SCHEMA",
+"what": "kv: name: missing @ weights.tensors.0.name"
+},
+{
+"id": "s167",
+"file": "s167.json",
+"expect": "E_SCHEMA",
+"what": "kv: shape: wrong type @ weights.tensors.0.shape"
+},
+{
+"id": "s168",
+"file": "s168.json",
+"expect": "E_SCHEMA",
+"what": "kv: shape: missing @ weights.tensors.0.shape"
+},
+{
+"id": "s169",
+"file": "s169.json",
+"expect": "E_SCHEMA",
+"what": "kv: shape[0]: string @ weights.tensors.0.shape.0"
+},
+{
+"id": "s170",
+"file": "s170.json",
+"expect": "E_SCHEMA",
+"what": "kv: offset: wrong type @ weights.tensors.0.offset"
+},
+{
+"id": "s171",
+"file": "s171.json",
+"expect": "E_SCHEMA",
+"what": "kv: offset: missing @ weights.tensors.0.offset"
+},
+{
+"id": "s172",
+"file": "s172.json",
+"expect": "E_SCHEMA",
+"what": "kv: offset: 64.5 @ weights.tensors.0.offset"
+},
+{
+"id": "s173",
+"file": "s173.json",
+"expect": "E_SCHEMA",
+"what": "kv: offset: true @ weights.tensors.0.offset"
+},
+{
+"id": "s174",
+"file": "s174.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ bogusKey"
+},
+{
+"id": "s175",
+"file": "s175.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: reserved key positions @ positions"
+},
+{
+"id": "s176",
+"file": "s176.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: reserved key cache @ cache"
+},
+{
+"id": "s177",
+"file": "s177.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: wrong type @ name"
+},
+{
+"id": "s178",
+"file": "s178.json",
+"expect": "E_SCHEMA",
+"what": "pooled: d: wrong type @ d"
+},
+{
+"id": "s179",
+"file": "s179.json",
+"expect": "E_SCHEMA",
+"what": "pooled: d: missing @ d"
+},
+{
+"id": "s180",
+"file": "s180.json",
+"expect": "E_SCHEMA",
+"what": "pooled: d: 64.5 @ d"
+},
+{
+"id": "s181",
+"file": "s181.json",
+"expect": "E_SCHEMA",
+"what": "pooled: d: true @ d"
+},
+{
+"id": "s182",
+"file": "s182.json",
+"expect": "E_VALUE",
+"what": "pooled: d: below min @ d"
+},
+{
+"id": "s183",
+"file": "s183.json",
+"expect": "E_VALUE",
+"what": "pooled: d: above max @ d"
+},
+{
+"id": "s184",
+"file": "s184.json",
+"expect": "E_SCHEMA",
+"what": "pooled: layers: wrong type @ layers"
+},
+{
+"id": "s185",
+"file": "s185.json",
+"expect": "E_SCHEMA",
+"what": "pooled: layers: missing @ layers"
+},
+{
+"id": "s186",
+"file": "s186.json",
+"expect": "E_SCHEMA",
+"what": "pooled: layers: 64.5 @ layers"
+},
+{
+"id": "s187",
+"file": "s187.json",
+"expect": "E_SCHEMA",
+"what": "pooled: layers: true @ layers"
+},
+{
+"id": "s188",
+"file": "s188.json",
+"expect": "E_VALUE",
+"what": "pooled: layers: below min @ layers"
+},
+{
+"id": "s189",
+"file": "s189.json",
+"expect": "E_VALUE",
+"what": "pooled: layers: above max @ layers"
+},
+{
+"id": "s190",
+"file": "s190.json",
+"expect": "E_SCHEMA",
+"what": "pooled: attention: wrong type @ attention"
+},
+{
+"id": "s191",
+"file": "s191.json",
+"expect": "E_SCHEMA",
+"what": "pooled: attention: missing @ attention"
+},
+{
+"id": "s192",
+"file": "s192.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ attention.bogusKey"
+},
+{
+"id": "s193",
+"file": "s193.json",
+"expect": "E_SCHEMA",
+"what": "pooled: heads: wrong type @ attention.heads"
+},
+{
+"id": "s194",
+"file": "s194.json",
+"expect": "E_SCHEMA",
+"what": "pooled: heads: missing @ attention.heads"
+},
+{
+"id": "s195",
+"file": "s195.json",
+"expect": "E_SCHEMA",
+"what": "pooled: heads: 64.5 @ attention.heads"
+},
+{
+"id": "s196",
+"file": "s196.json",
+"expect": "E_SCHEMA",
+"what": "pooled: heads: true @ attention.heads"
+},
+{
+"id": "s197",
+"file": "s197.json",
+"expect": "E_VALUE",
+"what": "pooled: heads: below min @ attention.heads"
+},
+{
+"id": "s198",
+"file": "s198.json",
+"expect": "E_VALUE",
+"what": "pooled: heads: above max @ attention.heads"
+},
+{
+"id": "s199",
+"file": "s199.json",
+"expect": "E_SCHEMA",
+"what": "pooled: headDim: wrong type @ attention.headDim"
+},
+{
+"id": "s200",
+"file": "s200.json",
+"expect": "E_SCHEMA",
+"what": "pooled: headDim: 64.5 @ attention.headDim"
+},
+{
+"id": "s201",
+"file": "s201.json",
+"expect": "E_SCHEMA",
+"what": "pooled: headDim: true @ attention.headDim"
+},
+{
+"id": "s202",
+"file": "s202.json",
+"expect": "E_VALUE",
+"what": "pooled: headDim: below min @ attention.headDim"
+},
+{
+"id": "s203",
+"file": "s203.json",
+"expect": "E_VALUE",
+"what": "pooled: headDim: above max @ attention.headDim"
+},
+{
+"id": "s204",
+"file": "s204.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bias: wrong type @ attention.bias"
+},
+{
+"id": "s205",
+"file": "s205.json",
+"expect": "E_SCHEMA",
+"what": "pooled: mask: wrong type @ attention.mask"
+},
+{
+"id": "s206",
+"file": "s206.json",
+"expect": "E_VALUE",
+"what": "pooled: mask: unknown value @ attention.mask"
+},
+{
+"id": "s207",
+"file": "s207.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: mask: unsupported causal @ attention.mask"
+},
+{
+"id": "s208",
+"file": "s208.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ffn: wrong type @ ffn"
+},
+{
+"id": "s209",
+"file": "s209.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ ffn.bogusKey"
+},
+{
+"id": "s210",
+"file": "s210.json",
+"expect": "E_SCHEMA",
+"what": "pooled: kind: wrong type @ ffn.kind"
+},
+{
+"id": "s211",
+"file": "s211.json",
+"expect": "E_VALUE",
+"what": "pooled: kind: unknown value @ ffn.kind"
+},
+{
+"id": "s212",
+"file": "s212.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: kind: unsupported reglu @ ffn.kind"
+},
+{
+"id": "s213",
+"file": "s213.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: kind: unsupported relu2 @ ffn.kind"
+},
+{
+"id": "s214",
+"file": "s214.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: kind: unsupported gelu @ ffn.kind"
+},
+{
+"id": "s215",
+"file": "s215.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: kind: unsupported geglu @ ffn.kind"
+},
+{
+"id": "s216",
+"file": "s216.json",
+"expect": "E_SCHEMA",
+"what": "pooled: hidden: wrong type @ ffn.hidden"
+},
+{
+"id": "s217",
+"file": "s217.json",
+"expect": "E_SCHEMA",
+"what": "pooled: hidden: 64.5 @ ffn.hidden"
+},
+{
+"id": "s218",
+"file": "s218.json",
+"expect": "E_SCHEMA",
+"what": "pooled: hidden: true @ ffn.hidden"
+},
+{
+"id": "s219",
+"file": "s219.json",
+"expect": "E_VALUE",
+"what": "pooled: hidden: below min @ ffn.hidden"
+},
+{
+"id": "s220",
+"file": "s220.json",
+"expect": "E_VALUE",
+"what": "pooled: hidden: above max @ ffn.hidden"
+},
+{
+"id": "s221",
+"file": "s221.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bias: wrong type @ ffn.bias"
+},
+{
+"id": "s222",
+"file": "s222.json",
+"expect": "E_SCHEMA",
+"what": "pooled: norm: wrong type @ norm"
+},
+{
+"id": "s223",
+"file": "s223.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ norm.bogusKey"
+},
+{
+"id": "s224",
+"file": "s224.json",
+"expect": "E_SCHEMA",
+"what": "pooled: kind: wrong type @ norm.kind"
+},
+{
+"id": "s225",
+"file": "s225.json",
+"expect": "E_VALUE",
+"what": "pooled: kind: unknown value @ norm.kind"
+},
+{
+"id": "s226",
+"file": "s226.json",
+"expect": "ok",
+"what": "pooled: kind: rmsnorm with bias on and the LayerNorm tensors (1.5.0; E_UNSUPPORTED before) @ norm.kind"
+},
+{
+"id": "s227",
+"file": "s227.json",
+"expect": "E_SCHEMA",
+"what": "pooled: eps: wrong type @ norm.eps"
+},
+{
+"id": "s228",
+"file": "s228.json",
+"expect": "E_VALUE",
+"what": "pooled: eps: zero @ norm.eps"
+},
+{
+"id": "s229",
+"file": "s229.json",
+"expect": "E_VALUE",
+"what": "pooled: eps: negative @ norm.eps"
+},
+{
+"id": "s230",
+"file": "s230.json",
+"expect": "E_SCHEMA",
+"what": "pooled: eps: true @ norm.eps"
+},
+{
+"id": "s231",
+"file": "s231.json",
+"expect": "E_VALUE",
+"what": "pooled: eps: below min @ norm.eps"
+},
+{
+"id": "s232",
+"file": "s232.json",
+"expect": "E_VALUE",
+"what": "pooled: eps: smallest double @ norm.eps"
+},
+{
+"id": "s233",
+"file": "s233.json",
+"expect": "E_SCHEMA",
+"what": "pooled: typeEmbedding: wrong type @ typeEmbedding"
+},
+{
+"id": "s234",
+"file": "s234.json",
+"expect": "E_SCHEMA",
+"what": "pooled: inputs: wrong type @ inputs"
+},
+{
+"id": "s235",
+"file": "s235.json",
+"expect": "E_SCHEMA",
+"what": "pooled: inputs: missing @ inputs"
+},
+{
+"id": "s236",
+"file": "s236.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ inputs.bogusKey"
+},
+{
+"id": "s237",
+"file": "s237.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: wrong type @ inputs.ctx"
+},
+{
+"id": "s238",
+"file": "s238.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: missing @ inputs.ctx"
+},
+{
+"id": "s239",
+"file": "s239.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: 64.5 @ inputs.ctx"
+},
+{
+"id": "s240",
+"file": "s240.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: true @ inputs.ctx"
+},
+{
+"id": "s241",
+"file": "s241.json",
+"expect": "E_VALUE",
+"what": "pooled: ctx: below min @ inputs.ctx"
+},
+{
+"id": "s242",
+"file": "s242.json",
+"expect": "E_VALUE",
+"what": "pooled: ctx: above max @ inputs.ctx"
+},
+{
+"id": "s243",
+"file": "s243.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cand: wrong type @ inputs.cand"
+},
+{
+"id": "s244",
+"file": "s244.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cand: 64.5 @ inputs.cand"
+},
+{
+"id": "s245",
+"file": "s245.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cand: true @ inputs.cand"
+},
+{
+"id": "s246",
+"file": "s246.json",
+"expect": "E_VALUE",
+"what": "pooled: cand: below min @ inputs.cand"
+},
+{
+"id": "s247",
+"file": "s247.json",
+"expect": "E_VALUE",
+"what": "pooled: cand: above max @ inputs.cand"
+},
+{
+"id": "s248",
+"file": "s248.json",
+"expect": "E_SCHEMA",
+"what": "pooled: projections: wrong type @ projections"
+},
+{
+"id": "s249",
+"file": "s249.json",
+"expect": "E_SCHEMA",
+"what": "pooled: projections: missing @ projections"
+},
+{
+"id": "s250",
+"file": "s250.json",
+"expect": "E_VALUE",
+"what": "pooled: projections: empty @ projections"
+},
+{
+"id": "s251",
+"file": "s251.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ projections.0.bogusKey"
+},
+{
+"id": "s252",
+"file": "s252.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: wrong type @ projections.0.name"
+},
+{
+"id": "s253",
+"file": "s253.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: missing @ projections.0.name"
+},
+{
+"id": "s254",
+"file": "s254.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: breaks pattern @ projections.0.name"
+},
+{
+"id": "s255",
+"file": "s255.json",
+"expect": "E_SCHEMA",
+"what": "pooled: in: wrong type @ projections.0.in"
+},
+{
+"id": "s256",
+"file": "s256.json",
+"expect": "E_SCHEMA",
+"what": "pooled: in: missing @ projections.0.in"
+},
+{
+"id": "s257",
+"file": "s257.json",
+"expect": "E_SCHEMA",
+"what": "pooled: in: 64.5 @ projections.0.in"
+},
+{
+"id": "s258",
+"file": "s258.json",
+"expect": "E_SCHEMA",
+"what": "pooled: in: true @ projections.0.in"
+},
+{
+"id": "s259",
+"file": "s259.json",
+"expect": "E_VALUE",
+"what": "pooled: in: below min @ projections.0.in"
+},
+{
+"id": "s260",
+"file": "s260.json",
+"expect": "E_VALUE",
+"what": "pooled: in: above max @ projections.0.in"
+},
+{
+"id": "s261",
+"file": "s261.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bias: wrong type @ projections.0.bias"
+},
+{
+"id": "s262",
+"file": "s262.json",
+"expect": "E_SCHEMA",
+"what": "pooled: tokens: wrong type @ tokens"
+},
+{
+"id": "s263",
+"file": "s263.json",
+"expect": "E_SCHEMA",
+"what": "pooled: tokens: missing @ tokens"
+},
+{
+"id": "s264",
+"file": "s264.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ tokens.bogusKey"
+},
+{
+"id": "s265",
+"file": "s265.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: reserved key step @ tokens.step"
+},
+{
+"id": "s266",
+"file": "s266.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: wrong type @ tokens.ctx"
+},
+{
+"id": "s267",
+"file": "s267.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: missing @ tokens.ctx"
+},
+{
+"id": "s268",
+"file": "s268.json",
+"expect": "E_VALUE",
+"what": "pooled: ctx: empty @ tokens.ctx"
+},
+{
+"id": "s269",
+"file": "s269.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ tokens.ctx.0.bogusKey"
+},
+{
+"id": "s270",
+"file": "s270.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: wrong type @ tokens.ctx.0.name"
+},
+{
+"id": "s271",
+"file": "s271.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: missing @ tokens.ctx.0.name"
+},
+{
+"id": "s272",
+"file": "s272.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: breaks pattern @ tokens.ctx.0.name"
+},
+{
+"id": "s273",
+"file": "s273.json",
+"expect": "E_SCHEMA",
+"what": "pooled: parts: wrong type @ tokens.ctx.0.parts"
+},
+{
+"id": "s274",
+"file": "s274.json",
+"expect": "E_SCHEMA",
+"what": "pooled: parts: missing @ tokens.ctx.0.parts"
+},
+{
+"id": "s275",
+"file": "s275.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ tokens.ctx.0.parts.0.bogusKey"
+},
+{
+"id": "s276",
+"file": "s276.json",
+"expect": "E_SCHEMA",
+"what": "pooled: proj: wrong type @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s277",
+"file": "s277.json",
+"expect": "E_SCHEMA",
+"what": "pooled: proj: missing @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s278",
+"file": "s278.json",
+"expect": "E_SCHEMA",
+"what": "pooled: proj: breaks pattern @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s279",
+"file": "s279.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols: wrong type @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s280",
+"file": "s280.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols: missing @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s281",
+"file": "s281.json",
+"expect": "E_VALUE",
+"what": "pooled: cols: empty @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s282",
+"file": "s282.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols[0]: not a pair @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "s283",
+"file": "s283.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols[0]: float @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "s284",
+"file": "s284.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cand: wrong type @ tokens.cand"
+},
+{
+"id": "s285",
+"file": "s285.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ tokens.cand.bogusKey"
+},
+{
+"id": "s286",
+"file": "s286.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: wrong type @ tokens.cand.name"
+},
+{
+"id": "s287",
+"file": "s287.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: missing @ tokens.cand.name"
+},
+{
+"id": "s288",
+"file": "s288.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: breaks pattern @ tokens.cand.name"
+},
+{
+"id": "s289",
+"file": "s289.json",
+"expect": "E_SCHEMA",
+"what": "pooled: parts: wrong type @ tokens.cand.parts"
+},
+{
+"id": "s290",
+"file": "s290.json",
+"expect": "E_SCHEMA",
+"what": "pooled: parts: missing @ tokens.cand.parts"
+},
+{
+"id": "s291",
+"file": "s291.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ tokens.cand.parts.0.bogusKey"
+},
+{
+"id": "s292",
+"file": "s292.json",
+"expect": "E_SCHEMA",
+"what": "pooled: proj: wrong type @ tokens.cand.parts.0.proj"
+},
+{
+"id": "s293",
+"file": "s293.json",
+"expect": "E_SCHEMA",
+"what": "pooled: proj: missing @ tokens.cand.parts.0.proj"
+},
+{
+"id": "s294",
+"file": "s294.json",
+"expect": "E_SCHEMA",
+"what": "pooled: proj: breaks pattern @ tokens.cand.parts.0.proj"
+},
+{
+"id": "s295",
+"file": "s295.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols: wrong type @ tokens.cand.parts.0.cols"
+},
+{
+"id": "s296",
+"file": "s296.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols: missing @ tokens.cand.parts.0.cols"
+},
+{
+"id": "s297",
+"file": "s297.json",
+"expect": "E_VALUE",
+"what": "pooled: cols: empty @ tokens.cand.parts.0.cols"
+},
+{
+"id": "s298",
+"file": "s298.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols[0]: not a pair @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "s299",
+"file": "s299.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cols[0]: float @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "s300",
+"file": "s300.json",
+"expect": "E_SCHEMA",
+"what": "pooled: outputs: wrong type @ outputs"
+},
+{
+"id": "s301",
+"file": "s301.json",
+"expect": "E_SCHEMA",
+"what": "pooled: outputs: missing @ outputs"
+},
+{
+"id": "s302",
+"file": "s302.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ outputs.bogusKey"
+},
+{
+"id": "s303",
+"file": "s303.json",
+"expect": "E_SCHEMA",
+"what": "pooled: cand: wrong type @ outputs.cand"
+},
+{
+"id": "s304",
+"file": "s304.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ outputs.cand.bogusKey"
+},
+{
+"id": "s305",
+"file": "s305.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: wrong type @ outputs.cand.n"
+},
+{
+"id": "s306",
+"file": "s306.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: missing @ outputs.cand.n"
+},
+{
+"id": "s307",
+"file": "s307.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: 64.5 @ outputs.cand.n"
+},
+{
+"id": "s308",
+"file": "s308.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: true @ outputs.cand.n"
+},
+{
+"id": "s309",
+"file": "s309.json",
+"expect": "E_VALUE",
+"what": "pooled: n: below min @ outputs.cand.n"
+},
+{
+"id": "s310",
+"file": "s310.json",
+"expect": "E_VALUE",
+"what": "pooled: n: above max @ outputs.cand.n"
+},
+{
+"id": "s311",
+"file": "s311.json",
+"expect": "E_SCHEMA",
+"what": "pooled: pooled: wrong type @ outputs.cand.pooled"
+},
+{
+"id": "s312",
+"file": "s312.json",
+"expect": "E_SCHEMA",
+"what": "pooled: ctx: wrong type @ outputs.ctx"
+},
+{
+"id": "s313",
+"file": "s313.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ outputs.ctx.bogusKey"
+},
+{
+"id": "s314",
+"file": "s314.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: wrong type @ outputs.ctx.n"
+},
+{
+"id": "s315",
+"file": "s315.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: missing @ outputs.ctx.n"
+},
+{
+"id": "s316",
+"file": "s316.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: 64.5 @ outputs.ctx.n"
+},
+{
+"id": "s317",
+"file": "s317.json",
+"expect": "E_SCHEMA",
+"what": "pooled: n: true @ outputs.ctx.n"
+},
+{
+"id": "s318",
+"file": "s318.json",
+"expect": "E_VALUE",
+"what": "pooled: n: below min @ outputs.ctx.n"
+},
+{
+"id": "s319",
+"file": "s319.json",
+"expect": "E_VALUE",
+"what": "pooled: n: above max @ outputs.ctx.n"
+},
+{
+"id": "s320",
+"file": "s320.json",
+"expect": "E_SCHEMA",
+"what": "pooled: weights: wrong type @ weights"
+},
+{
+"id": "s321",
+"file": "s321.json",
+"expect": "E_SCHEMA",
+"what": "pooled: weights: missing @ weights"
+},
+{
+"id": "s322",
+"file": "s322.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ weights.bogusKey"
+},
+{
+"id": "s323",
+"file": "s323.json",
+"expect": "E_SCHEMA",
+"what": "pooled: dtype: wrong type @ weights.dtype"
+},
+{
+"id": "s324",
+"file": "s324.json",
+"expect": "E_SCHEMA",
+"what": "pooled: dtype: missing @ weights.dtype"
+},
+{
+"id": "s325",
+"file": "s325.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: dtype: unknown value @ weights.dtype"
+},
+{
+"id": "s326",
+"file": "s326.json",
+"expect": "E_SCHEMA",
+"what": "pooled: endian: wrong type @ weights.endian"
+},
+{
+"id": "s327",
+"file": "s327.json",
+"expect": "E_SCHEMA",
+"what": "pooled: endian: missing @ weights.endian"
+},
+{
+"id": "s328",
+"file": "s328.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: endian: unknown value @ weights.endian"
+},
+{
+"id": "s329",
+"file": "s329.json",
+"expect": "E_SCHEMA",
+"what": "pooled: align: wrong type @ weights.align"
+},
+{
+"id": "s330",
+"file": "s330.json",
+"expect": "E_SCHEMA",
+"what": "pooled: align: missing @ weights.align"
+},
+{
+"id": "s331",
+"file": "s331.json",
+"expect": "E_SCHEMA",
+"what": "pooled: align: 64.5 @ weights.align"
+},
+{
+"id": "s332",
+"file": "s332.json",
+"expect": "E_SCHEMA",
+"what": "pooled: align: true @ weights.align"
+},
+{
+"id": "s333",
+"file": "s333.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: align: not in enum @ weights.align"
+},
+{
+"id": "s334",
+"file": "s334.json",
+"expect": "E_SCHEMA",
+"what": "pooled: file: wrong type @ weights.file"
+},
+{
+"id": "s335",
+"file": "s335.json",
+"expect": "E_SCHEMA",
+"what": "pooled: file: breaks pattern @ weights.file"
+},
+{
+"id": "s336",
+"file": "s336.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bytes: wrong type @ weights.bytes"
+},
+{
+"id": "s337",
+"file": "s337.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bytes: missing @ weights.bytes"
+},
+{
+"id": "s338",
+"file": "s338.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bytes: 64.5 @ weights.bytes"
+},
+{
+"id": "s339",
+"file": "s339.json",
+"expect": "E_SCHEMA",
+"what": "pooled: bytes: true @ weights.bytes"
+},
+{
+"id": "s340",
+"file": "s340.json",
+"expect": "E_SCHEMA",
+"what": "pooled: sha256: wrong type @ weights.sha256"
+},
+{
+"id": "s341",
+"file": "s341.json",
+"expect": "E_SCHEMA",
+"what": "pooled: sha256: missing @ weights.sha256"
+},
+{
+"id": "s342",
+"file": "s342.json",
+"expect": "E_SCHEMA",
+"what": "pooled: sha256: breaks pattern @ weights.sha256"
+},
+{
+"id": "s343",
+"file": "s343.json",
+"expect": "E_SCHEMA",
+"what": "pooled: tensors: wrong type @ weights.tensors"
+},
+{
+"id": "s344",
+"file": "s344.json",
+"expect": "E_SCHEMA",
+"what": "pooled: tensors: missing @ weights.tensors"
+},
+{
+"id": "s345",
+"file": "s345.json",
+"expect": "E_SCHEMA",
+"what": "pooled: unknown key @ weights.tensors.0.bogusKey"
+},
+{
+"id": "s346",
+"file": "s346.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: wrong type @ weights.tensors.0.name"
+},
+{
+"id": "s347",
+"file": "s347.json",
+"expect": "E_SCHEMA",
+"what": "pooled: name: missing @ weights.tensors.0.name"
+},
+{
+"id": "s348",
+"file": "s348.json",
+"expect": "E_SCHEMA",
+"what": "pooled: shape: wrong type @ weights.tensors.0.shape"
+},
+{
+"id": "s349",
+"file": "s349.json",
+"expect": "E_SCHEMA",
+"what": "pooled: shape: missing @ weights.tensors.0.shape"
+},
+{
+"id": "s350",
+"file": "s350.json",
+"expect": "E_SCHEMA",
+"what": "pooled: shape[0]: string @ weights.tensors.0.shape.0"
+},
+{
+"id": "s351",
+"file": "s351.json",
+"expect": "E_SCHEMA",
+"what": "pooled: offset: wrong type @ weights.tensors.0.offset"
+},
+{
+"id": "s352",
+"file": "s352.json",
+"expect": "E_SCHEMA",
+"what": "pooled: offset: missing @ weights.tensors.0.offset"
+},
+{
+"id": "s353",
+"file": "s353.json",
+"expect": "E_SCHEMA",
+"what": "pooled: offset: 64.5 @ weights.tensors.0.offset"
+},
+{
+"id": "s354",
+"file": "s354.json",
+"expect": "E_SCHEMA",
+"what": "pooled: offset: true @ weights.tensors.0.offset"
+},
+{
+"id": "s355",
+"file": "s355.json",
+"expect": "E_SCHEMA",
+"what": "pooled: app: wrong type @ app"
+},
+{
+"id": "s356",
+"file": "s356.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ bogusKey"
+},
+{
+"id": "s357",
+"file": "s357.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: reserved key positions @ positions"
+},
+{
+"id": "s358",
+"file": "s358.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: reserved key cache @ cache"
+},
+{
+"id": "s359",
+"file": "s359.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: wrong type @ name"
+},
+{
+"id": "s360",
+"file": "s360.json",
+"expect": "E_SCHEMA",
+"what": "ctx: d: wrong type @ d"
+},
+{
+"id": "s361",
+"file": "s361.json",
+"expect": "E_SCHEMA",
+"what": "ctx: d: missing @ d"
+},
+{
+"id": "s362",
+"file": "s362.json",
+"expect": "E_SCHEMA",
+"what": "ctx: d: 64.5 @ d"
+},
+{
+"id": "s363",
+"file": "s363.json",
+"expect": "E_SCHEMA",
+"what": "ctx: d: true @ d"
+},
+{
+"id": "s364",
+"file": "s364.json",
+"expect": "E_VALUE",
+"what": "ctx: d: below min @ d"
+},
+{
+"id": "s365",
+"file": "s365.json",
+"expect": "E_VALUE",
+"what": "ctx: d: above max @ d"
+},
+{
+"id": "s366",
+"file": "s366.json",
+"expect": "E_SCHEMA",
+"what": "ctx: layers: wrong type @ layers"
+},
+{
+"id": "s367",
+"file": "s367.json",
+"expect": "E_SCHEMA",
+"what": "ctx: layers: missing @ layers"
+},
+{
+"id": "s368",
+"file": "s368.json",
+"expect": "E_SCHEMA",
+"what": "ctx: layers: 64.5 @ layers"
+},
+{
+"id": "s369",
+"file": "s369.json",
+"expect": "E_SCHEMA",
+"what": "ctx: layers: true @ layers"
+},
+{
+"id": "s370",
+"file": "s370.json",
+"expect": "E_VALUE",
+"what": "ctx: layers: below min @ layers"
+},
+{
+"id": "s371",
+"file": "s371.json",
+"expect": "E_VALUE",
+"what": "ctx: layers: above max @ layers"
+},
+{
+"id": "s372",
+"file": "s372.json",
+"expect": "E_SCHEMA",
+"what": "ctx: attention: wrong type @ attention"
+},
+{
+"id": "s373",
+"file": "s373.json",
+"expect": "E_SCHEMA",
+"what": "ctx: attention: missing @ attention"
+},
+{
+"id": "s374",
+"file": "s374.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ attention.bogusKey"
+},
+{
+"id": "s375",
+"file": "s375.json",
+"expect": "E_SCHEMA",
+"what": "ctx: heads: wrong type @ attention.heads"
+},
+{
+"id": "s376",
+"file": "s376.json",
+"expect": "E_SCHEMA",
+"what": "ctx: heads: missing @ attention.heads"
+},
+{
+"id": "s377",
+"file": "s377.json",
+"expect": "E_SCHEMA",
+"what": "ctx: heads: 64.5 @ attention.heads"
+},
+{
+"id": "s378",
+"file": "s378.json",
+"expect": "E_SCHEMA",
+"what": "ctx: heads: true @ attention.heads"
+},
+{
+"id": "s379",
+"file": "s379.json",
+"expect": "E_VALUE",
+"what": "ctx: heads: below min @ attention.heads"
+},
+{
+"id": "s380",
+"file": "s380.json",
+"expect": "E_VALUE",
+"what": "ctx: heads: above max @ attention.heads"
+},
+{
+"id": "s381",
+"file": "s381.json",
+"expect": "E_SCHEMA",
+"what": "ctx: headDim: wrong type @ attention.headDim"
+},
+{
+"id": "s382",
+"file": "s382.json",
+"expect": "E_SCHEMA",
+"what": "ctx: headDim: 64.5 @ attention.headDim"
+},
+{
+"id": "s383",
+"file": "s383.json",
+"expect": "E_SCHEMA",
+"what": "ctx: headDim: true @ attention.headDim"
+},
+{
+"id": "s384",
+"file": "s384.json",
+"expect": "E_VALUE",
+"what": "ctx: headDim: below min @ attention.headDim"
+},
+{
+"id": "s385",
+"file": "s385.json",
+"expect": "E_VALUE",
+"what": "ctx: headDim: above max @ attention.headDim"
+},
+{
+"id": "s386",
+"file": "s386.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bias: wrong type @ attention.bias"
+},
+{
+"id": "s387",
+"file": "s387.json",
+"expect": "E_SCHEMA",
+"what": "ctx: mask: wrong type @ attention.mask"
+},
+{
+"id": "s388",
+"file": "s388.json",
+"expect": "E_VALUE",
+"what": "ctx: mask: unknown value @ attention.mask"
+},
+{
+"id": "s389",
+"file": "s389.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: mask: unsupported causal @ attention.mask"
+},
+{
+"id": "s390",
+"file": "s390.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ffn: wrong type @ ffn"
+},
+{
+"id": "s391",
+"file": "s391.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ ffn.bogusKey"
+},
+{
+"id": "s392",
+"file": "s392.json",
+"expect": "E_SCHEMA",
+"what": "ctx: kind: wrong type @ ffn.kind"
+},
+{
+"id": "s393",
+"file": "s393.json",
+"expect": "E_VALUE",
+"what": "ctx: kind: unknown value @ ffn.kind"
+},
+{
+"id": "s394",
+"file": "s394.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: kind: unsupported reglu @ ffn.kind"
+},
+{
+"id": "s395",
+"file": "s395.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: kind: unsupported relu2 @ ffn.kind"
+},
+{
+"id": "s396",
+"file": "s396.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: kind: unsupported gelu @ ffn.kind"
+},
+{
+"id": "s397",
+"file": "s397.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: kind: unsupported geglu @ ffn.kind"
+},
+{
+"id": "s398",
+"file": "s398.json",
+"expect": "E_SCHEMA",
+"what": "ctx: hidden: wrong type @ ffn.hidden"
+},
+{
+"id": "s399",
+"file": "s399.json",
+"expect": "E_SCHEMA",
+"what": "ctx: hidden: 64.5 @ ffn.hidden"
+},
+{
+"id": "s400",
+"file": "s400.json",
+"expect": "E_SCHEMA",
+"what": "ctx: hidden: true @ ffn.hidden"
+},
+{
+"id": "s401",
+"file": "s401.json",
+"expect": "E_VALUE",
+"what": "ctx: hidden: below min @ ffn.hidden"
+},
+{
+"id": "s402",
+"file": "s402.json",
+"expect": "E_VALUE",
+"what": "ctx: hidden: above max @ ffn.hidden"
+},
+{
+"id": "s403",
+"file": "s403.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bias: wrong type @ ffn.bias"
+},
+{
+"id": "s404",
+"file": "s404.json",
+"expect": "E_SCHEMA",
+"what": "ctx: norm: wrong type @ norm"
+},
+{
+"id": "s405",
+"file": "s405.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ norm.bogusKey"
+},
+{
+"id": "s406",
+"file": "s406.json",
+"expect": "E_SCHEMA",
+"what": "ctx: kind: wrong type @ norm.kind"
+},
+{
+"id": "s407",
+"file": "s407.json",
+"expect": "E_VALUE",
+"what": "ctx: kind: unknown value @ norm.kind"
+},
+{
+"id": "s408",
+"file": "s408.json",
+"expect": "ok",
+"what": "ctx: kind: rmsnorm with bias on and the LayerNorm tensors (1.5.0; E_UNSUPPORTED before) @ norm.kind"
+},
+{
+"id": "s409",
+"file": "s409.json",
+"expect": "E_SCHEMA",
+"what": "ctx: eps: wrong type @ norm.eps"
+},
+{
+"id": "s410",
+"file": "s410.json",
+"expect": "E_VALUE",
+"what": "ctx: eps: zero @ norm.eps"
+},
+{
+"id": "s411",
+"file": "s411.json",
+"expect": "E_VALUE",
+"what": "ctx: eps: negative @ norm.eps"
+},
+{
+"id": "s412",
+"file": "s412.json",
+"expect": "E_SCHEMA",
+"what": "ctx: eps: true @ norm.eps"
+},
+{
+"id": "s413",
+"file": "s413.json",
+"expect": "E_VALUE",
+"what": "ctx: eps: below min @ norm.eps"
+},
+{
+"id": "s414",
+"file": "s414.json",
+"expect": "E_VALUE",
+"what": "ctx: eps: smallest double @ norm.eps"
+},
+{
+"id": "s415",
+"file": "s415.json",
+"expect": "E_SCHEMA",
+"what": "ctx: typeEmbedding: wrong type @ typeEmbedding"
+},
+{
+"id": "s416",
+"file": "s416.json",
+"expect": "E_SCHEMA",
+"what": "ctx: inputs: wrong type @ inputs"
+},
+{
+"id": "s417",
+"file": "s417.json",
+"expect": "E_SCHEMA",
+"what": "ctx: inputs: missing @ inputs"
+},
+{
+"id": "s418",
+"file": "s418.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ inputs.bogusKey"
+},
+{
+"id": "s419",
+"file": "s419.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: wrong type @ inputs.ctx"
+},
+{
+"id": "s420",
+"file": "s420.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: missing @ inputs.ctx"
+},
+{
+"id": "s421",
+"file": "s421.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: 64.5 @ inputs.ctx"
+},
+{
+"id": "s422",
+"file": "s422.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: true @ inputs.ctx"
+},
+{
+"id": "s423",
+"file": "s423.json",
+"expect": "E_VALUE",
+"what": "ctx: ctx: below min @ inputs.ctx"
+},
+{
+"id": "s424",
+"file": "s424.json",
+"expect": "E_VALUE",
+"what": "ctx: ctx: above max @ inputs.ctx"
+},
+{
+"id": "s425",
+"file": "s425.json",
+"expect": "E_SCHEMA",
+"what": "ctx: projections: wrong type @ projections"
+},
+{
+"id": "s426",
+"file": "s426.json",
+"expect": "E_SCHEMA",
+"what": "ctx: projections: missing @ projections"
+},
+{
+"id": "s427",
+"file": "s427.json",
+"expect": "E_VALUE",
+"what": "ctx: projections: empty @ projections"
+},
+{
+"id": "s428",
+"file": "s428.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ projections.0.bogusKey"
+},
+{
+"id": "s429",
+"file": "s429.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: wrong type @ projections.0.name"
+},
+{
+"id": "s430",
+"file": "s430.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: missing @ projections.0.name"
+},
+{
+"id": "s431",
+"file": "s431.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: breaks pattern @ projections.0.name"
+},
+{
+"id": "s432",
+"file": "s432.json",
+"expect": "E_SCHEMA",
+"what": "ctx: in: wrong type @ projections.0.in"
+},
+{
+"id": "s433",
+"file": "s433.json",
+"expect": "E_SCHEMA",
+"what": "ctx: in: missing @ projections.0.in"
+},
+{
+"id": "s434",
+"file": "s434.json",
+"expect": "E_SCHEMA",
+"what": "ctx: in: 64.5 @ projections.0.in"
+},
+{
+"id": "s435",
+"file": "s435.json",
+"expect": "E_SCHEMA",
+"what": "ctx: in: true @ projections.0.in"
+},
+{
+"id": "s436",
+"file": "s436.json",
+"expect": "E_VALUE",
+"what": "ctx: in: below min @ projections.0.in"
+},
+{
+"id": "s437",
+"file": "s437.json",
+"expect": "E_VALUE",
+"what": "ctx: in: above max @ projections.0.in"
+},
+{
+"id": "s438",
+"file": "s438.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bias: wrong type @ projections.0.bias"
+},
+{
+"id": "s439",
+"file": "s439.json",
+"expect": "E_SCHEMA",
+"what": "ctx: tokens: wrong type @ tokens"
+},
+{
+"id": "s440",
+"file": "s440.json",
+"expect": "E_SCHEMA",
+"what": "ctx: tokens: missing @ tokens"
+},
+{
+"id": "s441",
+"file": "s441.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ tokens.bogusKey"
+},
+{
+"id": "s442",
+"file": "s442.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: reserved key step @ tokens.step"
+},
+{
+"id": "s443",
+"file": "s443.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: wrong type @ tokens.ctx"
+},
+{
+"id": "s444",
+"file": "s444.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: missing @ tokens.ctx"
+},
+{
+"id": "s445",
+"file": "s445.json",
+"expect": "E_VALUE",
+"what": "ctx: ctx: empty @ tokens.ctx"
+},
+{
+"id": "s446",
+"file": "s446.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ tokens.ctx.0.bogusKey"
+},
+{
+"id": "s447",
+"file": "s447.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: wrong type @ tokens.ctx.0.name"
+},
+{
+"id": "s448",
+"file": "s448.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: missing @ tokens.ctx.0.name"
+},
+{
+"id": "s449",
+"file": "s449.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: breaks pattern @ tokens.ctx.0.name"
+},
+{
+"id": "s450",
+"file": "s450.json",
+"expect": "E_SCHEMA",
+"what": "ctx: parts: wrong type @ tokens.ctx.0.parts"
+},
+{
+"id": "s451",
+"file": "s451.json",
+"expect": "E_SCHEMA",
+"what": "ctx: parts: missing @ tokens.ctx.0.parts"
+},
+{
+"id": "s452",
+"file": "s452.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ tokens.ctx.0.parts.0.bogusKey"
+},
+{
+"id": "s453",
+"file": "s453.json",
+"expect": "E_SCHEMA",
+"what": "ctx: proj: wrong type @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s454",
+"file": "s454.json",
+"expect": "E_SCHEMA",
+"what": "ctx: proj: missing @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s455",
+"file": "s455.json",
+"expect": "E_SCHEMA",
+"what": "ctx: proj: breaks pattern @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "s456",
+"file": "s456.json",
+"expect": "E_SCHEMA",
+"what": "ctx: cols: wrong type @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s457",
+"file": "s457.json",
+"expect": "E_SCHEMA",
+"what": "ctx: cols: missing @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s458",
+"file": "s458.json",
+"expect": "E_VALUE",
+"what": "ctx: cols: empty @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "s459",
+"file": "s459.json",
+"expect": "E_SCHEMA",
+"what": "ctx: cols[0]: not a pair @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "s460",
+"file": "s460.json",
+"expect": "E_SCHEMA",
+"what": "ctx: cols[0]: float @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "s461",
+"file": "s461.json",
+"expect": "E_SCHEMA",
+"what": "ctx: outputs: wrong type @ outputs"
+},
+{
+"id": "s462",
+"file": "s462.json",
+"expect": "E_SCHEMA",
+"what": "ctx: outputs: missing @ outputs"
+},
+{
+"id": "s463",
+"file": "s463.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ outputs.bogusKey"
+},
+{
+"id": "s464",
+"file": "s464.json",
+"expect": "E_SCHEMA",
+"what": "ctx: ctx: wrong type @ outputs.ctx"
+},
+{
+"id": "s465",
+"file": "s465.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ outputs.ctx.bogusKey"
+},
+{
+"id": "s466",
+"file": "s466.json",
+"expect": "E_SCHEMA",
+"what": "ctx: n: wrong type @ outputs.ctx.n"
+},
+{
+"id": "s467",
+"file": "s467.json",
+"expect": "E_SCHEMA",
+"what": "ctx: n: missing @ outputs.ctx.n"
+},
+{
+"id": "s468",
+"file": "s468.json",
+"expect": "E_SCHEMA",
+"what": "ctx: n: 64.5 @ outputs.ctx.n"
+},
+{
+"id": "s469",
+"file": "s469.json",
+"expect": "E_SCHEMA",
+"what": "ctx: n: true @ outputs.ctx.n"
+},
+{
+"id": "s470",
+"file": "s470.json",
+"expect": "E_VALUE",
+"what": "ctx: n: below min @ outputs.ctx.n"
+},
+{
+"id": "s471",
+"file": "s471.json",
+"expect": "E_VALUE",
+"what": "ctx: n: above max @ outputs.ctx.n"
+},
+{
+"id": "s472",
+"file": "s472.json",
+"expect": "E_SCHEMA",
+"what": "ctx: weights: wrong type @ weights"
+},
+{
+"id": "s473",
+"file": "s473.json",
+"expect": "E_SCHEMA",
+"what": "ctx: weights: missing @ weights"
+},
+{
+"id": "s474",
+"file": "s474.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ weights.bogusKey"
+},
+{
+"id": "s475",
+"file": "s475.json",
+"expect": "E_SCHEMA",
+"what": "ctx: dtype: wrong type @ weights.dtype"
+},
+{
+"id": "s476",
+"file": "s476.json",
+"expect": "E_SCHEMA",
+"what": "ctx: dtype: missing @ weights.dtype"
+},
+{
+"id": "s477",
+"file": "s477.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: dtype: unknown value @ weights.dtype"
+},
+{
+"id": "s478",
+"file": "s478.json",
+"expect": "E_SCHEMA",
+"what": "ctx: endian: wrong type @ weights.endian"
+},
+{
+"id": "s479",
+"file": "s479.json",
+"expect": "E_SCHEMA",
+"what": "ctx: endian: missing @ weights.endian"
+},
+{
+"id": "s480",
+"file": "s480.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: endian: unknown value @ weights.endian"
+},
+{
+"id": "s481",
+"file": "s481.json",
+"expect": "E_SCHEMA",
+"what": "ctx: align: wrong type @ weights.align"
+},
+{
+"id": "s482",
+"file": "s482.json",
+"expect": "E_SCHEMA",
+"what": "ctx: align: missing @ weights.align"
+},
+{
+"id": "s483",
+"file": "s483.json",
+"expect": "E_SCHEMA",
+"what": "ctx: align: 64.5 @ weights.align"
+},
+{
+"id": "s484",
+"file": "s484.json",
+"expect": "E_SCHEMA",
+"what": "ctx: align: true @ weights.align"
+},
+{
+"id": "s485",
+"file": "s485.json",
+"expect": "E_UNSUPPORTED",
+"what": "ctx: align: not in enum @ weights.align"
+},
+{
+"id": "s486",
+"file": "s486.json",
+"expect": "E_SCHEMA",
+"what": "ctx: file: wrong type @ weights.file"
+},
+{
+"id": "s487",
+"file": "s487.json",
+"expect": "E_SCHEMA",
+"what": "ctx: file: breaks pattern @ weights.file"
+},
+{
+"id": "s488",
+"file": "s488.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bytes: wrong type @ weights.bytes"
+},
+{
+"id": "s489",
+"file": "s489.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bytes: missing @ weights.bytes"
+},
+{
+"id": "s490",
+"file": "s490.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bytes: 64.5 @ weights.bytes"
+},
+{
+"id": "s491",
+"file": "s491.json",
+"expect": "E_SCHEMA",
+"what": "ctx: bytes: true @ weights.bytes"
+},
+{
+"id": "s492",
+"file": "s492.json",
+"expect": "E_SCHEMA",
+"what": "ctx: sha256: wrong type @ weights.sha256"
+},
+{
+"id": "s493",
+"file": "s493.json",
+"expect": "E_SCHEMA",
+"what": "ctx: sha256: missing @ weights.sha256"
+},
+{
+"id": "s494",
+"file": "s494.json",
+"expect": "E_SCHEMA",
+"what": "ctx: sha256: breaks pattern @ weights.sha256"
+},
+{
+"id": "s495",
+"file": "s495.json",
+"expect": "E_SCHEMA",
+"what": "ctx: tensors: wrong type @ weights.tensors"
+},
+{
+"id": "s496",
+"file": "s496.json",
+"expect": "E_SCHEMA",
+"what": "ctx: tensors: missing @ weights.tensors"
+},
+{
+"id": "s497",
+"file": "s497.json",
+"expect": "E_SCHEMA",
+"what": "ctx: unknown key @ weights.tensors.0.bogusKey"
+},
+{
+"id": "s498",
+"file": "s498.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: wrong type @ weights.tensors.0.name"
+},
+{
+"id": "s499",
+"file": "s499.json",
+"expect": "E_SCHEMA",
+"what": "ctx: name: missing @ weights.tensors.0.name"
+},
+{
+"id": "s500",
+"file": "s500.json",
+"expect": "E_SCHEMA",
+"what": "ctx: shape: wrong type @ weights.tensors.0.shape"
+},
+{
+"id": "s501",
+"file": "s501.json",
+"expect": "E_SCHEMA",
+"what": "ctx: shape: missing @ weights.tensors.0.shape"
+},
+{
+"id": "s502",
+"file": "s502.json",
+"expect": "E_SCHEMA",
+"what": "ctx: shape[0]: string @ weights.tensors.0.shape.0"
+},
+{
+"id": "s503",
+"file": "s503.json",
+"expect": "E_SCHEMA",
+"what": "ctx: offset: wrong type @ weights.tensors.0.offset"
+},
+{
+"id": "s504",
+"file": "s504.json",
+"expect": "E_SCHEMA",
+"what": "ctx: offset: missing @ weights.tensors.0.offset"
+},
+{
+"id": "s505",
+"file": "s505.json",
+"expect": "E_SCHEMA",
+"what": "ctx: offset: 64.5 @ weights.tensors.0.offset"
+},
+{
+"id": "s506",
+"file": "s506.json",
+"expect": "E_SCHEMA",
+"what": "ctx: offset: true @ weights.tensors.0.offset"
+},
+{
+"id": "s507",
+"file": "s507.json",
+"expect": "E_SCHEMA",
+"what": "mlp: unknown key @ bogusKey"
+},
+{
+"id": "s508",
+"file": "s508.json",
+"expect": "E_SCHEMA",
+"what": "mlp: name: wrong type @ name"
+},
+{
+"id": "s509",
+"file": "s509.json",
+"expect": "E_SCHEMA",
+"what": "mlp: inputs: wrong type @ inputs"
+},
+{
+"id": "s510",
+"file": "s510.json",
+"expect": "E_SCHEMA",
+"what": "mlp: inputs: missing @ inputs"
+},
+{
+"id": "s511",
+"file": "s511.json",
+"expect": "E_SCHEMA",
+"what": "mlp: unknown key @ inputs.bogusKey"
+},
+{
+"id": "s512",
+"file": "s512.json",
+"expect": "E_SCHEMA",
+"what": "mlp: x: wrong type @ inputs.x"
+},
+{
+"id": "s513",
+"file": "s513.json",
+"expect": "E_SCHEMA",
+"what": "mlp: x: missing @ inputs.x"
+},
+{
+"id": "s514",
+"file": "s514.json",
+"expect": "E_SCHEMA",
+"what": "mlp: x: 64.5 @ inputs.x"
+},
+{
+"id": "s515",
+"file": "s515.json",
+"expect": "E_SCHEMA",
+"what": "mlp: x: true @ inputs.x"
+},
+{
+"id": "s516",
+"file": "s516.json",
+"expect": "E_VALUE",
+"what": "mlp: x: below min @ inputs.x"
+},
+{
+"id": "s517",
+"file": "s517.json",
+"expect": "E_VALUE",
+"what": "mlp: x: above max @ inputs.x"
+},
+{
+"id": "s518",
+"file": "s518.json",
+"expect": "E_SCHEMA",
+"what": "mlp: hidden: wrong type @ hidden"
+},
+{
+"id": "s519",
+"file": "s519.json",
+"expect": "E_SCHEMA",
+"what": "mlp: hidden: missing @ hidden"
+},
+{
+"id": "s520",
+"file": "s520.json",
+"expect": "E_SCHEMA",
+"what": "mlp: hidden[0]: string @ hidden.0"
+},
+{
+"id": "s521",
+"file": "s521.json",
+"expect": "E_VALUE",
+"what": "mlp: hidden[0]: below min @ hidden.0"
+},
+{
+"id": "s522",
+"file": "s522.json",
+"expect": "E_SCHEMA",
+"what": "mlp: act: wrong type @ act"
+},
+{
+"id": "s523",
+"file": "s523.json",
+"expect": "E_VALUE",
+"what": "mlp: act: unknown value @ act"
+},
+{
+"id": "s524",
+"file": "s524.json",
+"expect": "E_SCHEMA",
+"what": "mlp: bias: wrong type @ bias"
+},
+{
+"id": "s525",
+"file": "s525.json",
+"expect": "E_SCHEMA",
+"what": "mlp: outputs: wrong type @ outputs"
+},
+{
+"id": "s526",
+"file": "s526.json",
+"expect": "E_SCHEMA",
+"what": "mlp: outputs: missing @ outputs"
+},
+{
+"id": "s527",
+"file": "s527.json",
+"expect": "E_SCHEMA",
+"what": "mlp: unknown key @ outputs.bogusKey"
+},
+{
+"id": "s528",
+"file": "s528.json",
+"expect": "E_SCHEMA",
+"what": "mlp: n: wrong type @ outputs.n"
+},
+{
+"id": "s529",
+"file": "s529.json",
+"expect": "E_SCHEMA",
+"what": "mlp: n: missing @ outputs.n"
+},
+{
+"id": "s530",
+"file": "s530.json",
+"expect": "E_SCHEMA",
+"what": "mlp: n: 64.5 @ outputs.n"
+},
+{
+"id": "s531",
+"file": "s531.json",
+"expect": "E_SCHEMA",
+"what": "mlp: n: true @ outputs.n"
+},
+{
+"id": "s532",
+"file": "s532.json",
+"expect": "E_VALUE",
+"what": "mlp: n: below min @ outputs.n"
+},
+{
+"id": "s533",
+"file": "s533.json",
+"expect": "E_VALUE",
+"what": "mlp: n: above max @ outputs.n"
+},
+{
+"id": "s534",
+"file": "s534.json",
+"expect": "E_SCHEMA",
+"what": "mlp: weights: wrong type @ weights"
+},
+{
+"id": "s535",
+"file": "s535.json",
+"expect": "E_SCHEMA",
+"what": "mlp: weights: missing @ weights"
+},
+{
+"id": "s536",
+"file": "s536.json",
+"expect": "E_SCHEMA",
+"what": "mlp: unknown key @ weights.bogusKey"
+},
+{
+"id": "s537",
+"file": "s537.json",
+"expect": "E_SCHEMA",
+"what": "mlp: dtype: wrong type @ weights.dtype"
+},
+{
+"id": "s538",
+"file": "s538.json",
+"expect": "E_SCHEMA",
+"what": "mlp: dtype: missing @ weights.dtype"
+},
+{
+"id": "s539",
+"file": "s539.json",
+"expect": "E_UNSUPPORTED",
+"what": "mlp: dtype: unknown value @ weights.dtype"
+},
+{
+"id": "s540",
+"file": "s540.json",
+"expect": "E_SCHEMA",
+"what": "mlp: endian: wrong type @ weights.endian"
+},
+{
+"id": "s541",
+"file": "s541.json",
+"expect": "E_SCHEMA",
+"what": "mlp: endian: missing @ weights.endian"
+},
+{
+"id": "s542",
+"file": "s542.json",
+"expect": "E_UNSUPPORTED",
+"what": "mlp: endian: unknown value @ weights.endian"
+},
+{
+"id": "s543",
+"file": "s543.json",
+"expect": "E_SCHEMA",
+"what": "mlp: align: wrong type @ weights.align"
+},
+{
+"id": "s544",
+"file": "s544.json",
+"expect": "E_SCHEMA",
+"what": "mlp: align: missing @ weights.align"
+},
+{
+"id": "s545",
+"file": "s545.json",
+"expect": "E_SCHEMA",
+"what": "mlp: align: 64.5 @ weights.align"
+},
+{
+"id": "s546",
+"file": "s546.json",
+"expect": "E_SCHEMA",
+"what": "mlp: align: true @ weights.align"
+},
+{
+"id": "s547",
+"file": "s547.json",
+"expect": "E_UNSUPPORTED",
+"what": "mlp: align: not in enum @ weights.align"
+},
+{
+"id": "s548",
+"file": "s548.json",
+"expect": "E_SCHEMA",
+"what": "mlp: file: wrong type @ weights.file"
+},
+{
+"id": "s549",
+"file": "s549.json",
+"expect": "E_SCHEMA",
+"what": "mlp: file: breaks pattern @ weights.file"
+},
+{
+"id": "s550",
+"file": "s550.json",
+"expect": "E_SCHEMA",
+"what": "mlp: bytes: wrong type @ weights.bytes"
+},
+{
+"id": "s551",
+"file": "s551.json",
+"expect": "E_SCHEMA",
+"what": "mlp: bytes: missing @ weights.bytes"
+},
+{
+"id": "s552",
+"file": "s552.json",
+"expect": "E_SCHEMA",
+"what": "mlp: bytes: 64.5 @ weights.bytes"
+},
+{
+"id": "s553",
+"file": "s553.json",
+"expect": "E_SCHEMA",
+"what": "mlp: bytes: true @ weights.bytes"
+},
+{
+"id": "s554",
+"file": "s554.json",
+"expect": "E_SCHEMA",
+"what": "mlp: sha256: wrong type @ weights.sha256"
+},
+{
+"id": "s555",
+"file": "s555.json",
+"expect": "E_SCHEMA",
+"what": "mlp: sha256: missing @ weights.sha256"
+},
+{
+"id": "s556",
+"file": "s556.json",
+"expect": "E_SCHEMA",
+"what": "mlp: sha256: breaks pattern @ weights.sha256"
+},
+{
+"id": "s557",
+"file": "s557.json",
+"expect": "E_SCHEMA",
+"what": "mlp: tensors: wrong type @ weights.tensors"
+},
+{
+"id": "s558",
+"file": "s558.json",
+"expect": "E_SCHEMA",
+"what": "mlp: tensors: missing @ weights.tensors"
+},
+{
+"id": "s559",
+"file": "s559.json",
+"expect": "E_SCHEMA",
+"what": "mlp: unknown key @ weights.tensors.0.bogusKey"
+},
+{
+"id": "s560",
+"file": "s560.json",
+"expect": "E_SCHEMA",
+"what": "mlp: name: wrong type @ weights.tensors.0.name"
+},
+{
+"id": "s561",
+"file": "s561.json",
+"expect": "E_SCHEMA",
+"what": "mlp: name: missing @ weights.tensors.0.name"
+},
+{
+"id": "s562",
+"file": "s562.json",
+"expect": "E_SCHEMA",
+"what": "mlp: shape: wrong type @ weights.tensors.0.shape"
+},
+{
+"id": "s563",
+"file": "s563.json",
+"expect": "E_SCHEMA",
+"what": "mlp: shape: missing @ weights.tensors.0.shape"
+},
+{
+"id": "s564",
+"file": "s564.json",
+"expect": "E_SCHEMA",
+"what": "mlp: shape[0]: string @ weights.tensors.0.shape.0"
+},
+{
+"id": "s565",
+"file": "s565.json",
+"expect": "E_SCHEMA",
+"what": "mlp: offset: wrong type @ weights.tensors.0.offset"
+},
+{
+"id": "s566",
+"file": "s566.json",
+"expect": "E_SCHEMA",
+"what": "mlp: offset: missing @ weights.tensors.0.offset"
+},
+{
+"id": "s567",
+"file": "s567.json",
+"expect": "E_SCHEMA",
+"what": "mlp: offset: 64.5 @ weights.tensors.0.offset"
+},
+{
+"id": "s568",
+"file": "s568.json",
+"expect": "E_SCHEMA",
+"what": "mlp: offset: true @ weights.tensors.0.offset"
+},
+{
+"id": "h001",
+"file": "h001.json",
+"expect": "E_FORMAT",
+"what": "BOM"
+},
+{
+"id": "h002",
+"file": "h002.json",
+"expect": "E_FORMAT",
+"what": "invalid UTF-8 in a string"
+},
+{
+"id": "h003",
+"file": "h003.json",
+"expect": "E_FORMAT",
+"what": "overlong UTF-8"
+},
+{
+"id": "h004",
+"file": "h004.json",
+"expect": "E_FORMAT",
+"what": "NaN literal"
+},
+{
+"id": "h005",
+"file": "h005.json",
+"expect": "E_FORMAT",
+"what": "Infinity literal"
+},
+{
+"id": "h006",
+"file": "h006.json",
+"expect": "E_FORMAT",
+"what": "duplicate top-level key"
+},
+{
+"id": "h007",
+"file": "h007.json",
+"expect": "E_FORMAT",
+"what": "duplicate key in meta"
+},
+{
+"id": "h008",
+"file": "h008.json",
+"expect": "E_FORMAT",
+"what": "duplicate key, escaped spelling"
+},
+{
+"id": "h009",
+"file": "h009.json",
+"expect": "E_FORMAT",
+"what": "nesting depth 65 (meta)"
+},
+{
+"id": "h010",
+"file": "h010.json",
+"expect": "E_FORMAT",
+"what": "trailing garbage"
+},
+{
+"id": "h011",
+"file": "h011.json",
+"expect": "E_FORMAT",
+"what": "two objects"
+},
+{
+"id": "h012",
+"file": "h012.json",
+"expect": "E_FORMAT",
+"what": "unterminated"
+},
+{
+"id": "h013",
+"file": "h013.json",
+"expect": "E_FORMAT",
+"what": "raw control character in a string"
+},
+{
+"id": "h014",
+"file": "h014.json",
+"expect": "E_FORMAT",
+"what": "single quotes"
+},
+{
+"id": "h015",
+"file": "h015.json",
+"expect": "E_FORMAT",
+"what": "trailing comma"
+},
+{
+"id": "h016",
+"file": "h016.json",
+"expect": "E_FORMAT",
+"what": "leading zero number"
+},
+{
+"id": "h017",
+"file": "h017.json",
+"expect": "E_FORMAT",
+"what": "empty file"
+},
+{
+"id": "h018",
+"file": "h018.json",
+"expect": "E_FORMAT",
+"what": "format wrong"
+},
+{
+"id": "h019",
+"file": "h019.json",
+"expect": "E_FORMAT",
+"what": "format missing"
+},
+{
+"id": "h020",
+"file": "h020.json",
+"expect": "E_FORMAT",
+"what": "format not a string"
+},
+{
+"id": "h021",
+"file": "h021.json",
+"expect": "E_FORMAT",
+"what": "top level is an array"
+},
+{
+"id": "h022",
+"file": "h022.json",
+"expect": "E_FORMAT",
+"what": "top level is a string"
+},
+{
+"id": "h023",
+"file": "h023.json",
+"expect": "E_FORMAT",
+"what": "top level null"
+},
+{
+"id": "h024",
+"file": "h024.json",
+"expect": "E_SCHEMA",
+"what": "version 1e400"
+},
+{
+"id": "h025",
+"file": "h025.json",
+"expect": "E_SCHEMA",
+"what": "version '1'"
+},
+{
+"id": "h026",
+"file": "h026.json",
+"expect": "E_SCHEMA",
+"what": "version 1.5"
+},
+{
+"id": "h027",
+"file": "h027.json",
+"expect": "E_SCHEMA",
+"what": "version True"
+},
+{
+"id": "h028",
+"file": "h028.json",
+"expect": "E_VERSION",
+"what": "version 2"
+},
+{
+"id": "h029",
+"file": "h029.json",
+"expect": "E_VERSION",
+"what": "version 0"
+},
+{
+"id": "h030",
+"file": "h030.json",
+"expect": "E_SCHEMA",
+"what": "version None"
+},
+{
+"id": "h031",
+"file": "h031.json",
+"expect": "E_SCHEMA",
+"what": "version missing"
+},
+{
+"id": "h032",
+"file": "h032.json",
+"expect": "E_SCHEMA",
+"what": "kind unknown"
+},
+{
+"id": "h033",
+"file": "h033.json",
+"expect": "E_SCHEMA",
+"what": "kind missing"
+},
+{
+"id": "h034",
+"file": "h034.json",
+"expect": "E_SCHEMA",
+"what": "kind not a string"
+},
+{
+"id": "h035",
+"file": "h035.json",
+"expect": "E_SCHEMA",
+"what": "d = 1e400"
+},
+{
+"id": "h036",
+"file": "h036.json",
+"expect": "E_SCHEMA",
+"what": "d = 400-digit integer literal (= Infinity as a double)"
+},
+{
+"id": "h037",
+"file": "h037.json",
+"expect": "E_VALUE",
+"what": "d = 10^20 (an integer, out of range)"
+},
+{
+"id": "h038",
+"file": "h038.json",
+"expect": "E_VALUE",
+"what": "eps = 1e400 (Infinity)"
+},
+{
+"id": "h039",
+"file": "h039.json",
+"expect": "E_SCHEMA",
+"what": "d = 5000-digit integer literal (Python reads it without the int() digit limit: Infinity)"
+},
+{
+"id": "h040",
+"file": "h040.json",
+"expect": "E_VALUE",
+"what": "d = -0 (an integer literal, below the minimum)"
+},
+{
+"id": "h041",
+"file": "h041.json",
+"expect": "E_VALUE",
+"what": "eps = 2^-127 (below 2^-126)"
+},
+{
+"id": "h042",
+"file": "h042.json",
+"expect": "E_VALUE",
+"what": "eps = 1e-300"
+},
+{
+"id": "h043",
+"file": "h043.json",
+"expect": "E_VALUE",
+"what": "eps = 2.4703282292062328e-324 (rounds to 5e-324)"
+},
+{
+"id": "h044",
+"file": "h044.json",
+"expect": "E_SCHEMA",
+"what": "duplicate projection name"
+},
+{
+"id": "h045",
+"file": "h045.json",
+"expect": "E_SCHEMA",
+"what": "duplicate token name"
+},
+{
+"id": "h046",
+"file": "h046.json",
+"expect": "E_SCHEMA",
+"what": "candidate token name equals a context token's"
+},
+{
+"id": "h047",
+"file": "h047.json",
+"expect": "E_SCHEMA",
+"what": "part refers to no projection"
+},
+{
+"id": "h048",
+"file": "h048.json",
+"expect": "E_SCHEMA",
+"what": "headDim missing, d % heads != 0"
+},
+{
+"id": "h049",
+"file": "h049.json",
+"expect": "E_SCHEMA",
+"what": "inputs.cand missing with a candidate token"
+},
+{
+"id": "h050",
+"file": "h050.json",
+"expect": "E_SCHEMA",
+"what": "outputs.cand missing with a candidate token"
+},
+{
+"id": "h051",
+"file": "h051.json",
+"expect": "E_SCHEMA",
+"what": "tokens.cand missing, inputs.cand / outputs.cand present"
+},
+{
+"id": "h052",
+"file": "h052.json",
+"expect": "E_SCHEMA",
+"what": "context-only model without outputs.ctx"
+},
+{
+"id": "h053",
+"file": "h053.json",
+"expect": "E_SCHEMA",
+"what": "weights.file and weights.base64"
+},
+{
+"id": "h054",
+"file": "h054.json",
+"expect": "E_SCHEMA",
+"what": "neither weights.file nor weights.base64"
+},
+{
+"id": "h055",
+"file": "h055.json",
+"expect": "E_VALUE",
+"what": "heads * headDim > 16384"
+},
+{
+"id": "h056",
+"file": "h056.json",
+"expect": "E_VALUE",
+"what": "cols a < 0"
+},
+{
+"id": "h057",
+"file": "h057.json",
+"expect": "E_VALUE",
+"what": "cols a == b"
+},
+{
+"id": "h058",
+"file": "h058.json",
+"expect": "E_VALUE",
+"what": "cols a > b"
+},
+{
+"id": "h059",
+"file": "h059.json",
+"expect": "E_VALUE",
+"what": "cols b > inputs.ctx"
+},
+{
+"id": "h060",
+"file": "h060.json",
+"expect": "E_VALUE",
+"what": "candidate cols b > inputs.cand"
+},
+{
+"id": "h061",
+"file": "h061.json",
+"expect": "E_VALUE",
+"what": "cols width != projection in"
+},
+{
+"id": "h062",
+"file": "h062.json",
+"expect": "E_VALUE",
+"what": "multi-range width != in"
+},
+{
+"id": "h063",
+"file": "h063.json",
+"expect": "E_VALUE",
+"what": "projection never used"
+},
+{
+"id": "h064",
+"file": "h064.json",
+"expect": "E_VALUE",
+"what": "token without parts, no typeEmbedding"
+},
+{
+"id": "h065",
+"file": "h065.json",
+"expect": "E_VALUE",
+"what": "candidate token without parts"
+},
+{
+"id": "h066",
+"file": "h066.json",
+"expect": "E_VALUE",
+"what": "more than 2^28 parameters"
+},
+{
+"id": "h067",
+"file": "h067.json",
+"expect": "E_VALUE",
+"what": "KV cache > 2^30 bytes"
+},
+{
+"id": "h068",
+"file": "h068.json",
+"expect": "E_VALUE",
+"what": "embedded base64 for a model over 256 MiB"
+},
+{
+"id": "h069",
+"file": "h069.json",
+"expect": "E_UNSUPPORTED",
+"what": "weights.dtype = 'f16'"
+},
+{
+"id": "h070",
+"file": "h070.json",
+"expect": "E_UNSUPPORTED",
+"what": "weights.endian = 'big'"
+},
+{
+"id": "h071",
+"file": "h071.json",
+"expect": "E_UNSUPPORTED",
+"what": "weights.align = 32"
+},
+{
+"id": "h072",
+"file": "h072.json",
+"expect": "E_SCHEMA",
+"what": "weights.file = 'a/b.bin'",
+"note": "no binary written"
+},
+{
+"id": "h073",
+"file": "h073.json",
+"expect": "E_SCHEMA",
+"what": "weights.file = '..x.bin'",
+"note": "no binary written"
+},
+{
+"id": "h074",
+"file": "h074.json",
+"expect": "E_SCHEMA",
+"what": "weights.file = ''",
+"note": "no binary written"
+},
+{
+"id": "h075",
+"file": "h075.json",
+"expect": "E_SCHEMA",
+"what": "weights.file = '名.bin'",
+"note": "no binary written"
+},
+{
+"id": "h076",
+"file": "h076.json",
+"expect": "E_SCHEMA",
+"what": "weights.sha256 = 'AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'"
+},
+{
+"id": "h077",
+"file": "h077.json",
+"expect": "E_SCHEMA",
+"what": "weights.sha256 = '000000000000000000000000000000000000000000000000000000000000000'"
+},
+{
+"id": "h078",
+"file": "h078.json",
+"expect": "E_SCHEMA",
+"what": "weights.bytes = 'x'"
+},
+{
+"id": "h079",
+"file": "h079.json",
+"expect": "E_SHAPE",
+"what": "tensor name"
+},
+{
+"id": "h080",
+"file": "h080.json",
+"expect": "E_SHAPE",
+"what": "tensor shape"
+},
+{
+"id": "h081",
+"file": "h081.json",
+"expect": "E_SHAPE",
+"what": "tensor offset"
+},
+{
+"id": "h082",
+"file": "h082.json",
+"expect": "E_SHAPE",
+"what": "a tensor missing"
+},
+{
+"id": "h083",
+"file": "h083.json",
+"expect": "E_SHAPE",
+"what": "tensors out of order"
+},
+{
+"id": "h084",
+"file": "h084.json",
+"expect": "E_SHAPE",
+"what": "an extra tensor"
+},
+{
+"id": "h085",
+"file": "h085.json",
+"expect": "E_SHAPE",
+"what": "bytes wrong"
+},
+{
+"id": "h086",
+"file": "h086.json",
+"expect": "E_SCHEMA",
+"what": "tensor shape not an array"
+},
+{
+"id": "h087",
+"file": "h087.json",
+"expect": "E_SCHEMA",
+"what": "tensor offset a string"
+},
+{
+"id": "h088",
+"file": "h088.json",
+"expect": "E_SCHEMA",
+"what": "tensor name a number"
+},
+{
+"id": "h089",
+"file": "h089.json",
+"expect": "E_SCHEMA",
+"what": "tensor entry unknown key"
+},
+{
+"id": "h090",
+"file": "h090.json",
+"expect": "E_FORMAT",
+"what": "binary truncated"
+},
+{
+"id": "h091",
+"file": "h091.json",
+"expect": "E_FORMAT",
+"what": "binary one byte longer"
+},
+{
+"id": "h092",
+"file": "h092.json",
+"expect": "E_FORMAT",
+"what": "padding byte not 0"
+},
+{
+"id": "h093",
+"file": "h093.json",
+"expect": "E_CHECKSUM",
+"what": "sha256 wrong"
+},
+{
+"id": "h094",
+"file": "h094.json",
+"expect": "E_NONFINITE",
+"what": "NaN weight"
+},
+{
+"id": "h095",
+"file": "h095.json",
+"expect": "E_NONFINITE",
+"what": "Inf weight"
+},
+{
+"id": "h096",
+"file": "h096.json",
+"expect": "E_NONFINITE",
+"what": "-Inf weight"
+},
+{
+"id": "h097",
+"file": "h097.json",
+"expect": "E_FORMAT",
+"what": "base64 nonzero trailing bits"
+},
+{
+"id": "h098",
+"file": "h098.json",
+"expect": "E_FORMAT",
+"what": "base64 illegal character"
+},
+{
+"id": "h099",
+"file": "h099.json",
+"expect": "E_FORMAT",
+"what": "base64 length not a multiple of 4"
+},
+{
+"id": "h100",
+"file": "h100.json",
+"expect": "E_FORMAT",
+"what": "base64 whitespace"
+},
+{
+"id": "h101",
+"file": "h101.json",
+"expect": "E_FORMAT",
+"what": "base64 padding in the middle"
+},
+{
+"id": "h102",
+"file": "h102.json",
+"expect": "E_FORMAT",
+"what": "base64 url-safe alphabet"
+},
+{
+"id": "g01",
+"file": "g01.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 1.0.0"
+},
+{
+"id": "g02",
+"file": "g02.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 1.0.9 (with a suffix)"
+},
+{
+"id": "g03",
+"file": "g03.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 0.12.3"
+},
+{
+"id": "g04",
+"file": "g04.json",
+"expect": "E_UNSUPPORTED",
+"what": "d1: rswiglu, meta.producer nnx-tfm 1.0.0-rc1"
+},
+{
+"id": "g05",
+"file": "g05.json",
+"expect": "E_UNSUPPORTED",
+"what": "pooled: rswiglu, meta.fit without meta.producer (fit.py before 1.1.0)"
+},
+{
+"id": "g06",
+"file": "g06.json",
+"expect": "E_UNSUPPORTED",
+"what": "d1: rswiglu (hidden 1), meta.fit without meta.producer"
+},
+{
+"id": "g07",
+"file": "g07.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 1.1.0"
+},
+{
+"id": "g08",
+"file": "g08.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 1.10.0"
+},
+{
+"id": "g09",
+"file": "g09.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 2.0.0"
+},
+{
+"id": "g10",
+"file": "g10.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer nnx-tfm 1.1.0 and meta.fit"
+},
+{
+"id": "g11",
+"file": "g11.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer not of the form X.Y.Z (nnx-tfm 1.0)"
+},
+{
+"id": "g12",
+"file": "g12.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer with a 10-digit part"
+},
+{
+"id": "g13",
+"file": "g13.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer of another tool"
+},
+{
+"id": "g14",
+"file": "g14.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.producer a number"
+},
+{
+"id": "g15",
+"file": "g15.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta.fit not an object"
+},
+{
+"id": "g16",
+"file": "g16.json",
+"expect": "ok",
+"what": "pooled: rswiglu, meta not an object"
+},
+{
+"id": "g17",
+"file": "g17.json",
+"expect": "ok",
+"what": "kv: relu, meta.producer nnx-tfm 1.0.0 (only rswiglu changed)"
+},
+{
+"id": "g18",
+"file": "g18.json",
+"expect": "ok",
+"what": "ctx: swiglu, meta.fit without meta.producer"
+},
+{
+"id": "g19",
+"file": "g19.json",
+"expect": "ok",
+"what": "mlp0: MLP rsilu, meta.producer nnx-tfm 1.0.0 (the MLP's rsilu is unchanged)"
+},
+{
+"id": "v-q",
+"file": "v-q.json",
+"expect": "ok",
+"what": "canonical qswiglu (pooled structure)"
+},
+{
+"id": "q01",
+"file": "q01.json",
+"expect": "ok",
+"what": "qswiglu file without ffn.kind (the default)"
+},
+{
+"id": "q02",
+"file": "q02.json",
+"expect": "ok",
+"what": "qswiglu file without ffn (all defaults)"
+},
+{
+"id": "q03",
+"file": "q03.json",
+"expect": "ok",
+"what": "qswiglu, meta.producer nnx-tfm 1.0.0 (the 1.1.0 guard is rswiglu only)"
+},
+{
+"id": "q04",
+"file": "q04.json",
+"expect": "ok",
+"what": "qswiglu, meta.fit without meta.producer"
+},
+{
+"id": "q05",
+"file": "q05.json",
+"expect": "ok",
+"what": "no ffn.kind, meta.producer nnx-tfm 1.1.0: read as qswiglu (DESIGN.md §2.7)"
+},
+{
+"id": "q06",
+"file": "q06.json",
+"expect": "E_VALUE",
+"what": "ffn.kind QSwiGLU (names are case-sensitive)"
+},
+{
+"id": "q07",
+"file": "q07.json",
+"expect": "E_VALUE",
+"what": "ffn.kind qsilu (the activation, not an FFN kind)"
+},
+{
+"id": "q08",
+"file": "q08.json",
+"expect": "E_VALUE",
+"what": "ffn.kind with a trailing space"
+},
+{
+"id": "q09",
+"file": "q09.json",
+"expect": "E_SHAPE",
+"what": "qswiglu, hidden 9 with the tensors of hidden 8"
+},
+{
+"id": "q10",
+"file": "q10.json",
+"expect": "ok",
+"what": "MLP act qsilu (1.4.0; E_VALUE before)"
+},
+{
+"id": "v-d1q",
+"file": "v-d1q.json",
+"expect": "ok",
+"what": "qswiglu, d = 1, hidden 1"
+},
+{
+"id": "v-kvq",
+"file": "v-kvq.json",
+"expect": "ok",
+"what": "qswiglu hidden 13, embedded base64"
+},
+{
+"id": "q11",
+"file": "q11.json",
+"expect": "E_VALUE",
+"what": "MLP act QSiLU (names are case-sensitive)"
+},
+{
+"id": "q12",
+"file": "q12.json",
+"expect": "E_VALUE",
+"what": "MLP act qswiglu (an FFN kind, not an MLP activation)"
+},
+{
+"id": "v-mq",
+"file": "v-mq.json",
+"expect": "ok",
+"what": "canonical MLP with act qsilu (1.4.0)"
+},
+{
+"id": "v-rms",
+"file": "v-rms.json",
+"expect": "ok",
+"what": "canonical rmsnorm without bias (kv structure)"
+},
+{
+"id": "v-rmsb",
+"file": "v-rmsb.json",
+"expect": "ok",
+"what": "canonical rmsnorm with bias (pooled structure)"
+},
+{
+"id": "v-rms-ctx",
+"file": "v-rms-ctx.json",
+"expect": "ok",
+"what": "rmsnorm, bias false given, eps 0.001 (context-only structure)"
+},
+{
+"id": "v-rms-d1",
+"file": "v-rms-d1.json",
+"expect": "ok",
+"what": "rmsnorm without bias, d = 1"
+},
+{
+"id": "v-rmsb-b64",
+"file": "v-rmsb-b64.json",
+"expect": "ok",
+"what": "rmsnorm with bias, embedded base64 (kv structure)"
+},
+{
+"id": "rs001",
+"file": "rs001.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ bogusKey"
+},
+{
+"id": "rs002",
+"file": "rs002.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: reserved key positions @ positions"
+},
+{
+"id": "rs003",
+"file": "rs003.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: reserved key cache @ cache"
+},
+{
+"id": "rs004",
+"file": "rs004.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: wrong type @ name"
+},
+{
+"id": "rs005",
+"file": "rs005.json",
+"expect": "E_SCHEMA",
+"what": "rms: d: wrong type @ d"
+},
+{
+"id": "rs006",
+"file": "rs006.json",
+"expect": "E_SCHEMA",
+"what": "rms: d: missing @ d"
+},
+{
+"id": "rs007",
+"file": "rs007.json",
+"expect": "E_SCHEMA",
+"what": "rms: d: 64.5 @ d"
+},
+{
+"id": "rs008",
+"file": "rs008.json",
+"expect": "E_SCHEMA",
+"what": "rms: d: true @ d"
+},
+{
+"id": "rs009",
+"file": "rs009.json",
+"expect": "E_VALUE",
+"what": "rms: d: below min @ d"
+},
+{
+"id": "rs010",
+"file": "rs010.json",
+"expect": "E_VALUE",
+"what": "rms: d: above max @ d"
+},
+{
+"id": "rs011",
+"file": "rs011.json",
+"expect": "E_SCHEMA",
+"what": "rms: layers: wrong type @ layers"
+},
+{
+"id": "rs012",
+"file": "rs012.json",
+"expect": "E_SCHEMA",
+"what": "rms: layers: missing @ layers"
+},
+{
+"id": "rs013",
+"file": "rs013.json",
+"expect": "E_SCHEMA",
+"what": "rms: layers: 64.5 @ layers"
+},
+{
+"id": "rs014",
+"file": "rs014.json",
+"expect": "E_SCHEMA",
+"what": "rms: layers: true @ layers"
+},
+{
+"id": "rs015",
+"file": "rs015.json",
+"expect": "E_VALUE",
+"what": "rms: layers: below min @ layers"
+},
+{
+"id": "rs016",
+"file": "rs016.json",
+"expect": "E_VALUE",
+"what": "rms: layers: above max @ layers"
+},
+{
+"id": "rs017",
+"file": "rs017.json",
+"expect": "E_SCHEMA",
+"what": "rms: attention: wrong type @ attention"
+},
+{
+"id": "rs018",
+"file": "rs018.json",
+"expect": "E_SCHEMA",
+"what": "rms: attention: missing @ attention"
+},
+{
+"id": "rs019",
+"file": "rs019.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ attention.bogusKey"
+},
+{
+"id": "rs020",
+"file": "rs020.json",
+"expect": "E_SCHEMA",
+"what": "rms: heads: wrong type @ attention.heads"
+},
+{
+"id": "rs021",
+"file": "rs021.json",
+"expect": "E_SCHEMA",
+"what": "rms: heads: missing @ attention.heads"
+},
+{
+"id": "rs022",
+"file": "rs022.json",
+"expect": "E_SCHEMA",
+"what": "rms: heads: 64.5 @ attention.heads"
+},
+{
+"id": "rs023",
+"file": "rs023.json",
+"expect": "E_SCHEMA",
+"what": "rms: heads: true @ attention.heads"
+},
+{
+"id": "rs024",
+"file": "rs024.json",
+"expect": "E_VALUE",
+"what": "rms: heads: below min @ attention.heads"
+},
+{
+"id": "rs025",
+"file": "rs025.json",
+"expect": "E_VALUE",
+"what": "rms: heads: above max @ attention.heads"
+},
+{
+"id": "rs026",
+"file": "rs026.json",
+"expect": "E_SCHEMA",
+"what": "rms: headDim: wrong type @ attention.headDim"
+},
+{
+"id": "rs027",
+"file": "rs027.json",
+"expect": "E_SCHEMA",
+"what": "rms: headDim: 64.5 @ attention.headDim"
+},
+{
+"id": "rs028",
+"file": "rs028.json",
+"expect": "E_SCHEMA",
+"what": "rms: headDim: true @ attention.headDim"
+},
+{
+"id": "rs029",
+"file": "rs029.json",
+"expect": "E_VALUE",
+"what": "rms: headDim: below min @ attention.headDim"
+},
+{
+"id": "rs030",
+"file": "rs030.json",
+"expect": "E_VALUE",
+"what": "rms: headDim: above max @ attention.headDim"
+},
+{
+"id": "rs031",
+"file": "rs031.json",
+"expect": "E_SCHEMA",
+"what": "rms: bias: wrong type @ attention.bias"
+},
+{
+"id": "rs032",
+"file": "rs032.json",
+"expect": "E_SCHEMA",
+"what": "rms: mask: wrong type @ attention.mask"
+},
+{
+"id": "rs033",
+"file": "rs033.json",
+"expect": "E_VALUE",
+"what": "rms: mask: unknown value @ attention.mask"
+},
+{
+"id": "rs034",
+"file": "rs034.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: mask: unsupported causal @ attention.mask"
+},
+{
+"id": "rs035",
+"file": "rs035.json",
+"expect": "E_SCHEMA",
+"what": "rms: ffn: wrong type @ ffn"
+},
+{
+"id": "rs036",
+"file": "rs036.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ ffn.bogusKey"
+},
+{
+"id": "rs037",
+"file": "rs037.json",
+"expect": "E_SCHEMA",
+"what": "rms: kind: wrong type @ ffn.kind"
+},
+{
+"id": "rs038",
+"file": "rs038.json",
+"expect": "E_VALUE",
+"what": "rms: kind: unknown value @ ffn.kind"
+},
+{
+"id": "rs039",
+"file": "rs039.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: kind: unsupported reglu @ ffn.kind"
+},
+{
+"id": "rs040",
+"file": "rs040.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: kind: unsupported relu2 @ ffn.kind"
+},
+{
+"id": "rs041",
+"file": "rs041.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: kind: unsupported gelu @ ffn.kind"
+},
+{
+"id": "rs042",
+"file": "rs042.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: kind: unsupported geglu @ ffn.kind"
+},
+{
+"id": "rs043",
+"file": "rs043.json",
+"expect": "E_SCHEMA",
+"what": "rms: hidden: wrong type @ ffn.hidden"
+},
+{
+"id": "rs044",
+"file": "rs044.json",
+"expect": "E_SCHEMA",
+"what": "rms: hidden: 64.5 @ ffn.hidden"
+},
+{
+"id": "rs045",
+"file": "rs045.json",
+"expect": "E_SCHEMA",
+"what": "rms: hidden: true @ ffn.hidden"
+},
+{
+"id": "rs046",
+"file": "rs046.json",
+"expect": "E_VALUE",
+"what": "rms: hidden: below min @ ffn.hidden"
+},
+{
+"id": "rs047",
+"file": "rs047.json",
+"expect": "E_VALUE",
+"what": "rms: hidden: above max @ ffn.hidden"
+},
+{
+"id": "rs048",
+"file": "rs048.json",
+"expect": "E_SCHEMA",
+"what": "rms: bias: wrong type @ ffn.bias"
+},
+{
+"id": "rs049",
+"file": "rs049.json",
+"expect": "E_SCHEMA",
+"what": "rms: norm: wrong type @ norm"
+},
+{
+"id": "rs050",
+"file": "rs050.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ norm.bogusKey"
+},
+{
+"id": "rs051",
+"file": "rs051.json",
+"expect": "E_SCHEMA",
+"what": "rms: kind: wrong type @ norm.kind"
+},
+{
+"id": "rs052",
+"file": "rs052.json",
+"expect": "E_VALUE",
+"what": "rms: kind: unknown value @ norm.kind"
+},
+{
+"id": "rs053",
+"file": "rs053.json",
+"expect": "E_SCHEMA",
+"what": "rms: eps: wrong type @ norm.eps"
+},
+{
+"id": "rs054",
+"file": "rs054.json",
+"expect": "E_VALUE",
+"what": "rms: eps: zero @ norm.eps"
+},
+{
+"id": "rs055",
+"file": "rs055.json",
+"expect": "E_VALUE",
+"what": "rms: eps: negative @ norm.eps"
+},
+{
+"id": "rs056",
+"file": "rs056.json",
+"expect": "E_SCHEMA",
+"what": "rms: eps: true @ norm.eps"
+},
+{
+"id": "rs057",
+"file": "rs057.json",
+"expect": "E_VALUE",
+"what": "rms: eps: below min @ norm.eps"
+},
+{
+"id": "rs058",
+"file": "rs058.json",
+"expect": "E_VALUE",
+"what": "rms: eps: smallest double @ norm.eps"
+},
+{
+"id": "rs059",
+"file": "rs059.json",
+"expect": "E_SCHEMA",
+"what": "rms: typeEmbedding: wrong type @ typeEmbedding"
+},
+{
+"id": "rs060",
+"file": "rs060.json",
+"expect": "E_SCHEMA",
+"what": "rms: inputs: wrong type @ inputs"
+},
+{
+"id": "rs061",
+"file": "rs061.json",
+"expect": "E_SCHEMA",
+"what": "rms: inputs: missing @ inputs"
+},
+{
+"id": "rs062",
+"file": "rs062.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ inputs.bogusKey"
+},
+{
+"id": "rs063",
+"file": "rs063.json",
+"expect": "E_SCHEMA",
+"what": "rms: ctx: wrong type @ inputs.ctx"
+},
+{
+"id": "rs064",
+"file": "rs064.json",
+"expect": "E_SCHEMA",
+"what": "rms: ctx: missing @ inputs.ctx"
+},
+{
+"id": "rs065",
+"file": "rs065.json",
+"expect": "E_SCHEMA",
+"what": "rms: ctx: 64.5 @ inputs.ctx"
+},
+{
+"id": "rs066",
+"file": "rs066.json",
+"expect": "E_SCHEMA",
+"what": "rms: ctx: true @ inputs.ctx"
+},
+{
+"id": "rs067",
+"file": "rs067.json",
+"expect": "E_VALUE",
+"what": "rms: ctx: below min @ inputs.ctx"
+},
+{
+"id": "rs068",
+"file": "rs068.json",
+"expect": "E_VALUE",
+"what": "rms: ctx: above max @ inputs.ctx"
+},
+{
+"id": "rs069",
+"file": "rs069.json",
+"expect": "E_SCHEMA",
+"what": "rms: cand: wrong type @ inputs.cand"
+},
+{
+"id": "rs070",
+"file": "rs070.json",
+"expect": "E_SCHEMA",
+"what": "rms: cand: 64.5 @ inputs.cand"
+},
+{
+"id": "rs071",
+"file": "rs071.json",
+"expect": "E_SCHEMA",
+"what": "rms: cand: true @ inputs.cand"
+},
+{
+"id": "rs072",
+"file": "rs072.json",
+"expect": "E_VALUE",
+"what": "rms: cand: below min @ inputs.cand"
+},
+{
+"id": "rs073",
+"file": "rs073.json",
+"expect": "E_VALUE",
+"what": "rms: cand: above max @ inputs.cand"
+},
+{
+"id": "rs074",
+"file": "rs074.json",
+"expect": "E_SCHEMA",
+"what": "rms: projections: wrong type @ projections"
+},
+{
+"id": "rs075",
+"file": "rs075.json",
+"expect": "E_SCHEMA",
+"what": "rms: projections: missing @ projections"
+},
+{
+"id": "rs076",
+"file": "rs076.json",
+"expect": "E_VALUE",
+"what": "rms: projections: empty @ projections"
+},
+{
+"id": "rs077",
+"file": "rs077.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ projections.0.bogusKey"
+},
+{
+"id": "rs078",
+"file": "rs078.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: wrong type @ projections.0.name"
+},
+{
+"id": "rs079",
+"file": "rs079.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: missing @ projections.0.name"
+},
+{
+"id": "rs080",
+"file": "rs080.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: breaks pattern @ projections.0.name"
+},
+{
+"id": "rs081",
+"file": "rs081.json",
+"expect": "E_SCHEMA",
+"what": "rms: in: wrong type @ projections.0.in"
+},
+{
+"id": "rs082",
+"file": "rs082.json",
+"expect": "E_SCHEMA",
+"what": "rms: in: missing @ projections.0.in"
+},
+{
+"id": "rs083",
+"file": "rs083.json",
+"expect": "E_SCHEMA",
+"what": "rms: in: 64.5 @ projections.0.in"
+},
+{
+"id": "rs084",
+"file": "rs084.json",
+"expect": "E_SCHEMA",
+"what": "rms: in: true @ projections.0.in"
+},
+{
+"id": "rs085",
+"file": "rs085.json",
+"expect": "E_VALUE",
+"what": "rms: in: below min @ projections.0.in"
+},
+{
+"id": "rs086",
+"file": "rs086.json",
+"expect": "E_VALUE",
+"what": "rms: in: above max @ projections.0.in"
+},
+{
+"id": "rs087",
+"file": "rs087.json",
+"expect": "E_SCHEMA",
+"what": "rms: bias: wrong type @ projections.0.bias"
+},
+{
+"id": "rs088",
+"file": "rs088.json",
+"expect": "E_SCHEMA",
+"what": "rms: tokens: wrong type @ tokens"
+},
+{
+"id": "rs089",
+"file": "rs089.json",
+"expect": "E_SCHEMA",
+"what": "rms: tokens: missing @ tokens"
+},
+{
+"id": "rs090",
+"file": "rs090.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ tokens.bogusKey"
+},
+{
+"id": "rs091",
+"file": "rs091.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: reserved key step @ tokens.step"
+},
+{
+"id": "rs092",
+"file": "rs092.json",
+"expect": "E_SCHEMA",
+"what": "rms: ctx: wrong type @ tokens.ctx"
+},
+{
+"id": "rs093",
+"file": "rs093.json",
+"expect": "E_SCHEMA",
+"what": "rms: ctx: missing @ tokens.ctx"
+},
+{
+"id": "rs094",
+"file": "rs094.json",
+"expect": "E_VALUE",
+"what": "rms: ctx: empty @ tokens.ctx"
+},
+{
+"id": "rs095",
+"file": "rs095.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ tokens.ctx.0.bogusKey"
+},
+{
+"id": "rs096",
+"file": "rs096.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: wrong type @ tokens.ctx.0.name"
+},
+{
+"id": "rs097",
+"file": "rs097.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: missing @ tokens.ctx.0.name"
+},
+{
+"id": "rs098",
+"file": "rs098.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: breaks pattern @ tokens.ctx.0.name"
+},
+{
+"id": "rs099",
+"file": "rs099.json",
+"expect": "E_SCHEMA",
+"what": "rms: parts: wrong type @ tokens.ctx.0.parts"
+},
+{
+"id": "rs100",
+"file": "rs100.json",
+"expect": "E_SCHEMA",
+"what": "rms: parts: missing @ tokens.ctx.0.parts"
+},
+{
+"id": "rs101",
+"file": "rs101.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ tokens.ctx.0.parts.0.bogusKey"
+},
+{
+"id": "rs102",
+"file": "rs102.json",
+"expect": "E_SCHEMA",
+"what": "rms: proj: wrong type @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "rs103",
+"file": "rs103.json",
+"expect": "E_SCHEMA",
+"what": "rms: proj: missing @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "rs104",
+"file": "rs104.json",
+"expect": "E_SCHEMA",
+"what": "rms: proj: breaks pattern @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "rs105",
+"file": "rs105.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols: wrong type @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "rs106",
+"file": "rs106.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols: missing @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "rs107",
+"file": "rs107.json",
+"expect": "E_VALUE",
+"what": "rms: cols: empty @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "rs108",
+"file": "rs108.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols[0]: not a pair @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "rs109",
+"file": "rs109.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols[0]: float @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "rs110",
+"file": "rs110.json",
+"expect": "E_SCHEMA",
+"what": "rms: cand: wrong type @ tokens.cand"
+},
+{
+"id": "rs111",
+"file": "rs111.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ tokens.cand.bogusKey"
+},
+{
+"id": "rs112",
+"file": "rs112.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: wrong type @ tokens.cand.name"
+},
+{
+"id": "rs113",
+"file": "rs113.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: missing @ tokens.cand.name"
+},
+{
+"id": "rs114",
+"file": "rs114.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: breaks pattern @ tokens.cand.name"
+},
+{
+"id": "rs115",
+"file": "rs115.json",
+"expect": "E_SCHEMA",
+"what": "rms: parts: wrong type @ tokens.cand.parts"
+},
+{
+"id": "rs116",
+"file": "rs116.json",
+"expect": "E_SCHEMA",
+"what": "rms: parts: missing @ tokens.cand.parts"
+},
+{
+"id": "rs117",
+"file": "rs117.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ tokens.cand.parts.0.bogusKey"
+},
+{
+"id": "rs118",
+"file": "rs118.json",
+"expect": "E_SCHEMA",
+"what": "rms: proj: wrong type @ tokens.cand.parts.0.proj"
+},
+{
+"id": "rs119",
+"file": "rs119.json",
+"expect": "E_SCHEMA",
+"what": "rms: proj: missing @ tokens.cand.parts.0.proj"
+},
+{
+"id": "rs120",
+"file": "rs120.json",
+"expect": "E_SCHEMA",
+"what": "rms: proj: breaks pattern @ tokens.cand.parts.0.proj"
+},
+{
+"id": "rs121",
+"file": "rs121.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols: wrong type @ tokens.cand.parts.0.cols"
+},
+{
+"id": "rs122",
+"file": "rs122.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols: missing @ tokens.cand.parts.0.cols"
+},
+{
+"id": "rs123",
+"file": "rs123.json",
+"expect": "E_VALUE",
+"what": "rms: cols: empty @ tokens.cand.parts.0.cols"
+},
+{
+"id": "rs124",
+"file": "rs124.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols[0]: not a pair @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "rs125",
+"file": "rs125.json",
+"expect": "E_SCHEMA",
+"what": "rms: cols[0]: float @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "rs126",
+"file": "rs126.json",
+"expect": "E_SCHEMA",
+"what": "rms: outputs: wrong type @ outputs"
+},
+{
+"id": "rs127",
+"file": "rs127.json",
+"expect": "E_SCHEMA",
+"what": "rms: outputs: missing @ outputs"
+},
+{
+"id": "rs128",
+"file": "rs128.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ outputs.bogusKey"
+},
+{
+"id": "rs129",
+"file": "rs129.json",
+"expect": "E_SCHEMA",
+"what": "rms: cand: wrong type @ outputs.cand"
+},
+{
+"id": "rs130",
+"file": "rs130.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ outputs.cand.bogusKey"
+},
+{
+"id": "rs131",
+"file": "rs131.json",
+"expect": "E_SCHEMA",
+"what": "rms: n: wrong type @ outputs.cand.n"
+},
+{
+"id": "rs132",
+"file": "rs132.json",
+"expect": "E_SCHEMA",
+"what": "rms: n: missing @ outputs.cand.n"
+},
+{
+"id": "rs133",
+"file": "rs133.json",
+"expect": "E_SCHEMA",
+"what": "rms: n: 64.5 @ outputs.cand.n"
+},
+{
+"id": "rs134",
+"file": "rs134.json",
+"expect": "E_SCHEMA",
+"what": "rms: n: true @ outputs.cand.n"
+},
+{
+"id": "rs135",
+"file": "rs135.json",
+"expect": "E_VALUE",
+"what": "rms: n: below min @ outputs.cand.n"
+},
+{
+"id": "rs136",
+"file": "rs136.json",
+"expect": "E_VALUE",
+"what": "rms: n: above max @ outputs.cand.n"
+},
+{
+"id": "rs137",
+"file": "rs137.json",
+"expect": "E_SCHEMA",
+"what": "rms: pooled: wrong type @ outputs.cand.pooled"
+},
+{
+"id": "rs138",
+"file": "rs138.json",
+"expect": "E_SCHEMA",
+"what": "rms: weights: wrong type @ weights"
+},
+{
+"id": "rs139",
+"file": "rs139.json",
+"expect": "E_SCHEMA",
+"what": "rms: weights: missing @ weights"
+},
+{
+"id": "rs140",
+"file": "rs140.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ weights.bogusKey"
+},
+{
+"id": "rs141",
+"file": "rs141.json",
+"expect": "E_SCHEMA",
+"what": "rms: dtype: wrong type @ weights.dtype"
+},
+{
+"id": "rs142",
+"file": "rs142.json",
+"expect": "E_SCHEMA",
+"what": "rms: dtype: missing @ weights.dtype"
+},
+{
+"id": "rs143",
+"file": "rs143.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: dtype: unknown value @ weights.dtype"
+},
+{
+"id": "rs144",
+"file": "rs144.json",
+"expect": "E_SCHEMA",
+"what": "rms: endian: wrong type @ weights.endian"
+},
+{
+"id": "rs145",
+"file": "rs145.json",
+"expect": "E_SCHEMA",
+"what": "rms: endian: missing @ weights.endian"
+},
+{
+"id": "rs146",
+"file": "rs146.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: endian: unknown value @ weights.endian"
+},
+{
+"id": "rs147",
+"file": "rs147.json",
+"expect": "E_SCHEMA",
+"what": "rms: align: wrong type @ weights.align"
+},
+{
+"id": "rs148",
+"file": "rs148.json",
+"expect": "E_SCHEMA",
+"what": "rms: align: missing @ weights.align"
+},
+{
+"id": "rs149",
+"file": "rs149.json",
+"expect": "E_SCHEMA",
+"what": "rms: align: 64.5 @ weights.align"
+},
+{
+"id": "rs150",
+"file": "rs150.json",
+"expect": "E_SCHEMA",
+"what": "rms: align: true @ weights.align"
+},
+{
+"id": "rs151",
+"file": "rs151.json",
+"expect": "E_UNSUPPORTED",
+"what": "rms: align: not in enum @ weights.align"
+},
+{
+"id": "rs152",
+"file": "rs152.json",
+"expect": "E_SCHEMA",
+"what": "rms: file: wrong type @ weights.file"
+},
+{
+"id": "rs153",
+"file": "rs153.json",
+"expect": "E_SCHEMA",
+"what": "rms: file: breaks pattern @ weights.file"
+},
+{
+"id": "rs154",
+"file": "rs154.json",
+"expect": "E_SCHEMA",
+"what": "rms: bytes: wrong type @ weights.bytes"
+},
+{
+"id": "rs155",
+"file": "rs155.json",
+"expect": "E_SCHEMA",
+"what": "rms: bytes: missing @ weights.bytes"
+},
+{
+"id": "rs156",
+"file": "rs156.json",
+"expect": "E_SCHEMA",
+"what": "rms: bytes: 64.5 @ weights.bytes"
+},
+{
+"id": "rs157",
+"file": "rs157.json",
+"expect": "E_SCHEMA",
+"what": "rms: bytes: true @ weights.bytes"
+},
+{
+"id": "rs158",
+"file": "rs158.json",
+"expect": "E_SCHEMA",
+"what": "rms: sha256: wrong type @ weights.sha256"
+},
+{
+"id": "rs159",
+"file": "rs159.json",
+"expect": "E_SCHEMA",
+"what": "rms: sha256: missing @ weights.sha256"
+},
+{
+"id": "rs160",
+"file": "rs160.json",
+"expect": "E_SCHEMA",
+"what": "rms: sha256: breaks pattern @ weights.sha256"
+},
+{
+"id": "rs161",
+"file": "rs161.json",
+"expect": "E_SCHEMA",
+"what": "rms: tensors: wrong type @ weights.tensors"
+},
+{
+"id": "rs162",
+"file": "rs162.json",
+"expect": "E_SCHEMA",
+"what": "rms: tensors: missing @ weights.tensors"
+},
+{
+"id": "rs163",
+"file": "rs163.json",
+"expect": "E_SCHEMA",
+"what": "rms: unknown key @ weights.tensors.0.bogusKey"
+},
+{
+"id": "rs164",
+"file": "rs164.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: wrong type @ weights.tensors.0.name"
+},
+{
+"id": "rs165",
+"file": "rs165.json",
+"expect": "E_SCHEMA",
+"what": "rms: name: missing @ weights.tensors.0.name"
+},
+{
+"id": "rs166",
+"file": "rs166.json",
+"expect": "E_SCHEMA",
+"what": "rms: shape: wrong type @ weights.tensors.0.shape"
+},
+{
+"id": "rs167",
+"file": "rs167.json",
+"expect": "E_SCHEMA",
+"what": "rms: shape: missing @ weights.tensors.0.shape"
+},
+{
+"id": "rs168",
+"file": "rs168.json",
+"expect": "E_SCHEMA",
+"what": "rms: shape[0]: string @ weights.tensors.0.shape.0"
+},
+{
+"id": "rs169",
+"file": "rs169.json",
+"expect": "E_SCHEMA",
+"what": "rms: offset: wrong type @ weights.tensors.0.offset"
+},
+{
+"id": "rs170",
+"file": "rs170.json",
+"expect": "E_SCHEMA",
+"what": "rms: offset: missing @ weights.tensors.0.offset"
+},
+{
+"id": "rs171",
+"file": "rs171.json",
+"expect": "E_SCHEMA",
+"what": "rms: offset: 64.5 @ weights.tensors.0.offset"
+},
+{
+"id": "rs172",
+"file": "rs172.json",
+"expect": "E_SCHEMA",
+"what": "rms: offset: true @ weights.tensors.0.offset"
+},
+{
+"id": "rs173",
+"file": "rs173.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ bogusKey"
+},
+{
+"id": "rs174",
+"file": "rs174.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: reserved key positions @ positions"
+},
+{
+"id": "rs175",
+"file": "rs175.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: reserved key cache @ cache"
+},
+{
+"id": "rs176",
+"file": "rs176.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: wrong type @ name"
+},
+{
+"id": "rs177",
+"file": "rs177.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: d: wrong type @ d"
+},
+{
+"id": "rs178",
+"file": "rs178.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: d: missing @ d"
+},
+{
+"id": "rs179",
+"file": "rs179.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: d: 64.5 @ d"
+},
+{
+"id": "rs180",
+"file": "rs180.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: d: true @ d"
+},
+{
+"id": "rs181",
+"file": "rs181.json",
+"expect": "E_VALUE",
+"what": "rmsb: d: below min @ d"
+},
+{
+"id": "rs182",
+"file": "rs182.json",
+"expect": "E_VALUE",
+"what": "rmsb: d: above max @ d"
+},
+{
+"id": "rs183",
+"file": "rs183.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: layers: wrong type @ layers"
+},
+{
+"id": "rs184",
+"file": "rs184.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: layers: missing @ layers"
+},
+{
+"id": "rs185",
+"file": "rs185.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: layers: 64.5 @ layers"
+},
+{
+"id": "rs186",
+"file": "rs186.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: layers: true @ layers"
+},
+{
+"id": "rs187",
+"file": "rs187.json",
+"expect": "E_VALUE",
+"what": "rmsb: layers: below min @ layers"
+},
+{
+"id": "rs188",
+"file": "rs188.json",
+"expect": "E_VALUE",
+"what": "rmsb: layers: above max @ layers"
+},
+{
+"id": "rs189",
+"file": "rs189.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: attention: wrong type @ attention"
+},
+{
+"id": "rs190",
+"file": "rs190.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: attention: missing @ attention"
+},
+{
+"id": "rs191",
+"file": "rs191.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ attention.bogusKey"
+},
+{
+"id": "rs192",
+"file": "rs192.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: heads: wrong type @ attention.heads"
+},
+{
+"id": "rs193",
+"file": "rs193.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: heads: missing @ attention.heads"
+},
+{
+"id": "rs194",
+"file": "rs194.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: heads: 64.5 @ attention.heads"
+},
+{
+"id": "rs195",
+"file": "rs195.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: heads: true @ attention.heads"
+},
+{
+"id": "rs196",
+"file": "rs196.json",
+"expect": "E_VALUE",
+"what": "rmsb: heads: below min @ attention.heads"
+},
+{
+"id": "rs197",
+"file": "rs197.json",
+"expect": "E_VALUE",
+"what": "rmsb: heads: above max @ attention.heads"
+},
+{
+"id": "rs198",
+"file": "rs198.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: headDim: wrong type @ attention.headDim"
+},
+{
+"id": "rs199",
+"file": "rs199.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: headDim: 64.5 @ attention.headDim"
+},
+{
+"id": "rs200",
+"file": "rs200.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: headDim: true @ attention.headDim"
+},
+{
+"id": "rs201",
+"file": "rs201.json",
+"expect": "E_VALUE",
+"what": "rmsb: headDim: below min @ attention.headDim"
+},
+{
+"id": "rs202",
+"file": "rs202.json",
+"expect": "E_VALUE",
+"what": "rmsb: headDim: above max @ attention.headDim"
+},
+{
+"id": "rs203",
+"file": "rs203.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bias: wrong type @ attention.bias"
+},
+{
+"id": "rs204",
+"file": "rs204.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: mask: wrong type @ attention.mask"
+},
+{
+"id": "rs205",
+"file": "rs205.json",
+"expect": "E_VALUE",
+"what": "rmsb: mask: unknown value @ attention.mask"
+},
+{
+"id": "rs206",
+"file": "rs206.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: mask: unsupported causal @ attention.mask"
+},
+{
+"id": "rs207",
+"file": "rs207.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ffn: wrong type @ ffn"
+},
+{
+"id": "rs208",
+"file": "rs208.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ ffn.bogusKey"
+},
+{
+"id": "rs209",
+"file": "rs209.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: kind: wrong type @ ffn.kind"
+},
+{
+"id": "rs210",
+"file": "rs210.json",
+"expect": "E_VALUE",
+"what": "rmsb: kind: unknown value @ ffn.kind"
+},
+{
+"id": "rs211",
+"file": "rs211.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: kind: unsupported reglu @ ffn.kind"
+},
+{
+"id": "rs212",
+"file": "rs212.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: kind: unsupported relu2 @ ffn.kind"
+},
+{
+"id": "rs213",
+"file": "rs213.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: kind: unsupported gelu @ ffn.kind"
+},
+{
+"id": "rs214",
+"file": "rs214.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: kind: unsupported geglu @ ffn.kind"
+},
+{
+"id": "rs215",
+"file": "rs215.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: hidden: wrong type @ ffn.hidden"
+},
+{
+"id": "rs216",
+"file": "rs216.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: hidden: 64.5 @ ffn.hidden"
+},
+{
+"id": "rs217",
+"file": "rs217.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: hidden: true @ ffn.hidden"
+},
+{
+"id": "rs218",
+"file": "rs218.json",
+"expect": "E_VALUE",
+"what": "rmsb: hidden: below min @ ffn.hidden"
+},
+{
+"id": "rs219",
+"file": "rs219.json",
+"expect": "E_VALUE",
+"what": "rmsb: hidden: above max @ ffn.hidden"
+},
+{
+"id": "rs220",
+"file": "rs220.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bias: wrong type @ ffn.bias"
+},
+{
+"id": "rs221",
+"file": "rs221.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: norm: wrong type @ norm"
+},
+{
+"id": "rs222",
+"file": "rs222.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ norm.bogusKey"
+},
+{
+"id": "rs223",
+"file": "rs223.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: kind: wrong type @ norm.kind"
+},
+{
+"id": "rs224",
+"file": "rs224.json",
+"expect": "E_VALUE",
+"what": "rmsb: kind: unknown value @ norm.kind"
+},
+{
+"id": "rs225",
+"file": "rs225.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: eps: wrong type @ norm.eps"
+},
+{
+"id": "rs226",
+"file": "rs226.json",
+"expect": "E_VALUE",
+"what": "rmsb: eps: zero @ norm.eps"
+},
+{
+"id": "rs227",
+"file": "rs227.json",
+"expect": "E_VALUE",
+"what": "rmsb: eps: negative @ norm.eps"
+},
+{
+"id": "rs228",
+"file": "rs228.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: eps: true @ norm.eps"
+},
+{
+"id": "rs229",
+"file": "rs229.json",
+"expect": "E_VALUE",
+"what": "rmsb: eps: below min @ norm.eps"
+},
+{
+"id": "rs230",
+"file": "rs230.json",
+"expect": "E_VALUE",
+"what": "rmsb: eps: smallest double @ norm.eps"
+},
+{
+"id": "rs231",
+"file": "rs231.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bias: wrong type @ norm.bias"
+},
+{
+"id": "rs232",
+"file": "rs232.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: typeEmbedding: wrong type @ typeEmbedding"
+},
+{
+"id": "rs233",
+"file": "rs233.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: inputs: wrong type @ inputs"
+},
+{
+"id": "rs234",
+"file": "rs234.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: inputs: missing @ inputs"
+},
+{
+"id": "rs235",
+"file": "rs235.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ inputs.bogusKey"
+},
+{
+"id": "rs236",
+"file": "rs236.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: wrong type @ inputs.ctx"
+},
+{
+"id": "rs237",
+"file": "rs237.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: missing @ inputs.ctx"
+},
+{
+"id": "rs238",
+"file": "rs238.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: 64.5 @ inputs.ctx"
+},
+{
+"id": "rs239",
+"file": "rs239.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: true @ inputs.ctx"
+},
+{
+"id": "rs240",
+"file": "rs240.json",
+"expect": "E_VALUE",
+"what": "rmsb: ctx: below min @ inputs.ctx"
+},
+{
+"id": "rs241",
+"file": "rs241.json",
+"expect": "E_VALUE",
+"what": "rmsb: ctx: above max @ inputs.ctx"
+},
+{
+"id": "rs242",
+"file": "rs242.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cand: wrong type @ inputs.cand"
+},
+{
+"id": "rs243",
+"file": "rs243.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cand: 64.5 @ inputs.cand"
+},
+{
+"id": "rs244",
+"file": "rs244.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cand: true @ inputs.cand"
+},
+{
+"id": "rs245",
+"file": "rs245.json",
+"expect": "E_VALUE",
+"what": "rmsb: cand: below min @ inputs.cand"
+},
+{
+"id": "rs246",
+"file": "rs246.json",
+"expect": "E_VALUE",
+"what": "rmsb: cand: above max @ inputs.cand"
+},
+{
+"id": "rs247",
+"file": "rs247.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: projections: wrong type @ projections"
+},
+{
+"id": "rs248",
+"file": "rs248.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: projections: missing @ projections"
+},
+{
+"id": "rs249",
+"file": "rs249.json",
+"expect": "E_VALUE",
+"what": "rmsb: projections: empty @ projections"
+},
+{
+"id": "rs250",
+"file": "rs250.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ projections.0.bogusKey"
+},
+{
+"id": "rs251",
+"file": "rs251.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: wrong type @ projections.0.name"
+},
+{
+"id": "rs252",
+"file": "rs252.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: missing @ projections.0.name"
+},
+{
+"id": "rs253",
+"file": "rs253.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: breaks pattern @ projections.0.name"
+},
+{
+"id": "rs254",
+"file": "rs254.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: in: wrong type @ projections.0.in"
+},
+{
+"id": "rs255",
+"file": "rs255.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: in: missing @ projections.0.in"
+},
+{
+"id": "rs256",
+"file": "rs256.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: in: 64.5 @ projections.0.in"
+},
+{
+"id": "rs257",
+"file": "rs257.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: in: true @ projections.0.in"
+},
+{
+"id": "rs258",
+"file": "rs258.json",
+"expect": "E_VALUE",
+"what": "rmsb: in: below min @ projections.0.in"
+},
+{
+"id": "rs259",
+"file": "rs259.json",
+"expect": "E_VALUE",
+"what": "rmsb: in: above max @ projections.0.in"
+},
+{
+"id": "rs260",
+"file": "rs260.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bias: wrong type @ projections.0.bias"
+},
+{
+"id": "rs261",
+"file": "rs261.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: tokens: wrong type @ tokens"
+},
+{
+"id": "rs262",
+"file": "rs262.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: tokens: missing @ tokens"
+},
+{
+"id": "rs263",
+"file": "rs263.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ tokens.bogusKey"
+},
+{
+"id": "rs264",
+"file": "rs264.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: reserved key step @ tokens.step"
+},
+{
+"id": "rs265",
+"file": "rs265.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: wrong type @ tokens.ctx"
+},
+{
+"id": "rs266",
+"file": "rs266.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: missing @ tokens.ctx"
+},
+{
+"id": "rs267",
+"file": "rs267.json",
+"expect": "E_VALUE",
+"what": "rmsb: ctx: empty @ tokens.ctx"
+},
+{
+"id": "rs268",
+"file": "rs268.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ tokens.ctx.0.bogusKey"
+},
+{
+"id": "rs269",
+"file": "rs269.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: wrong type @ tokens.ctx.0.name"
+},
+{
+"id": "rs270",
+"file": "rs270.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: missing @ tokens.ctx.0.name"
+},
+{
+"id": "rs271",
+"file": "rs271.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: breaks pattern @ tokens.ctx.0.name"
+},
+{
+"id": "rs272",
+"file": "rs272.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: parts: wrong type @ tokens.ctx.0.parts"
+},
+{
+"id": "rs273",
+"file": "rs273.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: parts: missing @ tokens.ctx.0.parts"
+},
+{
+"id": "rs274",
+"file": "rs274.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ tokens.ctx.0.parts.0.bogusKey"
+},
+{
+"id": "rs275",
+"file": "rs275.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: proj: wrong type @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "rs276",
+"file": "rs276.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: proj: missing @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "rs277",
+"file": "rs277.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: proj: breaks pattern @ tokens.ctx.0.parts.0.proj"
+},
+{
+"id": "rs278",
+"file": "rs278.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols: wrong type @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "rs279",
+"file": "rs279.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols: missing @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "rs280",
+"file": "rs280.json",
+"expect": "E_VALUE",
+"what": "rmsb: cols: empty @ tokens.ctx.0.parts.0.cols"
+},
+{
+"id": "rs281",
+"file": "rs281.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols[0]: not a pair @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "rs282",
+"file": "rs282.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols[0]: float @ tokens.ctx.0.parts.0.cols.0"
+},
+{
+"id": "rs283",
+"file": "rs283.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cand: wrong type @ tokens.cand"
+},
+{
+"id": "rs284",
+"file": "rs284.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ tokens.cand.bogusKey"
+},
+{
+"id": "rs285",
+"file": "rs285.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: wrong type @ tokens.cand.name"
+},
+{
+"id": "rs286",
+"file": "rs286.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: missing @ tokens.cand.name"
+},
+{
+"id": "rs287",
+"file": "rs287.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: breaks pattern @ tokens.cand.name"
+},
+{
+"id": "rs288",
+"file": "rs288.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: parts: wrong type @ tokens.cand.parts"
+},
+{
+"id": "rs289",
+"file": "rs289.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: parts: missing @ tokens.cand.parts"
+},
+{
+"id": "rs290",
+"file": "rs290.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ tokens.cand.parts.0.bogusKey"
+},
+{
+"id": "rs291",
+"file": "rs291.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: proj: wrong type @ tokens.cand.parts.0.proj"
+},
+{
+"id": "rs292",
+"file": "rs292.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: proj: missing @ tokens.cand.parts.0.proj"
+},
+{
+"id": "rs293",
+"file": "rs293.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: proj: breaks pattern @ tokens.cand.parts.0.proj"
+},
+{
+"id": "rs294",
+"file": "rs294.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols: wrong type @ tokens.cand.parts.0.cols"
+},
+{
+"id": "rs295",
+"file": "rs295.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols: missing @ tokens.cand.parts.0.cols"
+},
+{
+"id": "rs296",
+"file": "rs296.json",
+"expect": "E_VALUE",
+"what": "rmsb: cols: empty @ tokens.cand.parts.0.cols"
+},
+{
+"id": "rs297",
+"file": "rs297.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols[0]: not a pair @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "rs298",
+"file": "rs298.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cols[0]: float @ tokens.cand.parts.0.cols.0"
+},
+{
+"id": "rs299",
+"file": "rs299.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: outputs: wrong type @ outputs"
+},
+{
+"id": "rs300",
+"file": "rs300.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: outputs: missing @ outputs"
+},
+{
+"id": "rs301",
+"file": "rs301.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ outputs.bogusKey"
+},
+{
+"id": "rs302",
+"file": "rs302.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: cand: wrong type @ outputs.cand"
+},
+{
+"id": "rs303",
+"file": "rs303.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ outputs.cand.bogusKey"
+},
+{
+"id": "rs304",
+"file": "rs304.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: wrong type @ outputs.cand.n"
+},
+{
+"id": "rs305",
+"file": "rs305.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: missing @ outputs.cand.n"
+},
+{
+"id": "rs306",
+"file": "rs306.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: 64.5 @ outputs.cand.n"
+},
+{
+"id": "rs307",
+"file": "rs307.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: true @ outputs.cand.n"
+},
+{
+"id": "rs308",
+"file": "rs308.json",
+"expect": "E_VALUE",
+"what": "rmsb: n: below min @ outputs.cand.n"
+},
+{
+"id": "rs309",
+"file": "rs309.json",
+"expect": "E_VALUE",
+"what": "rmsb: n: above max @ outputs.cand.n"
+},
+{
+"id": "rs310",
+"file": "rs310.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: pooled: wrong type @ outputs.cand.pooled"
+},
+{
+"id": "rs311",
+"file": "rs311.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: ctx: wrong type @ outputs.ctx"
+},
+{
+"id": "rs312",
+"file": "rs312.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ outputs.ctx.bogusKey"
+},
+{
+"id": "rs313",
+"file": "rs313.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: wrong type @ outputs.ctx.n"
+},
+{
+"id": "rs314",
+"file": "rs314.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: missing @ outputs.ctx.n"
+},
+{
+"id": "rs315",
+"file": "rs315.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: 64.5 @ outputs.ctx.n"
+},
+{
+"id": "rs316",
+"file": "rs316.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: n: true @ outputs.ctx.n"
+},
+{
+"id": "rs317",
+"file": "rs317.json",
+"expect": "E_VALUE",
+"what": "rmsb: n: below min @ outputs.ctx.n"
+},
+{
+"id": "rs318",
+"file": "rs318.json",
+"expect": "E_VALUE",
+"what": "rmsb: n: above max @ outputs.ctx.n"
+},
+{
+"id": "rs319",
+"file": "rs319.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: weights: wrong type @ weights"
+},
+{
+"id": "rs320",
+"file": "rs320.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: weights: missing @ weights"
+},
+{
+"id": "rs321",
+"file": "rs321.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ weights.bogusKey"
+},
+{
+"id": "rs322",
+"file": "rs322.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: dtype: wrong type @ weights.dtype"
+},
+{
+"id": "rs323",
+"file": "rs323.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: dtype: missing @ weights.dtype"
+},
+{
+"id": "rs324",
+"file": "rs324.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: dtype: unknown value @ weights.dtype"
+},
+{
+"id": "rs325",
+"file": "rs325.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: endian: wrong type @ weights.endian"
+},
+{
+"id": "rs326",
+"file": "rs326.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: endian: missing @ weights.endian"
+},
+{
+"id": "rs327",
+"file": "rs327.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: endian: unknown value @ weights.endian"
+},
+{
+"id": "rs328",
+"file": "rs328.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: align: wrong type @ weights.align"
+},
+{
+"id": "rs329",
+"file": "rs329.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: align: missing @ weights.align"
+},
+{
+"id": "rs330",
+"file": "rs330.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: align: 64.5 @ weights.align"
+},
+{
+"id": "rs331",
+"file": "rs331.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: align: true @ weights.align"
+},
+{
+"id": "rs332",
+"file": "rs332.json",
+"expect": "E_UNSUPPORTED",
+"what": "rmsb: align: not in enum @ weights.align"
+},
+{
+"id": "rs333",
+"file": "rs333.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: file: wrong type @ weights.file"
+},
+{
+"id": "rs334",
+"file": "rs334.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: file: breaks pattern @ weights.file"
+},
+{
+"id": "rs335",
+"file": "rs335.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bytes: wrong type @ weights.bytes"
+},
+{
+"id": "rs336",
+"file": "rs336.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bytes: missing @ weights.bytes"
+},
+{
+"id": "rs337",
+"file": "rs337.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bytes: 64.5 @ weights.bytes"
+},
+{
+"id": "rs338",
+"file": "rs338.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: bytes: true @ weights.bytes"
+},
+{
+"id": "rs339",
+"file": "rs339.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: sha256: wrong type @ weights.sha256"
+},
+{
+"id": "rs340",
+"file": "rs340.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: sha256: missing @ weights.sha256"
+},
+{
+"id": "rs341",
+"file": "rs341.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: sha256: breaks pattern @ weights.sha256"
+},
+{
+"id": "rs342",
+"file": "rs342.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: tensors: wrong type @ weights.tensors"
+},
+{
+"id": "rs343",
+"file": "rs343.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: tensors: missing @ weights.tensors"
+},
+{
+"id": "rs344",
+"file": "rs344.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: unknown key @ weights.tensors.0.bogusKey"
+},
+{
+"id": "rs345",
+"file": "rs345.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: wrong type @ weights.tensors.0.name"
+},
+{
+"id": "rs346",
+"file": "rs346.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: name: missing @ weights.tensors.0.name"
+},
+{
+"id": "rs347",
+"file": "rs347.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: shape: wrong type @ weights.tensors.0.shape"
+},
+{
+"id": "rs348",
+"file": "rs348.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: shape: missing @ weights.tensors.0.shape"
+},
+{
+"id": "rs349",
+"file": "rs349.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: shape[0]: string @ weights.tensors.0.shape.0"
+},
+{
+"id": "rs350",
+"file": "rs350.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: offset: wrong type @ weights.tensors.0.offset"
+},
+{
+"id": "rs351",
+"file": "rs351.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: offset: missing @ weights.tensors.0.offset"
+},
+{
+"id": "rs352",
+"file": "rs352.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: offset: 64.5 @ weights.tensors.0.offset"
+},
+{
+"id": "rs353",
+"file": "rs353.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: offset: true @ weights.tensors.0.offset"
+},
+{
+"id": "rs354",
+"file": "rs354.json",
+"expect": "E_SCHEMA",
+"what": "rmsb: app: wrong type @ app"
+},
+{
+"id": "n01",
+"file": "n01.json",
+"expect": "ok",
+"what": "layernorm with bias true written out (the default; canonical without bias)"
+},
+{
+"id": "n02",
+"file": "n02.json",
+"expect": "E_UNSUPPORTED",
+"what": "layernorm with bias false (not built)"
+},
+{
+"id": "n03",
+"file": "n03.json",
+"expect": "ok",
+"what": "norm {bias: true} without kind (layernorm, the default)"
+},
+{
+"id": "n04",
+"file": "n04.json",
+"expect": "E_UNSUPPORTED",
+"what": "norm {bias: false} without kind (layernorm without bias)"
+},
+{
+"id": "n05",
+"file": "n05.json",
+"expect": "ok",
+"what": "rmsnorm with bias false written out (the default)"
+},
+{
+"id": "n06",
+"file": "n06.json",
+"expect": "E_SCHEMA",
+"what": "rmsnorm bias as a string"
+},
+{
+"id": "n07",
+"file": "n07.json",
+"expect": "E_SCHEMA",
+"what": "rmsnorm bias null"
+},
+{
+"id": "n08",
+"file": "n08.json",
+"expect": "E_VALUE",
+"what": "norm.kind RMSNorm (names are case-sensitive)"
+},
+{
+"id": "n09",
+"file": "n09.json",
+"expect": "E_VALUE",
+"what": "norm.kind rms"
+},
+{
+"id": "n10",
+"file": "n10.json",
+"expect": "E_VALUE",
+"what": "norm.kind 'rmsnorm ' (trailing space)"
+},
+{
+"id": "n11",
+"file": "n11.json",
+"expect": "E_SHAPE",
+"what": "rmsnorm without bias and the LayerNorm tensors"
+},
+{
+"id": "n12",
+"file": "n12.json",
+"expect": "E_SHAPE",
+"what": "rmsnorm with bias and the bias-off tensors"
+},
+{
+"id": "n13",
+"file": "n13.json",
+"expect": "E_SCHEMA",
+"what": "norm.gain (unknown key) in an rmsnorm block"
+},
+{
+"id": "n14",
+"file": "n14.json",
+"expect": "E_VALUE",
+"what": "rmsnorm, eps 0 and bias 'x' (eps is walked before bias)"
+},
+{
+"id": "n15",
+"file": "n15.json",
+"expect": "ok",
+"what": "rmsnorm, eps 2^-126"
+},
+{
+"id": "n16",
+"file": "n16.json",
+"expect": "E_VALUE",
+"what": "rmsnorm, eps 2^-127"
+},
+{
+"id": "n17",
+"file": "n17.json",
+"expect": "E_SCHEMA",
+"what": "layernorm bias false and a duplicate projection name (layer 3 step 7 first)"
+},
+{
+"id": "n18",
+"file": "n18.json",
+"expect": "E_VALUE",
+"what": "layernorm bias false and ffn.kind nonsense (layer 2 first)"
+},
+{
+"id": "v-mt",
+"file": "v-mt.json",
+"expect": "ok",
+"what": "canonical MLP with act tanh (1.6.0; E_VALUE before)"
+},
+{
+"id": "t01",
+"file": "t01.json",
+"expect": "E_VALUE",
+"what": "MLP act Tanh (names are case-sensitive)"
+},
+{
+"id": "t02",
+"file": "t02.json",
+"expect": "E_VALUE",
+"what": "MLP act TANH (names are case-sensitive)"
+},
+{
+"id": "t03",
+"file": "t03.json",
+"expect": "E_VALUE",
+"what": "ffn.kind tanh (an MLP activation, not an FFN kind)"
+}
+]

@@ -1,0 +1,162 @@
+// F2 attn_fwd (fast path, DESIGN-metal.md §4.3): ctx-full attention with candidates. One threadgroup = @P@_S samples x @P@_HG
+// heads; their context K, V (C rows) are staged in threadgroup memory. One thread group of @P@_LANES lanes per (sample, query row,
+// head); each lane holds ceil(dh / lanes) = @P@_DHL elements of q and of the accumulator (lane l: elements i * lanes + l), dot
+// products are summed over the lanes with a fixed simd_shuffle_xor butterfly. Query rows r < C are context queries (keys: the
+// context rows), r >= C candidate queries (keys: the context rows, then the candidate's own row, read from device memory).
+// Online softmax with m started at the first key's score (not -INFINITY, §4.3), precise:: exp / log (§6.3).
+// kv_only (rp[NNX_RP_KV] != 0, §4.6): only candidate queries; o and lse rows are compact (b * K + j).
+kernel void @K@(
+    device const float* qkv [[buffer(@B@)]],
+    device float* o [[buffer(@B@)]],
+//@if LSE
+    device float* lse [[buffer(@B@)]],
+//@endif
+    constant long* rp [[buffer(@B@)]],
+    uint2 tgp [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]])
+{
+  threadgroup float kv[@P@_S * 2 * @P@_CP * @P@_HG * NNX_DH];
+//@if ACCTG
+  threadgroup float acct[@P@_S * @P@_NP * @P@_HG * NNX_DH];
+//@endif
+  const long B = rp[NNX_RP_B], C = rp[NNX_RP_C], K = rp[NNX_RP_K];
+  const bool kvo = rp[NNX_RP_KV] != 0;
+  const long n = C + K;
+
+  // ---- stage the context K and V of these samples and heads (rows >= C, samples >= B, heads >= H: 0)
+  for (uint e = tid; e < @P@_S * @P@_CP * @P@_HG * NNX_DH; e += @P@_NTHR) {
+    const uint dd = e % NNX_DH;
+    const uint t1 = e / NNX_DH;
+    const uint hd = t1 % @P@_HG;
+    const uint t2 = t1 / @P@_HG;
+    const uint t = t2 % @P@_CP;
+    const uint s = t2 / @P@_CP;
+    const long b = long(tgp.x) * @P@_S + s;
+    const uint head = tgp.y * @P@_HG + hd;
+    float kk = 0.0f, vv = 0.0f;
+    if (b < B && long(t) < C && head < NNX_H) {
+      const long base = (b * C + t) * NNX_NQKV + NNX_E + head * NNX_DH + dd;
+      kk = qkv[base];
+      vv = qkv[base + NNX_E];
+    }
+    const uint ti = ((s * 2) * @P@_CP + t) * @P@_HG * NNX_DH + hd * NNX_DH + dd;
+    kv[ti] = kk;
+    kv[ti + @P@_CP * @P@_HG * NNX_DH] = vv;
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+
+  const uint lane = tid % @P@_LANES;
+  const uint u1 = tid / @P@_LANES;
+  const uint hd = u1 % @P@_HG;
+  const uint u2 = u1 / @P@_HG;
+  const uint r = u2 % @P@_NP;
+  const uint s = u2 / @P@_NP;
+  const long b = long(tgp.x) * @P@_S + s;
+  const uint head = tgp.y * @P@_HG + hd;
+  if (b >= B || long(r) >= n || head >= NNX_H || (kvo && long(r) < C)) { return; }
+  const bool cand = long(r) >= C;
+  const long row = cand ? B * C + b * K + (long(r) - C) : b * C + r;
+  const long orow = kvo ? b * K + (long(r) - C) : row;
+
+  float q[@P@_DHL];
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+    q[i] = (e < NNX_DH) ? qkv[row * NNX_NQKV + head * NNX_DH + e] : 0.0f;
+  }
+//@if ACCTG
+  threadgroup float* accp = acct + ((s * @P@_NP + r) * @P@_HG + hd) * NNX_DH;
+//@else
+  float acc[@P@_DHL];
+//@endif
+  threadgroup const float* kb = kv + ((s * 2) * @P@_CP) * @P@_HG * NNX_DH + hd * NNX_DH;
+  threadgroup const float* vb = kb + @P@_CP * @P@_HG * NNX_DH;
+
+  // first key (C >= 1)
+  float m, z = 1.0f;
+  {
+    float sd = 0.0f;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) { sd += q[i] * kb[e]; }
+    }
+    for (uint off = @P@_LANES / 2; off > 0; off /= 2) { sd += simd_shuffle_xor(sd, ushort(off)); }
+    m = sd * NNX_SCALE;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+      if (e < NNX_DH) { accp[e] = vb[e]; }
+//@else
+      acc[i] = (e < NNX_DH) ? vb[e] : 0.0f;
+//@endif
+    }
+  }
+  for (long j = 1; j < C; ++j) {
+    threadgroup const float* kj = kb + j * (@P@_HG * NNX_DH);
+    threadgroup const float* vj = vb + j * (@P@_HG * NNX_DH);
+    float sd = 0.0f;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) { sd += q[i] * kj[e]; }
+    }
+    for (uint off = @P@_LANES / 2; off > 0; off /= 2) { sd += simd_shuffle_xor(sd, ushort(off)); }
+    const float sc = sd * NNX_SCALE;
+    const float mn = max(m, sc);
+    const float al = precise::exp(m - mn), be = precise::exp(sc - mn);
+    z = z * al + be;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+      if (e < NNX_DH) { accp[e] = accp[e] * al + be * vj[e]; }
+//@else
+      if (e < NNX_DH) { acc[i] = acc[i] * al + be * vj[e]; }
+//@endif
+    }
+    m = mn;
+  }
+  if (cand) {
+    // the candidate's own key (MUT_CAND_SEES_CANDS: every candidate of the sample; MUT_CAND_NO_SELF: none)
+//@if MUT_CAND_SEES_CANDS
+    for (long jc = 0; jc < K; ++jc) {
+      const long krow = B * C + b * K + jc;
+//@else
+    for (long jc = 0; jc < 1; ++jc) {
+      const long krow = row;
+//@endif
+//@if MUT_CAND_NO_SELF
+      if (krow == row) { continue; }
+//@endif
+      device const float* ks = qkv + krow * NNX_NQKV + NNX_E + head * NNX_DH;
+      device const float* vs = ks + NNX_E;
+      float sd = 0.0f;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) { sd += q[i] * ks[e]; }
+      }
+      for (uint off = @P@_LANES / 2; off > 0; off /= 2) { sd += simd_shuffle_xor(sd, ushort(off)); }
+      const float sc = sd * NNX_SCALE;
+      const float mn = max(m, sc);
+      const float al = precise::exp(m - mn), be = precise::exp(sc - mn);
+      z = z * al + be;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+        if (e < NNX_DH) { accp[e] = accp[e] * al + be * vs[e]; }
+//@else
+        if (e < NNX_DH) { acc[i] = acc[i] * al + be * vs[e]; }
+//@endif
+      }
+      m = mn;
+    }
+  }
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+    if (e < NNX_DH) { o[orow * NNX_E + head * NNX_DH + e] = accp[e] / z; }
+//@else
+    if (e < NNX_DH) { o[orow * NNX_E + head * NNX_DH + e] = acc[i] / z; }
+//@endif
+  }
+//@if LSE
+  if (lane == 0) { lse[orow * NNX_H + head] = m + precise::log(z); }
+//@endif
+}

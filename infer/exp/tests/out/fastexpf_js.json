@@ -1,0 +1,30 @@
+{
+ "selftest_bad": 0,
+ "browser_global_selftest_bad": 0,
+ "fma32": {
+  "cases": 2400000,
+  "wrong": 0,
+  "examples": [],
+  "naive_double_rounding_wrong": 235985,
+  "naive_unfused_wrong": 557675
+ },
+ "fastexpf": {
+  "n": 20416265,
+  "nan_inputs": 73018,
+  "mismatches": 0,
+  "examples": [],
+  "ns_per_value_incl_check": 29.2
+ },
+ "fastexpfArray": {
+  "mismatches": 0,
+  "in_place_mismatches": 0
+ },
+ "negative_control_unfused_fma": {
+  "mismatches": 615843
+ },
+ "negative_control_half_up_rint": {
+  "mismatches": 40
+ },
+ "passed": true,
+ "node": "v26.7.0"
+}

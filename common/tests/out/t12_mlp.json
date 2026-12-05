@@ -1,0 +1,1207 @@
+{
+ "ref": "1.2.0",
+ "rosetta": true,
+ "refSha256": "fc106f50d5bdd35026c64fcae30a936185fa2f3c1a590374c368abd4ea614d63",
+ "a": {
+  "models": 71,
+  "rows": 2769,
+  "outDiff": 0,
+  "listDiff": 0,
+  "traceDiff": 0,
+  "refDiff": 0,
+  "batchCalls": 51972,
+  "batchRowDiff": 0,
+  "batchListDiff": 0,
+  "emptyListWrote": 0,
+  "traceBatchDiff": 0,
+  "bad": [],
+  "withoutOld": 1,
+  "paths": {
+   "sparse": 305146,
+   "dense": 232704,
+   "fix0": 538088,
+   "union": 50190,
+   "rows": 136062
+  },
+  "pass": true,
+  "seconds": 3.526
+ },
+ "b": {
+  "models": 24,
+  "rows": 528,
+  "diff": 0,
+  "batchDiff": 0,
+  "nanRef": 528,
+  "refusedWithoutFlag": 24,
+  "refusedStringKey": 24,
+  "nodeRefused": 24,
+  "bad": [],
+  "pass": true,
+  "seconds": 0.047
+ },
+ "c": {
+  "cases": 75,
+  "nonfiniteCases": 51,
+  "refNaN": 56,
+  "builds": {
+   "neon": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "port": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "neon_O0": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "port_O0": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "contract_fast": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "port_contract_fast": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "unsafe_assoc": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "unsafe_port_assoc": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "trace": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "mb_union": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "mb_rows": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "mb_union_port": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "mb_rows_port": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "asan": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "asan_port": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "x86_64": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "x86_64_fma_fast": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   },
+   "x86_64_fpfast": {
+    "values": 25396,
+    "diff": 0,
+    "byMode": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    }
+   }
+  },
+  "breaks": {
+   "break8": {
+    "values": 25396,
+    "diff": 380,
+    "byMode": [
+     126,
+     126,
+     2,
+     126
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 2,
+     "fix01": 2,
+     "fix02": 0,
+     "fix03": 2,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 40,
+     "fixw1": 40,
+     "fixw2": 0,
+     "fixw3": 40
+    },
+    "caught": true
+   },
+   "break12": {
+    "values": 25396,
+    "diff": 8838,
+    "byMode": [
+     2567,
+     2567,
+     1137,
+     2567
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 0,
+     "inf0": 5,
+     "inf1": 5,
+     "inf2": 5,
+     "inf3": 5,
+     "fixw0": 0,
+     "fixw1": 0,
+     "fixw2": 0,
+     "fixw3": 0
+    },
+    "caught": true
+   },
+   "break13": {
+    "values": 25396,
+    "diff": 102,
+    "byMode": [
+     0,
+     40,
+     0,
+     62
+    ],
+    "errors": 0,
+    "craftedDiff": {
+     "fix00": 0,
+     "fix01": 0,
+     "fix02": 0,
+     "fix03": 2,
+     "inf0": 0,
+     "inf1": 0,
+     "inf2": 0,
+     "inf3": 0,
+     "fixw0": 0,
+     "fixw1": 40,
+     "fixw2": 0,
+     "fixw3": 40
+    },
+    "caught": true
+   }
+  },
+  "pass": true,
+  "seconds": 11.366
+ },
+ "d": {
+  "items": 142,
+  "variants": {
+   "neon": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "port": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "neon_O0": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "port_O0": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "neon_O2_generic": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "contract_on": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "contract_fast": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "port_contract_fast": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "trace": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "trace_port": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "trace_O0": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "unsafe_assoc": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "unsafe_recip": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "unsafe_afn_nsz": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "unsafe_port_assoc": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "trace_unsafe_assoc": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "trace_unsafe_recip": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "mb_union": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "mb_rows": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "mb_union_port": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "mb_rows_port": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "mb_union_trace": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "mb_rows_trace": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "asan": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "asan_port": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "asan_trace": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "x86_64": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "x86_64_trace": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "x86_64_fma_fast": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "x86_64_O0": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "x86_64_fpfast": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "x86_64_fpfast_trace": {
+    "values": 3572673,
+    "diff": 0,
+    "traces": 71994,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   }
+  },
+  "breaks": {
+   "break8": {
+    "traceDiff": 2486,
+    "diff": 56545,
+    "caught": true
+   },
+   "break12": {
+    "traceDiff": 0,
+    "diff": 0,
+    "caught": false,
+    "note": "reported only: these models have finite weights, so skipping regardless of them changes nothing (c catches break12)"
+   },
+   "break13": {
+    "traceDiff": 530,
+    "diff": 5552,
+    "caught": true
+   }
+  },
+  "jsNoTrace": {
+   "values": 3572673,
+   "diff": 0
+  },
+  "pass": true,
+  "seconds": 19.104
+ },
+ "e": {
+  "models": 71,
+  "rows": 11076,
+  "diff": 0,
+  "traceDiff": 0,
+  "edges": {
+   "checks": 314,
+   "failed": 0,
+   "bad": []
+  },
+  "pass": true,
+  "seconds": 0.483
+ },
+ "f": {
+  "nets": 211,
+  "rows": 33760,
+  "oldDiff": 0,
+  "batchDiff": 0,
+  "nodeDiff": 0,
+  "errors": 0,
+  "c": {
+   "neon": {
+    "items": 71,
+    "values": 4368000,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "port": {
+    "items": 71,
+    "values": 4368000,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "mb_union": {
+    "items": 71,
+    "values": 4368000,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "mb_rows": {
+    "items": 71,
+    "values": 4368000,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "pass": true,
+  "seconds": 7.021
+ },
+ "g": {
+  "noFix0": {
+   "applied": true,
+   "diff": 122,
+   "caught": true
+  },
+  "fixWrongZero": {
+   "applied": true,
+   "diff": 123,
+   "caught": true
+  },
+  "skipNonFinite": {
+   "applied": true,
+   "diff": 167,
+   "caught": true
+  },
+  "unionNoFix0": {
+   "applied": true,
+   "diff": 4,
+   "caught": true
+  },
+  "unionFirstRow": {
+   "applied": true,
+   "diff": 785,
+   "caught": true
+  },
+  "pass": true,
+  "seconds": 1.002
+ },
+ "seconds": 43,
+ "skippedParts": [],
+ "pass": true
+}

@@ -1,0 +1,1178 @@
+{
+ "variants": {
+  "neon": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.634,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "port": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.75,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "neon_O0": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 5.281,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "port_O0": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 3.452,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "neon_O2_generic": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.544,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "contract_on": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.56,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "contract_fast": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.559,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "port_contract_fast": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.731,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "trace": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.621,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "trace_port": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.836,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "trace_O0": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 5.985,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "unsafe_assoc": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.559,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "unsafe_recip": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.542,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "unsafe_afn_nsz": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.554,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "unsafe_port_assoc": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.762,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "trace_unsafe_assoc": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.657,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "trace_unsafe_recip": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.652,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "x86_64": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.884,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "x86_64_trace": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 1.127,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "x86_64_fma_fast": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 1.101,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "x86_64_O0": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 5.742,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "x86_64_fpfast": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 0.914,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "x86_64_fpfast_trace": {
+   "models": 907,
+   "segs": 80216,
+   "values": 33304790,
+   "diff": 0,
+   "traces": 159832,
+   "traceDiff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "nan": 269639,
+   "negzero": 145899,
+   "bad": [],
+   "seconds": 1.085,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "breaks": {
+  "break1": {
+   "traceDiffCalls": 125225,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break2": {
+   "traceDiffCalls": 107519,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break3": {
+   "traceDiffCalls": 99308,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break4": {
+   "traceDiffCalls": 32687,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break5": {
+   "traceDiffCalls": 146840,
+   "outputDiffValues": 10149548,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break6": {
+   "traceDiffCalls": 29827,
+   "outputDiffValues": 22652,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break7": {
+   "traceDiffCalls": 442,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break8": {
+   "traceDiffCalls": 94,
+   "outputDiffValues": 658,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break9": {
+   "traceDiffCalls": 1551,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break10": {
+   "traceDiffCalls": 31818,
+   "outputDiffValues": 2125886,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break11": {
+   "traceDiffCalls": 41748,
+   "outputDiffValues": 2746502,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break16": {
+   "traceDiffCalls": 2536,
+   "outputDiffValues": 66650,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break17": {
+   "traceDiffCalls": 10825,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break18": {
+   "traceDiffCalls": 13546,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break19": {
+   "traceDiffCalls": 28156,
+   "outputDiffValues": 4752511,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break20": {
+   "traceDiffCalls": 16849,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break21": {
+   "traceDiffCalls": 24352,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break22": {
+   "traceDiffCalls": 27464,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break23": {
+   "traceDiffCalls": 76,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break24": {
+   "traceDiffCalls": 28378,
+   "outputDiffValues": 4872968,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break25": {
+   "traceDiffCalls": 11618,
+   "outputDiffValues": 2990544,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break26": {
+   "traceDiffCalls": 26607,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break27": {
+   "traceDiffCalls": 28156,
+   "outputDiffValues": 2762545,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break28": {
+   "traceDiffCalls": 28156,
+   "outputDiffValues": 2826683,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  },
+  "break29": {
+   "traceDiffCalls": 2124,
+   "outputDiffValues": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "caught": true
+  }
+ },
+ "selftest": {
+  "neon": 0,
+  "port": 0,
+  "neon_O0": 0,
+  "port_O0": 0,
+  "neon_O2_generic": 0,
+  "contract_on": 0,
+  "contract_fast": 0,
+  "port_contract_fast": 0,
+  "trace": 0,
+  "trace_port": 0,
+  "trace_O0": 0,
+  "unsafe_assoc": 0,
+  "unsafe_recip": 0,
+  "unsafe_afn_nsz": 0,
+  "unsafe_port_assoc": 0,
+  "trace_unsafe_assoc": 0,
+  "trace_unsafe_recip": 0,
+  "x86_64": 0,
+  "x86_64_trace": 0,
+  "x86_64_fma_fast": 0,
+  "x86_64_O0": 0,
+  "x86_64_fpfast": 0,
+  "x86_64_fpfast_trace": 0
+ },
+ "kprobe": {
+  "neon": 0,
+  "port": 0,
+  "neon_O0": 0,
+  "port_O0": 0,
+  "neon_O2_generic": 0,
+  "contract_on": 0,
+  "contract_fast": 0,
+  "port_contract_fast": 0,
+  "trace": 0,
+  "trace_port": 0,
+  "trace_O0": 0,
+  "unsafe_assoc": 0,
+  "unsafe_recip": 0,
+  "unsafe_afn_nsz": 0,
+  "unsafe_port_assoc": 0,
+  "trace_unsafe_assoc": 0,
+  "trace_unsafe_recip": 0,
+  "x86_64": 0,
+  "x86_64_trace": 0,
+  "x86_64_fma_fast": 0,
+  "x86_64_O0": 0,
+  "x86_64_fpfast": 0,
+  "x86_64_fpfast_trace": 0
+ },
+ "noPragma": {
+  "nopragma_assoc": {
+   "selftest": 203,
+   "kprobe": 203,
+   "kprobeGroups": 89,
+   "caught": true
+  },
+  "nopragma_recip": {
+   "selftest": 484,
+   "kprobe": 484,
+   "kprobeGroups": 2209,
+   "caught": true
+  },
+  "nopragma_port_assoc": {
+   "selftest": 188,
+   "kprobe": 188,
+   "kprobeGroups": 89,
+   "caught": true
+  },
+  "x86_64_nopragma_fpfast": {
+   "selftest": 580,
+   "kprobe": 580,
+   "kprobeGroups": 2297,
+   "caught": true
+  }
+ },
+ "breakSelftest": {
+  "break1": {
+   "selftest": 28,
+   "kprobeGroups": 32
+  },
+  "break2": {
+   "selftest": 84,
+   "kprobeGroups": 1
+  },
+  "break3": {
+   "selftest": 10,
+   "kprobeGroups": 16
+  },
+  "break4": {
+   "selftest": 0,
+   "kprobeGroups": 0
+  },
+  "break5": {
+   "selftest": 6,
+   "kprobeGroups": 0
+  },
+  "break6": {
+   "selftest": 0,
+   "kprobeGroups": 0
+  },
+  "break7": {
+   "selftest": 6,
+   "kprobeGroups": 64
+  },
+  "break8": {
+   "selftest": 23,
+   "kprobeGroups": 4
+  },
+  "break9": {
+   "selftest": 4,
+   "kprobeGroups": 16
+  },
+  "break10": {
+   "selftest": 38,
+   "kprobeGroups": 64
+  },
+  "break11": {
+   "selftest": 37,
+   "kprobeGroups": 512
+  },
+  "break16": {
+   "selftest": 96,
+   "kprobeGroups": 1024
+  },
+  "break17": {
+   "selftest": 2,
+   "kprobeGroups": 2048
+  },
+  "break18": {
+   "selftest": 197,
+   "kprobeGroups": 2048
+  },
+  "break19": {
+   "selftest": 1517,
+   "kprobeGroups": 2048
+  },
+  "break20": {
+   "selftest": 199,
+   "kprobeGroups": 2048
+  },
+  "break21": {
+   "selftest": 52,
+   "kprobeGroups": 2048
+  },
+  "break22": {
+   "selftest": 115,
+   "kprobeGroups": 2048
+  },
+  "break23": {
+   "selftest": 86,
+   "kprobeGroups": 2048
+  },
+  "break24": {
+   "selftest": 1862,
+   "kprobeGroups": 2048
+  },
+  "break25": {
+   "selftest": 939,
+   "kprobeGroups": 2048
+  },
+  "break26": {
+   "selftest": 82,
+   "kprobeGroups": 2048
+  },
+  "break27": {
+   "selftest": 1027,
+   "kprobeGroups": 2048
+  },
+  "break28": {
+   "selftest": 920,
+   "kprobeGroups": 2048
+  },
+  "break29": {
+   "selftest": 63,
+   "kprobeGroups": 8192
+  }
+ },
+ "refused": {
+  "fast_math": {
+   "exit": 1,
+   "error": "nnx_tfm: -ffast-math breaks the fixed operation order (C = JS bit-identity); compile without it",
+   "refused": true
+  },
+  "fp_model_fast": {
+   "exit": 1,
+   "error": "nnx_tfm: -ffp-model=fast / -funsafe-math-optimizations (__ARM_FP_FAST) break the fixed operation order; compile without them",
+   "refused": true
+  },
+  "fp_model_aggressive": {
+   "exit": 1,
+   "error": "nnx_tfm: -ffast-math breaks the fixed operation order (C = JS bit-identity); compile without it",
+   "refused": true
+  },
+  "unsafe_math": {
+   "exit": 1,
+   "error": "nnx_tfm: -ffp-model=fast / -funsafe-math-optimizations (__ARM_FP_FAST) break the fixed operation order; compile without them",
+   "refused": true
+  },
+  "assoc_recip_afn_nsz": {
+   "exit": 1,
+   "error": "nnx_tfm: -ffp-model=fast / -funsafe-math-optimizations (__ARM_FP_FAST) break the fixed operation order; compile without them",
+   "refused": true
+  }
+ },
+ "pragmaSameCode": {
+  "nnx_fwd.c": true,
+  "nnx_selftest.c": true,
+  "nnx_load.c": true,
+  "nnx_spec.c": true,
+  "nnx_json.c": true,
+  "nnx_util.c": true
+ },
+ "rosetta": true,
+ "models": {
+  "total": 907,
+  "random": 300,
+  "mlp": 40,
+  "mlpRowsEmpty": 179,
+  "stress": 30,
+  "qswiglu": 134,
+  "qsilu": 64,
+  "rmsnorm": 95,
+  "tanh": 65
+ },
+ "coverage": {
+  "oddD": 299,
+  "dValues": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   12,
+   16,
+   24,
+   33,
+   36,
+   48,
+   64,
+   96,
+   128
+  ],
+  "headDims": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   11,
+   12,
+   16,
+   18,
+   24,
+   32,
+   33,
+   36,
+   48,
+   64,
+   128
+  ],
+  "layers": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "ffn": {
+   "relu": 149,
+   "swiglu": 124,
+   "rswiglu": 115,
+   "qswiglu": 161
+  },
+  "withCand": 417,
+  "pooled": 223,
+  "ctxHead": 257,
+  "ctxTokens": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   13,
+   22,
+   31,
+   40
+  ],
+  "rmsBias": {
+   "off": 48,
+   "on": 47
+  }
+ },
+ "jsSeconds": 21.755,
+ "traceList": {
+  "models": 14,
+  "lists": 32,
+  "items": 294274,
+  "differ": 0,
+  "sumMatches": 32,
+  "rmsModels": 2,
+  "rmsLists": 4
+ },
+ "lint": {
+  "pass": true,
+  "out": "t2_lint: ok (one #ifdef NNX_TRACE, in c/nnx_internal.h)",
+  "negativeCaught": true
+ },
+ "seconds": 96,
+ "cProbeUpToDate": true,
+ "pass": true
+}

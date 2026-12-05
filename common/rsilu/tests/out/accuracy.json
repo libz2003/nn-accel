@@ -1,0 +1,64 @@
+{
+ "value": {
+  "max_abs_err": 0.0002618179459688008,
+  "at_x": 26.628781602038746,
+  "grid_1e-4_max": 0.0002618179459652481,
+  "c1fit_level": 0.0002618179459650547,
+  "rel_diff_vs_c1fit": 1.4308168726034992e-11,
+  "tail_max_|x|>60": 0.00012231253801076036
+ },
+ "deriv": {
+  "max_abs_err": 0.0002294581515616123,
+  "at_x": 4.717322780564792,
+  "grid_1e-4_max": 0.00022945815142771941,
+  "c1fit_level": 0.00022945815156092842,
+  "rel_diff_vs_c1fit": 2.9804459797888252e-12,
+  "tail_max_|x|>60": 2.966497714150275e-06
+ },
+ "deriv_at_0": {
+  "+0": 0.5,
+  "-0": 0.5
+ },
+ "value_at_0": {
+  "+0": "0.0",
+  "-0": "-0.0"
+ },
+ "float64_eval_vs_exact_rational": {
+  "n_points": 3000,
+  "max_abs_err_value": 3.5339572081870908e-15,
+  "max_abs_err_deriv": 2.0788203334511814e-16,
+  "max_ulp_value_where_|y|>=1e-3": 10.209833279628711,
+  "max_ulp_deriv_where_|y'|>=1e-3": 149.18372218995393,
+  "x_range": "|x| <= ~40 (normal(0, 3), uniform(-40, 40), normal(0, 1e-3))",
+  "note": "rounding error of the canonical double evaluation (not the approximation error); relative error is large only next to the zeros of N(t), where the value itself is ~0"
+ },
+ "float64_eval_vs_exact_rational_large_x": {
+  "n_points": 600,
+  "x_range": "40 <= |x| <= 3e7 (log-uniform)",
+  "max_abs_err_value": 1.3940563848716476e-11,
+  "max_ulp_value": 3.982823268786684,
+  "max_abs_err_deriv": 1.1017411801967761e-16
+ },
+ "shape": {
+  "N_roots_t": [
+   10.609654495052792,
+   15.1801190918141
+  ],
+  "positive_on_x_interval": [
+   -15.1801190918141,
+   -10.609654495052792
+  ],
+  "max_value_there": 0.00014473385851018164,
+  "at_x": -12.162926888262124,
+  "silu_there": -6.34956243016056e-05,
+  "min_value_x<0": -0.27841550487364153,
+  "silu_min": -0.27846454275882637
+ },
+ "float32_variant": {
+  "grid": "x = float32(i * 1e-4), |x| <= 60",
+  "max_abs_diff_vs_double_rsilu": 1.9073466219765578e-06,
+  "max_abs_err_vs_silu": 0.0002622929720388356,
+  "max_abs_diff_vs_double_rsilu_where_|x|<=8": 2.4864452008444005e-07
+ },
+ "passed": true
+}

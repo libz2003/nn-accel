@@ -1,0 +1,85 @@
+{
+ "c_neon_s1": {
+  "n": 17052245,
+  "neon": 1,
+  "barrier": 1,
+  "diff_scalar": 0,
+  "diff_array": 0,
+  "diff_store_f_vs_proto_mlp_z": 0,
+  "diff_store_f_vs_f32_proto_scalar": 0,
+  "diff_proto_mlp_Y_vs_array": 0,
+  "nan_outputs": 499
+ },
+ "c_neon_F": {
+  "n": 285212672,
+  "neon": 1,
+  "barrier": 1,
+  "diff_scalar": 0,
+  "diff_array": 0,
+  "diff_store_f_vs_proto_mlp_z": 0,
+  "diff_store_f_vs_f32_proto_scalar": 0,
+  "diff_proto_mlp_Y_vs_array": 0,
+  "nan_outputs": 0
+ },
+ "c_port_s1": {
+  "n": 17052245,
+  "neon": 0,
+  "barrier": 1,
+  "diff_scalar": 0,
+  "diff_array": 0,
+  "diff_store_f_vs_proto_mlp_z": 0,
+  "diff_store_f_vs_f32_proto_scalar": 0,
+  "diff_proto_mlp_Y_vs_array": 0,
+  "nan_outputs": 499
+ },
+ "c_port_F": {
+  "n": 285212672,
+  "neon": 0,
+  "barrier": 1,
+  "diff_scalar": 0,
+  "diff_array": 0,
+  "diff_store_f_vs_proto_mlp_z": 0,
+  "diff_store_f_vs_f32_proto_scalar": 0,
+  "diff_proto_mlp_Y_vs_array": 0,
+  "nan_outputs": 0
+ },
+ "js_s1": {
+  "n": 17052245,
+  "diff_scalar": 0,
+  "diff_array": 0,
+  "diff_store_f32": 0,
+  "nan_outputs": 499
+ },
+ "js_F": {
+  "n": 285212672,
+  "diff_scalar": 0,
+  "diff_array": 0,
+  "diff_store_f32": 0,
+  "nan_outputs": 0
+ },
+ "py_s1": {
+  "n": 17052245,
+  "diff_numpy": 0,
+  "diff_numpy_store_f": 0,
+  "diff_torch_f64": 0,
+  "nan_outputs": 499
+ },
+ "py_F": {
+  "n": 285212672,
+  "diff_numpy": 0,
+  "diff_numpy_store_f": 0,
+  "diff_torch_f64": 0,
+  "nan_outputs": 0
+ },
+ "sha256": {
+  "tanhx.h": "b85e7f3f4a034b60d5db04a4e5b9388353c9e1ee44bd4ca0613dc965e88a4804",
+  "tanhx.js": "fa168248a6b171aefe87c62be5ccfde89339e64f3a36acb59584a991c7afacdf",
+  "tanhx_ref.py": "30ff4fc0dc61787c3ce71c7cbb43aa68ada053ed208bd95bb89480a5784b250d",
+  "s1": "347ab187edd72020f06eeee7a8435eeb72fe23a5c56bb01adbd2c52b5ea30c6c"
+ },
+ "total_differences": 0,
+ "n_s1": 17052245,
+ "n_F": 285212672,
+ "same_n_everywhere": true,
+ "passed": true
+}

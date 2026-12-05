@@ -1,0 +1,58 @@
+{
+ "format": "nnx-tfm",
+ "version": 1,
+ "kind": "tfm",
+ "name": "tiny-rmsb64",
+ "d": 4,
+ "layers": 1,
+ "attention": {"heads": 2, "headDim": 2, "bias": true, "mask": "ctx-full"},
+ "ffn": {"kind": "relu", "hidden": 8, "bias": true},
+ "norm": {"kind": "rmsnorm", "eps": 1e-05, "bias": true},
+ "typeEmbedding": true,
+ "inputs": {"ctx": 10, "cand": 3},
+ "projections": [{"name": "a", "in": 3, "bias": true}, {"name": "b", "in": 4, "bias": true}, {"name": "c", "in": 3, "bias": true}],
+ "tokens": {
+  "ctx": [
+   {"name": "t0", "parts": [{"proj": "a", "cols": [[0, 3]]}]},
+   {"name": "t1", "parts": [{"proj": "a", "cols": [[3, 6]]}]},
+   {"name": "t2", "parts": [{"proj": "b", "cols": [[6, 10]]}]}
+  ],
+  "cand": {"name": "k", "parts": [{"proj": "c", "cols": [[0, 3]]}]}
+ },
+ "outputs": {"cand": {"n": 5, "pooled": false}},
+ "weights": {
+  "dtype": "f32",
+  "endian": "little",
+  "align": 64,
+  "base64": "v/H/vydpr7/buMU9zIuTvvseV7+aqZc/wTKEP+WnV78/NJ0/EJSOvstyDz8UUdQ+AAAAAAAAAAAAAAAAAAAAAKDyWD8wFFc/q7UUvPhIWb4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACu4WA/nt70P9DimL8lWxa+a9UPvzBRC7+NzQlAffGNP6DCU799dJY/JCf4vq1yST4+0dA/CzD/vzNv9r63EIM/5SivvxD7M8AZYP++7WekPgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADvO7D8D8Yk+ydk3PyfVob2C40s/Vq0Iv+d+h7/QvlO/yoWmP25xnb/4Atm+YPQtvwAAAAAAAAAAAAAAAAAAAAAJFJu+sSX9v5solb2iB2e+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAZQzWvv1NCD7DzwK/7NLdv1rshT8oqJ0/YhW+vsv14L8rrbs/UJ9JP9Ejuj/Ddj+/AAAAAAAAAAAAAAAAAAAAABvtHL7TIrU/gPCdP2Hg9b4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACSJsC+0pcDwAtZwb/ceDHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+5UFPta3or7lwBs/Di2fPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOH4wr8wXri+iC6IuS8siD93tsS+0hkGv3eX8r5kr5a9UyWWP6hWyr8UcfK+wcDFvkfGy715OKU+ZMThv5ptVz/5K6+/NjuNvku3rj8sUbU/e/Y5P5cQc7/FV6C/KHyTv1aGP7/45Fg/IzYxP5x66L2E2h4//7+ePxB7Srz+WSC/i+vfPnUtP78cj0y+u2uLvmh7Bj/1lZG+GBL0PZ3I0r8rlpE/C1vYPwgI279gosu/+zPuP7KYWr9CJgC/0aEXPpqF9z+Kj96+qiJKvwM/Cb9bWj4+rnVIvpaEjT/LyiS/LVOEu/vflL+AmOU/UnhuPgAAAAAAAAAAAAAAAAAAAAC01mi/qCIQvyqCID2U2Z49216Qv6usv76Zg6w/K0A4v8UZC788w4k/2FTTv/AeNr5byAHAgwuqvzVa+L4AnGU/3fxFvwELQb/93AA9HnVzvwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACgDzb1drkhAzbuSPsWtWD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACHK8M/a6inPzcoDj/KI26/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+D3Uvz+5nj99fRa+StLCP5ZNzT6n8EU/9FXWPSqbUT4DBBw/UQQmvxGb0b/5CsK+eKwoP1iEnb8dULO/SLyAPyA9ID+oYfo/qlt2v4Sbtz3/ohxAlA1EP9lHzr3kOxA/TrG9Pre0BT9kKka/KG9MvxIzrT/Z8hk/crfSPznFfj9dasm/AUaJv5vNFL9vYai/w2vDv9VTjT5RJqS/2ErNPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXuWAP4DiNr+TFBE/0s7fvui23z9Yc/g+bVXkvtIvyb5Go5G+J3WCP6jZPr8yTeS+llUiv5QrgT27qeY/fWe4P0qaEL+TGIW9sS1ovxtKpL+0djfATUwJv6rdKz9Xq06+tUl8PwrKib9ASXG+vuu2PbNCsL7Pbxo/OghWv64Tkr7GoE0/p2S3vjVl+r6ORSg/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAT0bfPj7Bar9LERa/7fnwvgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADkvqj/+eAw/p3ztvtC7eD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB6pNk+olJuv6fKBkAR/9c+O7MYwNh3yj+bAO69/NmWv4yGqL/TEIG82NvZPt28gL4toG4/3kLlP13xbb4Nn4w/diYBvYY1+z7paAc+vi1mvgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIYLD7/7Eby9y6emv5bxmD+nGjs+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "bytes": 1856,
+  "sha256": "c6af6b61657376692bed8072773396ae1489861d7ac1cb7684ed8cf7d2e1bfe1",
+  "tensors": [
+   {"name": "proj.a.weight", "shape": [4, 3], "offset": 0},
+   {"name": "proj.a.bias", "shape": [4], "offset": 64},
+   {"name": "proj.b.weight", "shape": [4, 4], "offset": 128},
+   {"name": "proj.b.bias", "shape": [4], "offset": 192},
+   {"name": "proj.c.weight", "shape": [4, 3], "offset": 256},
+   {"name": "proj.c.bias", "shape": [4], "offset": 320},
+   {"name": "type_emb.ctx", "shape": [3, 4], "offset": 384},
+   {"name": "type_emb.cand", "shape": [1, 4], "offset": 448},
+   {"name": "blocks.0.ln1.weight", "shape": [4], "offset": 512},
+   {"name": "blocks.0.ln1.bias", "shape": [4], "offset": 576},
+   {"name": "blocks.0.attn.qkv.weight", "shape": [12, 4], "offset": 640},
+   {"name": "blocks.0.attn.qkv.bias", "shape": [12], "offset": 832},
+   {"name": "blocks.0.attn.proj.weight", "shape": [4, 4], "offset": 896},
+   {"name": "blocks.0.attn.proj.bias", "shape": [4], "offset": 960},
+   {"name": "blocks.0.ln2.weight", "shape": [4], "offset": 1024},
+   {"name": "blocks.0.ln2.bias", "shape": [4], "offset": 1088},
+   {"name": "blocks.0.ffn.ff1.weight", "shape": [8, 4], "offset": 1152},
+   {"name": "blocks.0.ffn.ff1.bias", "shape": [8], "offset": 1280},
+   {"name": "blocks.0.ffn.ff2.weight", "shape": [4, 8], "offset": 1344},
+   {"name": "blocks.0.ffn.ff2.bias", "shape": [4], "offset": 1472},
+   {"name": "lnf.weight", "shape": [4], "offset": 1536},
+   {"name": "lnf.bias", "shape": [4], "offset": 1600},
+   {"name": "head.cand.weight", "shape": [5, 4], "offset": 1664},
+   {"name": "head.cand.bias", "shape": [5], "offset": 1792}
+  ]
+ },
+ "meta": {"producer": "nnx-tfm 1.7.0"}
+}

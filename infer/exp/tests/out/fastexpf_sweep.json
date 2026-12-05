@@ -1,0 +1,243 @@
+{
+ "mode": "sweep",
+ "step": 1,
+ "neon": 1,
+ "fma": 1,
+ "selftest_bad": 0,
+ "n": 4294967296,
+ "mismatch_portable": 0,
+ "mismatch_neon": 0,
+ "mismatch_neon_mixed_lanes": 0,
+ "mismatch_array": 0,
+ "nan_bad": 0,
+ "hash": "638ce44ac17e5675",
+ "ranges": [
+  {
+   "range": "x <= 0, normal results: [-87.3365, -0]",
+   "bits": [
+    "0x80000000",
+    "0xc2aeac4f"
+   ],
+   "x": [
+    "-0",
+    "-87.3365402"
+   ],
+   "n": 1118743632,
+   "max_ulp": 1.035226,
+   "worst_x": "-0x1.76fe08p+2",
+   "worst_x_bits": "0xc0bb7f04",
+   "mean_ulp": 0.0657,
+   "over_half_ulp": 9036169,
+   "over_one_ulp": 280,
+   "not_rn": 9036169,
+   "one_ulp_from_rn": 9036169,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 8.464e-08,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "subnormal / zero results: [-110, -87.3365)",
+   "bits": [
+    "0xc2aeac50",
+    "0xc2dc0000"
+   ],
+   "x": [
+    "-87.3365479",
+    "-110"
+   ],
+   "n": 2970545,
+   "max_ulp": 0.749434,
+   "worst_x": "-0x1.601a64p+6",
+   "worst_x_bits": "0xc2b00d32",
+   "mean_ulp": 0.2084,
+   "over_half_ulp": 45143,
+   "over_one_ulp": 0,
+   "not_rn": 45143,
+   "one_ulp_from_rn": 45143,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 0.0,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "x < -110 down to -inf (clamped)",
+   "bits": [
+    "0xc2dc0001",
+    "0xff800000"
+   ],
+   "x": [
+    "-110.000008",
+    "-inf"
+   ],
+   "n": 1017380864,
+   "max_ulp": 0.001205,
+   "worst_x": "-0x1.b80002p+6",
+   "worst_x_bits": "0xc2dc0001",
+   "mean_ulp": 0.0,
+   "over_half_ulp": 0,
+   "over_one_ulp": 0,
+   "not_rn": 0,
+   "one_ulp_from_rn": 0,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 0.0,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "+0",
+   "bits": [
+    "0x00000000",
+    "0x00000000"
+   ],
+   "x": [
+    "0",
+    "0"
+   ],
+   "n": 1,
+   "max_ulp": 0.0,
+   "worst_x": "0x0p+0",
+   "worst_x_bits": "0x00000000",
+   "mean_ulp": 0.0,
+   "over_half_ulp": 0,
+   "over_one_ulp": 0,
+   "not_rn": 0,
+   "one_ulp_from_rn": 0,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 0.0,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "positive, finite results: (0, 88.7228]",
+   "bits": [
+    "0x00000001",
+    "0x42b17217"
+   ],
+   "x": [
+    "1.40129846e-45",
+    "88.7228317"
+   ],
+   "n": 1118925335,
+   "max_ulp": 1.031263,
+   "worst_x": "0x1.abae6p+4",
+   "worst_x_bits": "0x41d5d730",
+   "mean_ulp": 0.0638,
+   "over_half_ulp": 8259911,
+   "over_one_ulp": 240,
+   "not_rn": 8259911,
+   "one_ulp_from_rn": 8259911,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 8.417e-08,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "positive overflow: (88.7228, +inf]",
+   "bits": [
+    "0x42b17218",
+    "0x7f800000"
+   ],
+   "x": [
+    "88.7228394",
+    "inf"
+   ],
+   "n": 1020169705,
+   "max_ulp": 0.0,
+   "worst_x": "0x0p+0",
+   "worst_x_bits": "0x00000000",
+   "mean_ulp": 0.0,
+   "over_half_ulp": 0,
+   "over_one_ulp": 0,
+   "not_rn": 0,
+   "one_ulp_from_rn": 0,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 0.0,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "NaN, sign +",
+   "bits": [
+    "0x7f800001",
+    "0x7fffffff"
+   ],
+   "x": [
+    "nan",
+    "nan"
+   ],
+   "n": 8388607,
+   "max_ulp": 0.0,
+   "worst_x": "0x0p+0",
+   "worst_x_bits": "0x00000000",
+   "mean_ulp": 0.0,
+   "over_half_ulp": 0,
+   "over_one_ulp": 0,
+   "not_rn": 0,
+   "one_ulp_from_rn": 0,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 0.0,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  },
+  {
+   "range": "NaN, sign -",
+   "bits": [
+    "0xff800001",
+    "0xffffffff"
+   ],
+   "x": [
+    "nan",
+    "nan"
+   ],
+   "n": 8388607,
+   "max_ulp": 0.0,
+   "worst_x": "0x0p+0",
+   "worst_x_bits": "0x00000000",
+   "mean_ulp": 0.0,
+   "over_half_ulp": 0,
+   "over_one_ulp": 0,
+   "not_rn": 0,
+   "one_ulp_from_rn": 0,
+   "two_or_more_ulp_from_rn": 0,
+   "max_rel_normal": 0.0,
+   "rn_ambiguous": 0,
+   "inf_or_zero_wrong": 0,
+   "monotone_violations": 0,
+   "ambiguous_x": []
+  }
+ ],
+ "max_ulp": 1.035226,
+ "two_or_more_ulp_from_rn": 0,
+ "rn_ambiguous": 0,
+ "inf_or_zero_wrong": 0,
+ "monotone_violations": 0,
+ "passed": true,
+ "rn_ambiguous_resolved": [],
+ "rn_ambiguous_all_listed": true,
+ "reproduces_prototype_table": {
+  "x <= 0, normal results: [-87.3365, -0]": true,
+  "subnormal / zero results: [-110, -87.3365)": true,
+  "x < -110 down to -inf (clamped)": true,
+  "positive, finite results: (0, 88.7228]": true,
+  "positive overflow: (88.7228, +inf]": true
+ },
+ "max_ulp_within_documented_bound": true,
+ "golden_hash": "638ce44ac17e5675",
+ "hash_equals_golden": true,
+ "over_half_equals_not_rn": true
+}

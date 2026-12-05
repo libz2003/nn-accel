@@ -1,0 +1,74 @@
+{
+ "what": "project-wide search for nnx-tfm files (tfm 1.2.0 default change, DESIGN §2.7): *.json (<= 64 MB, first 4 KB contain \"nnx-tfm\") under runs/, nets/, src/, scratch-backup/ and repos/ of the Wizard project dir, skipping repos/nn-accel/tfm itself, node_modules, .git, __pycache__, data, shards, positions and directories with > 5000 files",
+ "script": "tfm/review/find_nnx_files.py (git-ignored review tool; same script as the 1.1.0 search tfm/review/find_nnx_files.json); in its output \"ffn\" is the written ffn.kind, or \"rswiglu(default)\" when none is written",
+ "searched": "2026-11-04 19:23 (local)",
+ "search": {
+  "seconds": 5.1,
+  "timedOut": false,
+  "dirs": 22245,
+  "jsonScanned": 40612,
+  "nnxFiles": 3,
+  "rswiglu": [
+   {
+    "file": "runs/gate-bench/f32/work/models/rswiglu.json",
+    "kind": "tfm",
+    "ffn": "rswiglu",
+    "producer": null,
+    "fit": false,
+    "converted": null,
+    "mtime": "2026-11-04 18:25"
+   }
+  ],
+  "byFfn": {
+   "relu": 1,
+   "rswiglu": 1,
+   "swiglu": 1
+  },
+  "dirsWithFiles": [
+   "runs/gate-bench/f32/work/models"
+  ]
+ },
+ "filesChecked": [
+  {
+   "file": "runs/gate-bench/f32/work/models/relu.json",
+   "format": "nnx-tfm",
+   "version": 1,
+   "kind": "tfm",
+   "ffn": {
+    "kind": "relu",
+    "hidden": 128,
+    "bias": true
+   },
+   "ffnKindWritten": true,
+   "producer": null
+  },
+  {
+   "file": "runs/gate-bench/f32/work/models/rswiglu.json",
+   "format": "nnx-tfm",
+   "version": 1,
+   "kind": "tfm",
+   "ffn": {
+    "kind": "rswiglu",
+    "hidden": 85,
+    "bias": true
+   },
+   "ffnKindWritten": true,
+   "producer": null
+  },
+  {
+   "file": "runs/gate-bench/f32/work/models/swiglu.json",
+   "format": "nnx-tfm",
+   "version": 1,
+   "kind": "tfm",
+   "ffn": {
+    "kind": "swiglu",
+    "hidden": 85,
+    "bias": true
+   },
+   "ffnKindWritten": true,
+   "producer": null
+  }
+ ],
+ "allNameFfnKind": true,
+ "checked": "2026-11-05T01:10:20.077Z"
+}

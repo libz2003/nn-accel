@@ -1,0 +1,639 @@
+{
+ "gate_qswiglu_1024x23x170": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 4.446945254699131e-06,
+    "max_scaled": 0.034317500190529135,
+    "max_rel_where_|ref|>1e-3": 2.0449092003312203e-07
+   },
+   "grad_a": {
+    "max_abs": 2.5734283219946974e-06,
+    "max_scaled": 0.04988395862740688,
+    "max_rel_where_|ref|>1e-3": 4.261774158407952e-05
+   },
+   "grad_b": {
+    "max_abs": 2.196464496506678e-06,
+    "max_scaled": 0.03356749678853899,
+    "max_rel_where_|ref|>1e-3": 2.0673417943636262e-07
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 4.446945254699131e-06,
+    "max_scaled": 0.034317500190529135,
+    "max_rel_where_|ref|>1e-3": 2.0449092003312203e-07
+   },
+   "grad_a": {
+    "max_abs": 2.5734283219946974e-06,
+    "max_scaled": 0.04988395862740688,
+    "max_rel_where_|ref|>1e-3": 4.261774158407952e-05
+   },
+   "grad_b": {
+    "max_abs": 2.196464496506678e-06,
+    "max_scaled": 0.03356749678853899,
+    "max_rel_where_|ref|>1e-3": 2.0673417943636262e-07
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_ab_1024x23x170": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 4.446945254699131e-06,
+    "max_scaled": 0.034317500190529135,
+    "max_rel_where_|ref|>1e-3": 2.0449092003312203e-07
+   },
+   "grad_a": {
+    "max_abs": 2.5734283219946974e-06,
+    "max_scaled": 0.04988395862740688,
+    "max_rel_where_|ref|>1e-3": 4.261774158407952e-05
+   },
+   "grad_b": {
+    "max_abs": 2.196464496506678e-06,
+    "max_scaled": 0.03356749678853899,
+    "max_rel_where_|ref|>1e-3": 2.0673417943636262e-07
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 4.446945254699131e-06,
+    "max_scaled": 0.034317500190529135,
+    "max_rel_where_|ref|>1e-3": 2.0449092003312203e-07
+   },
+   "grad_a": {
+    "max_abs": 2.5734283219946974e-06,
+    "max_scaled": 0.04988395862740688,
+    "max_rel_where_|ref|>1e-3": 4.261774158407952e-05
+   },
+   "grad_b": {
+    "max_abs": 2.196464496506678e-06,
+    "max_scaled": 0.03356749678853899,
+    "max_rel_where_|ref|>1e-3": 2.0673417943636262e-07
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_7x13x34": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 2.087987471810493e-06,
+    "max_scaled": 0.03665104226999534,
+    "max_rel_where_|ref|>1e-3": 1.5272228280449636e-07
+   },
+   "grad_a": {
+    "max_abs": 8.834614000363672e-07,
+    "max_scaled": 0.032835308939954636,
+    "max_rel_where_|ref|>1e-3": 3.240353367379982e-06
+   },
+   "grad_b": {
+    "max_abs": 5.427456528650509e-07,
+    "max_scaled": 0.022156048532050557,
+    "max_rel_where_|ref|>1e-3": 1.48803845760682e-07
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 2.087987471810493e-06,
+    "max_scaled": 0.03665104226999534,
+    "max_rel_where_|ref|>1e-3": 1.5272228280449636e-07
+   },
+   "grad_a": {
+    "max_abs": 8.834614000363672e-07,
+    "max_scaled": 0.032835308939954636,
+    "max_rel_where_|ref|>1e-3": 3.240353367379982e-06
+   },
+   "grad_b": {
+    "max_abs": 5.427456528650509e-07,
+    "max_scaled": 0.022156048532050557,
+    "max_rel_where_|ref|>1e-3": 1.48803845760682e-07
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_ab_7x13x34": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 2.087987471810493e-06,
+    "max_scaled": 0.03665104226999534,
+    "max_rel_where_|ref|>1e-3": 1.5272228280449636e-07
+   },
+   "grad_a": {
+    "max_abs": 8.834614000363672e-07,
+    "max_scaled": 0.032835308939954636,
+    "max_rel_where_|ref|>1e-3": 3.240353367379982e-06
+   },
+   "grad_b": {
+    "max_abs": 5.427456528650509e-07,
+    "max_scaled": 0.022156048532050557,
+    "max_rel_where_|ref|>1e-3": 1.48803845760682e-07
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 2.087987471810493e-06,
+    "max_scaled": 0.03665104226999534,
+    "max_rel_where_|ref|>1e-3": 1.5272228280449636e-07
+   },
+   "grad_a": {
+    "max_abs": 8.834614000363672e-07,
+    "max_scaled": 0.032835308939954636,
+    "max_rel_where_|ref|>1e-3": 3.240353367379982e-06
+   },
+   "grad_b": {
+    "max_abs": 5.427456528650509e-07,
+    "max_scaled": 0.022156048532050557,
+    "max_rel_where_|ref|>1e-3": 1.48803845760682e-07
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_3x2": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 1.9455098865250875e-08,
+    "max_scaled": 0.010597639806802844,
+    "max_rel_where_|ref|>1e-3": 9.909160485420695e-08
+   },
+   "grad_a": {
+    "max_abs": 9.723256866323027e-08,
+    "max_scaled": 0.04513539746190842,
+    "max_rel_where_|ref|>1e-3": 9.027079492381684e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 1.9455098865250875e-08,
+    "max_scaled": 0.010597639806802844,
+    "max_rel_where_|ref|>1e-3": 9.909160485420695e-08
+   },
+   "grad_a": {
+    "max_abs": 9.723256866323027e-08,
+    "max_scaled": 0.04513539746190842,
+    "max_rel_where_|ref|>1e-3": 9.027079492381684e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_ab_3x2": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 1.9455098865250875e-08,
+    "max_scaled": 0.010597639806802844,
+    "max_rel_where_|ref|>1e-3": 9.909160485420695e-08
+   },
+   "grad_a": {
+    "max_abs": 9.723256866323027e-08,
+    "max_scaled": 0.04513539746190842,
+    "max_rel_where_|ref|>1e-3": 9.027079492381684e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 1.9455098865250875e-08,
+    "max_scaled": 0.010597639806802844,
+    "max_rel_where_|ref|>1e-3": 9.909160485420695e-08
+   },
+   "grad_a": {
+    "max_abs": 9.723256866323027e-08,
+    "max_scaled": 0.04513539746190842,
+    "max_rel_where_|ref|>1e-3": 9.027079492381684e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_1x1x1x6": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 1.0907497616230444e-07,
+    "max_scaled": 0.024984413109657693,
+    "max_rel_where_|ref|>1e-3": 5.3045971829176697e-08
+   },
+   "grad_a": {
+    "max_abs": 6.761099724528208e-08,
+    "max_scaled": 0.013483331072139997,
+    "max_rel_where_|ref|>1e-3": 4.367166306730979e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 1.0907497616230444e-07,
+    "max_scaled": 0.024984413109657693,
+    "max_rel_where_|ref|>1e-3": 5.3045971829176697e-08
+   },
+   "grad_a": {
+    "max_abs": 6.761099724528208e-08,
+    "max_scaled": 0.013483331072139997,
+    "max_rel_where_|ref|>1e-3": 4.367166306730979e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_ab_1x1x1x6": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 1.0907497616230444e-07,
+    "max_scaled": 0.024984413109657693,
+    "max_rel_where_|ref|>1e-3": 5.3045971829176697e-08
+   },
+   "grad_a": {
+    "max_abs": 6.761099724528208e-08,
+    "max_scaled": 0.013483331072139997,
+    "max_rel_where_|ref|>1e-3": 4.367166306730979e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 1.0907497616230444e-07,
+    "max_scaled": 0.024984413109657693,
+    "max_rel_where_|ref|>1e-3": 5.3045971829176697e-08
+   },
+   "grad_a": {
+    "max_abs": 6.761099724528208e-08,
+    "max_scaled": 0.013483331072139997,
+    "max_rel_where_|ref|>1e-3": 4.367166306730979e-08
+   },
+   "grad_b": {
+    "max_abs": 1.827207056770419e-07,
+    "max_scaled": 0.04269248040929957,
+    "max_rel_where_|ref|>1e-3": 8.538496081859913e-08
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_5x1022": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 1.599924416950671e-06,
+    "max_scaled": 0.02058530013531661,
+    "max_rel_where_|ref|>1e-3": 1.8399536779999158e-07
+   },
+   "grad_a": {
+    "max_abs": 1.1814013474165108e-06,
+    "max_scaled": 0.05497413209533877,
+    "max_rel_where_|ref|>1e-3": 6.500600711395614e-06
+   },
+   "grad_b": {
+    "max_abs": 6.923501594258141e-07,
+    "max_scaled": 0.027761752302533048,
+    "max_rel_where_|ref|>1e-3": 1.5708909555596015e-07
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 1.599924416950671e-06,
+    "max_scaled": 0.02058530013531661,
+    "max_rel_where_|ref|>1e-3": 1.8399536779999158e-07
+   },
+   "grad_a": {
+    "max_abs": 1.1814013474165108e-06,
+    "max_scaled": 0.05497413209533877,
+    "max_rel_where_|ref|>1e-3": 6.500600711395614e-06
+   },
+   "grad_b": {
+    "max_abs": 6.923501594258141e-07,
+    "max_scaled": 0.027761752302533048,
+    "max_rel_where_|ref|>1e-3": 1.5708909555596015e-07
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "gate_qswiglu_ab_5x1022": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 1.599924416950671e-06,
+    "max_scaled": 0.02058530013531661,
+    "max_rel_where_|ref|>1e-3": 1.8399536779999158e-07
+   },
+   "grad_a": {
+    "max_abs": 1.1814013474165108e-06,
+    "max_scaled": 0.05497413209533877,
+    "max_rel_where_|ref|>1e-3": 6.500600711395614e-06
+   },
+   "grad_b": {
+    "max_abs": 6.923501594258141e-07,
+    "max_scaled": 0.027761752302533048,
+    "max_rel_where_|ref|>1e-3": 1.5708909555596015e-07
+   }
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 1.599924416950671e-06,
+    "max_scaled": 0.02058530013531661,
+    "max_rel_where_|ref|>1e-3": 1.8399536779999158e-07
+   },
+   "grad_a": {
+    "max_abs": 1.1814013474165108e-06,
+    "max_scaled": 0.05497413209533877,
+    "max_rel_where_|ref|>1e-3": 6.500600711395614e-06
+   },
+   "grad_b": {
+    "max_abs": 6.923501594258141e-07,
+    "max_scaled": 0.027761752302533048,
+    "max_rel_where_|ref|>1e-3": 1.5708909555596015e-07
+   }
+  },
+  "metal_minus_eager_max_abs": {
+   "fwd": 0.0,
+   "grad_a": 0.0,
+   "grad_b": 0.0
+  }
+ },
+ "qsilu_1024x23x85": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 9.526719040309217e-07,
+    "max_scaled": 0.027345263340317973,
+    "max_rel_where_|ref|>1e-3": 1.7229759225308802e-07
+   },
+   "grad": {
+    "max_abs": 3.956951308836665e-07,
+    "max_scaled": 0.05795684159038213,
+    "max_rel_where_|ref|>1e-3": 1.837934664249395e-05
+   },
+   "grad_at_0": [
+    0.5
+   ]
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 9.526719040309217e-07,
+    "max_scaled": 0.027345263340317973,
+    "max_rel_where_|ref|>1e-3": 1.7229759225308802e-07
+   },
+   "grad": {
+    "max_abs": 3.956951308836665e-07,
+    "max_scaled": 0.05795684159038213,
+    "max_rel_where_|ref|>1e-3": 1.837934664249395e-05
+   },
+   "grad_at_0": [
+    0.5
+   ]
+  }
+ },
+ "qsilu_1001": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 4.7546178194579625e-07,
+    "max_scaled": 0.02274106425745215,
+    "max_rel_where_|ref|>1e-3": 1.1450785307905548e-07
+   },
+   "grad": {
+    "max_abs": 2.0070708073305354e-07,
+    "max_scaled": 0.039339464173583624,
+    "max_rel_where_|ref|>1e-3": 1.532663682963918e-06
+   },
+   "grad_at_0": [
+    0.5
+   ]
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 4.7546178194579625e-07,
+    "max_scaled": 0.02274106425745215,
+    "max_rel_where_|ref|>1e-3": 1.1450785307905548e-07
+   },
+   "grad": {
+    "max_abs": 2.0070708073305354e-07,
+    "max_scaled": 0.039339464173583624,
+    "max_rel_where_|ref|>1e-3": 1.532663682963918e-06
+   },
+   "grad_at_0": [
+    0.5
+   ]
+  }
+ },
+ "qsilu_3x7x5": {
+  "passed": true,
+  "metal": {
+   "fwd": {
+    "max_abs": 4.14694081740663e-07,
+    "max_scaled": 0.0204049310427065,
+    "max_rel_where_|ref|>1e-3": 8.185084761374748e-08
+   },
+   "grad": {
+    "max_abs": 6.436706057044717e-08,
+    "max_scaled": 0.023239972920627232,
+    "max_rel_where_|ref|>1e-3": 1.583407296789447e-06
+   },
+   "grad_at_0": [
+    0.5
+   ]
+  },
+  "eager": {
+   "fwd": {
+    "max_abs": 4.14694081740663e-07,
+    "max_scaled": 0.0204049310427065,
+    "max_rel_where_|ref|>1e-3": 8.185084761374748e-08
+   },
+   "grad": {
+    "max_abs": 6.436706057044717e-08,
+    "max_scaled": 0.023239972920627232,
+    "max_rel_where_|ref|>1e-3": 1.583407296789447e-06
+   },
+   "grad_at_0": [
+    0.5
+   ]
+  }
+ },
+ "auto_selects_metal": {
+  "passed": true,
+  "f32": "metal",
+  "f16": "metal",
+  "bf16": "metal",
+  "same_result": true
+ },
+ "noncontig_offset_empty": {
+  "passed": true,
+  "transposed_u": true,
+  "offset_view": true,
+  "chunks_qswiglu_ab": true,
+  "grad_noncontig": true,
+  "empty": true
+ },
+ "metal_nan_inf_zero": {
+  "passed": true,
+  "inputs": [
+   "nan",
+   "inf",
+   "-inf",
+   "-0",
+   "0",
+   "1e7",
+   "-1e7"
+  ],
+  "y": [
+   "nan",
+   "inf",
+   "-5.859955081177759e-07",
+   "-0.0",
+   "0.0",
+   "10000000.0",
+   "-5.859955081177759e-07"
+  ],
+  "grad": [
+   "nan",
+   "1.0",
+   "-5.859955532969141e-13",
+   "0.5",
+   "0.5",
+   "1.0",
+   "-5.859955532969141e-13"
+  ]
+ },
+ "int_refused": {
+  "passed": true,
+  "metal": "qsilu needs floating-point tensors, got torch.int32",
+  "auto": "qsilu needs floating-point tensors, got torch.int32",
+  "eager": "qsilu needs floating-point tensors, got torch.int32"
+ },
+ "float32_bitwise_eq_canonical_and_cpu": {
+  "passed": true,
+  "n": 950017,
+  "cpu_eager_vs_ref_fwd": 0,
+  "cpu_eager_vs_ref_bwd": 0,
+  "metal": {
+   "fwd_mismatches": 2345,
+   "fwd_mismatches_not_denormal": 0,
+   "bwd_mismatches": 0,
+   "bwd_mismatches_not_denormal": 0,
+   "fwd_vs_cpu_eager_mismatches_not_denormal": 0,
+   "bwd_vs_cpu_eager_mismatches_not_denormal": 0
+  },
+  "eager": {
+   "fwd_mismatches": 2345,
+   "fwd_mismatches_not_denormal": 0,
+   "bwd_mismatches": 0,
+   "bwd_mismatches_not_denormal": 0,
+   "fwd_vs_cpu_eager_mismatches_not_denormal": 0,
+   "bwd_vs_cpu_eager_mismatches_not_denormal": 0
+  },
+  "qswiglu_metal_fwd_mismatches": 0,
+  "qswiglu_ab_metal_fwd_mismatches": 0,
+  "qswiglu_metal_vs_f32_exact_emulation_mismatches": 0,
+  "note": "fwd vs qsilu_ref_f32 (= C qsilu_f = JS qsiluF32) and vs CPU eager; bwd (g * QSiLU') vs fround(g * qsilu_ref_deriv_f32) and vs CPU eager; only float32 denormal inputs/outputs may differ (GPU flush to zero)"
+ },
+ "half_types_metal": {
+  "passed": true,
+  "bf16_kernels": true,
+  "torch.float16": {
+   "fwd_bitwise_eq_rounded_canonical_f32": true,
+   "fwd_mismatches": 0,
+   "grad_max_abs_err_vs_f64": 0.0004882092155964468,
+   "dtype": "torch.float16"
+  },
+  "torch.bfloat16": {
+   "fwd_bitwise_eq_rounded_canonical_f32": true,
+   "fwd_mismatches": 0,
+   "grad_max_abs_err_vs_f64": 0.003904672715896007,
+   "dtype": "torch.bfloat16"
+  }
+ },
+ "thread_race_first_call": {
+  "passed": true,
+  "compile_calls": 1,
+  "libs": 1
+ },
+ "torch_func_mps": {
+  "passed": true,
+  "auto": {
+   "grad_max_err": 2.9802322387695312e-08,
+   "jac_diag_err": 2.9802322387695312e-08,
+   "qswiglu_vmap_grad_err": 0.0,
+   "grad_at_0": 0.5,
+   "ok": true
+  },
+  "metal_vmap": {
+   "vmap_eq": true,
+   "qswiglu_ab_vmap_unbatched_b": true,
+   "qswiglu_vmap_dim1": true,
+   "ok": true
+  },
+  "metal_grad_informative": "raises RuntimeError (documented; use auto/eager under torch.func.grad)"
+ },
+ "passed": true,
+ "mps_seconds": 1.4848482608795166,
+ "torch": "2.13.0"
+}

@@ -1,0 +1,462 @@
+// G1 bwd_ffn, register form (DESIGN-metal.md §5.1; step 2): the backward of ff2 + gate + ff1 + LN2 + the proj input, for
+// rp[NNX_RP_N] rows (all N rows, or the B*K candidate rows of a kv_only layer, §4.6). Each simdgroup owns @P@_RS = 8 @P@_RA
+// rows from load to store in 8x8 fragments (as ffn_reg.metal.in); operands straight from device memory, or (STAGE) the weight
+// tiles of the current chunk staged in threadgroup memory and shared by the simdgroups (tuning bwd_ffn.stage_w, kc).
+//   phase 1  dy fragments (@P@_RA x @P@_DT) in registers; partial sums of dy (db2)
+//   phase 2  per pass of @P@_CT hidden column tiles: dhid = dy W2 -> gate backward with u from device (du, and hid when HOUT,
+//            dhid when DHID) -> du to device, partial sums (db1) -> dx~2 += du W1 (accumulators @P@_RA x @P@_DT)
+//   phase 3  LN2 backward per fragment row: dx_mid = dy + r (g - mean(g) - x^ mean(g x^)), g = dx~2 lnw, x^ = (x_mid - mu) r;
+//            dx_mid to device (and x~2 when XT); partial sums (dlnw2 = sum dx~2 x^, dlnb2 = sum dx~2, dbproj = sum dx_mid)
+//   phase 4  do = dx_mid Wproj, @P@_CT column tiles of E per pass, to device
+// 1-D partial sums (§5.3): column sums over the 8 rows of a fragment (fixed butterfly), over the @P@_RA row tiles (pairwise
+// tree), then (PSTG) over the @P@_SG simdgroups in threadgroup memory (pairwise tree) -> one partial row per threadgroup, or
+// (!PSTG) one partial row per simdgroup. Row layout [db2: d | db1: F1 | dlnw2: d | dlnb2: d | dbproj: d] (@P@_PW columns).
+kernel void @K@(
+    device const float* dy [[buffer(@B@)]],
+    device const float* u [[buffer(@B@)]],
+    device const float* xmid [[buffer(@B@)]],
+    device const float* mu [[buffer(@B@)]],
+    device const float* rs [[buffer(@B@)]],
+    device const float* lnw [[buffer(@B@)]],
+//@if XT
+//@if !NOLNB
+    device const float* lnb [[buffer(@B@)]],
+//@endif
+//@endif
+    device const float* w2 [[buffer(@B@)]],
+    device const float* w1 [[buffer(@B@)]],
+    device const float* wp [[buffer(@B@)]],
+    device float* du [[buffer(@B@)]],
+    device float* dxm [[buffer(@B@)]],
+    device float* dout [[buffer(@B@)]],
+    device float* part [[buffer(@B@)]],
+//@if XT
+    device float* xt_out [[buffer(@B@)]],
+//@endif
+//@if HOUT
+    device float* hid [[buffer(@B@)]],
+//@endif
+//@if DHID
+    device float* dhid [[buffer(@B@)]],
+//@endif
+    constant long* rp [[buffer(@B@)]],
+//@if MUT_BWD_SKIP_LAST
+    uint ntg [[threadgroups_per_grid]],
+//@endif
+    uint tgx [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+//@if PSTG
+  threadgroup float ps[@P@_SG * @P@_PW];
+//@endif
+//@if STAGE
+  threadgroup float wsa[@P@_WSA];
+//@endif
+//@if MUT_BWD_SKIP_LAST
+  if (tgx + 1 == ntg) { return; }
+//@endif
+  const long nrows = rp[NNX_RP_N];
+  const long rs0 = long(tgx) * @P@_M + long(sgid) * @P@_RS;
+  const bool active = rs0 < nrows;
+//@if !PSTG && !STAGE
+  if (!active) { return; }           // no threadgroup barrier in this variant: the simdgroup leaves
+//@endif
+  const uint fr = nnx_frag_row(lane), fc = nnx_frag_col(lane);
+//@if PSTG
+  threadgroup float* pd = ps + sgid * @P@_PW;
+  if (!active) {
+    for (uint c = lane; c < @P@_PW; c += NNX_SIMD) { pd[c] = 0.0f; }
+  }
+//@else
+  device float* pd = part + (rs0 / @P@_RS) * @P@_PW;
+//@endif
+
+  // ---- phase 1: dy in registers; db2 partial sums
+  simdgroup_float8x8 yv[@P@_RA * @P@_DT];
+  simdgroup_float8x8 dx[@P@_RA * @P@_DT];
+  _Pragma("clang loop unroll(full)")
+  for (uint c = 0; c < @P@_DT; ++c) {
+    float q0[@P@_RA], q1[@P@_RA];
+    _Pragma("clang loop unroll(full)")
+    for (uint i = 0; i < @P@_RA; ++i) {
+      yv[i * @P@_DT + c] = active ? nnx_frag_a(dy, rs0 + i * NNX_MMA, nrows, NNX_D, c * NNX_MMA, NNX_D, fr, fc, 0.0f)
+                                  : make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+      dx[i * @P@_DT + c] = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+      q0[i] = nnx_frag_colsum(yv[i * @P@_DT + c].thread_elements()[0]);
+      q1[i] = nnx_frag_colsum(yv[i * @P@_DT + c].thread_elements()[1]);
+    }
+    if (active) { nnx_put_colpair(pd + @P@_OB2, c * NNX_MMA, NNX_D, fr, fc, nnx_tree_sum<@P@_RA>(q0), nnx_tree_sum<@P@_RA>(q1)); }
+  }
+
+  // ---- phase 2: per pass of @P@_CT hidden column tiles
+  for (uint jb = 0; jb < @P@_NBH; ++jb) {
+    simdgroup_float8x8 hh[@P@_RA * @P@_CT];
+    simdgroup_float8x8 ga[@P@_RA * @P@_CT];
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+      _Pragma("clang loop unroll(full)")
+      for (uint i = 0; i < @P@_RA; ++i) { hh[i * @P@_CT + j] = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f); }
+    }
+    // dhid = dy W2: reduction over d (W2 [d, h]: B[k][n] = W2[k][n])
+//@if STAGE
+    _Pragma("clang loop unroll(full)")      // compile-time trip count: the fragment indices below are constants
+    for (uint k0 = 0; k0 < NNX_DP; k0 += @P@_KC) {
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      for (uint e = tid; e < @P@_KC * @P@_CT * NNX_MMA; e += @P@_NTHR) {
+        const uint kr = e / (@P@_CT * NNX_MMA), nn = e - kr * (@P@_CT * NNX_MMA);
+        const uint gk = k0 + kr, gn = jb * @P@_CT * NNX_MMA + nn;
+        wsa[e] = (gk < NNX_D && gn < NNX_HID) ? w2[ulong(gk) * NNX_HID + gn] : 0.0f;
+      }
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      _Pragma("clang loop unroll(full)")
+      for (uint kk = 0; kk < @P@_KC; kk += NNX_MMA) {
+        _Pragma("clang loop unroll(full)")
+        for (uint j = 0; j < @P@_CT; ++j) {
+          simdgroup_float8x8 b;
+          simdgroup_load(b, wsa + kk * @P@_CT * NNX_MMA + j * NNX_MMA, @P@_CT * NNX_MMA);
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            if (k0 + kk < NNX_DP) {
+              simdgroup_multiply_accumulate(hh[i * @P@_CT + j], yv[i * @P@_DT + (k0 + kk) / NNX_MMA], b, hh[i * @P@_CT + j]);
+            }
+          }
+        }
+      }
+    }
+//@else
+    _Pragma("clang loop unroll(full)")
+    for (uint k = 0; k < @P@_DT; ++k) {
+      _Pragma("clang loop unroll(full)")
+      for (uint j = 0; j < @P@_CT; ++j) {
+        if (jb * @P@_CT + j < @P@_HT) {
+          const simdgroup_float8x8 b = nnx_frag_w(w2, k * NNX_MMA, (jb * @P@_CT + j) * NNX_MMA, NNX_D, NNX_HID, fr, fc);
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            simdgroup_multiply_accumulate(hh[i * @P@_CT + j], yv[i * @P@_DT + k], b, hh[i * @P@_CT + j]);
+          }
+        }
+      }
+    }
+//@endif
+    // gate backward: ga = du (a half), hh = du (c half; gated kinds)
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+      const uint n0 = (jb * @P@_CT + j) * NNX_MMA;
+      float qa[@P@_RA], qa1[@P@_RA], qc[@P@_RA], qc1[@P@_RA];
+      _Pragma("clang loop unroll(full)")
+      for (uint i = 0; i < @P@_RA; ++i) {
+        const long r0i = rs0 + i * NNX_MMA;
+        simdgroup_float8x8 hv;
+        const simdgroup_float8x8 ua = nnx_frag_a(u, r0i, active ? nrows : 0, NNX_FF1, n0, NNX_HID, fr, fc, 0.0f);
+//@if GATED
+        const simdgroup_float8x8 uc = nnx_frag_a(u + NNX_HID, r0i, active ? nrows : 0, NNX_FF1, n0, NNX_HID, fr, fc, 0.0f);
+//@endif
+//@if DHID
+        if (active && jb * @P@_CT + j < @P@_HT) {
+          nnx_frag_store(hh[i * @P@_CT + j], dhid, r0i, nrows, NNX_HID, n0, NNX_HID, fr, fc, @P@_FSIMD);
+        }
+//@endif
+        _Pragma("clang loop unroll(full)")
+        for (uint e = 0; e < 2; ++e) {
+          const float av = ua.thread_elements()[e];
+//@if GATED
+          const float cv = uc.thread_elements()[e];
+//@else
+          const float cv = 0.0f;
+//@endif
+          float da, dc, h1;
+          nnx_gate_bwd(av, cv, hh[i * @P@_CT + j].thread_elements()[e], da, dc, h1);
+          const bool inside = n0 + fc + e < NNX_HID;
+//@if MUT_GATE_BWD_SWAP_AC
+          ga[i * @P@_CT + j].thread_elements()[e] = inside ? dc : 0.0f;
+          hh[i * @P@_CT + j].thread_elements()[e] = inside ? da : 0.0f;
+//@else
+          ga[i * @P@_CT + j].thread_elements()[e] = inside ? da : 0.0f;
+          hh[i * @P@_CT + j].thread_elements()[e] = inside ? dc : 0.0f;
+//@endif
+          hv.thread_elements()[e] = inside ? h1 : 0.0f;
+        }
+        if (active && jb * @P@_CT + j < @P@_HT) {
+          nnx_frag_store(ga[i * @P@_CT + j], du, r0i, nrows, NNX_FF1, n0, NNX_HID, fr, fc, @P@_FSIMD);
+//@if GATED
+          nnx_frag_store(hh[i * @P@_CT + j], du + NNX_HID, r0i, nrows, NNX_FF1, n0, NNX_HID, fr, fc, @P@_FSIMD);
+//@endif
+//@if HOUT
+          nnx_frag_store(hv, hid, r0i, nrows, NNX_HID, n0, NNX_HID, fr, fc, @P@_FSIMD);
+//@endif
+        }
+        qa[i] = nnx_frag_colsum(ga[i * @P@_CT + j].thread_elements()[0]);
+        qa1[i] = nnx_frag_colsum(ga[i * @P@_CT + j].thread_elements()[1]);
+        qc[i] = nnx_frag_colsum(hh[i * @P@_CT + j].thread_elements()[0]);
+        qc1[i] = nnx_frag_colsum(hh[i * @P@_CT + j].thread_elements()[1]);
+      }
+      if (active && jb * @P@_CT + j < @P@_HT) {
+        nnx_put_colpair(pd + @P@_OB1, n0, NNX_HID, fr, fc, nnx_tree_sum<@P@_RA>(qa), nnx_tree_sum<@P@_RA>(qa1));
+//@if GATED
+        nnx_put_colpair(pd + @P@_OB1 + NNX_HID, n0, NNX_HID, fr, fc, nnx_tree_sum<@P@_RA>(qc), nnx_tree_sum<@P@_RA>(qc1));
+//@endif
+      }
+    }
+    // dx~2 += du W1 (W1 [F1, d]: B[j][c] = W1[j][c]; the a half rows [0, h), the c half rows [h, 2h))
+//@if STAGE
+    // the pass's W1 rows (a half, then c half) x all d columns, staged in chunks of @P@_KC columns of d
+    _Pragma("clang loop unroll(full)")      // compile-time trip count: the fragment indices below are constants
+    for (uint c0 = 0; c0 < NNX_DP; c0 += @P@_KC) {
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      for (uint e = tid; e < @P@_GG * @P@_CT * NNX_MMA * @P@_KC; e += @P@_NTHR) {
+        const uint hr = e / @P@_KC, cc = e - hr * @P@_KC;
+        const uint hs = hr / (@P@_CT * NNX_MMA), jr = hr - hs * (@P@_CT * NNX_MMA);
+        const uint gj = jb * @P@_CT * NNX_MMA + jr, gc = c0 + cc;
+        wsa[e] = (gj < NNX_HID && gc < NNX_D) ? w1[ulong(hs * NNX_HID + gj) * NNX_D + gc] : 0.0f;
+      }
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      _Pragma("clang loop unroll(full)")
+      for (uint cc = 0; cc < @P@_KC; cc += NNX_MMA) {
+        if (c0 + cc < NNX_DP) {
+          _Pragma("clang loop unroll(full)")
+          for (uint j = 0; j < @P@_CT; ++j) {
+            simdgroup_float8x8 b;
+            simdgroup_load(b, wsa + (j * NNX_MMA) * @P@_KC + cc, @P@_KC);
+            _Pragma("clang loop unroll(full)")
+            for (uint i = 0; i < @P@_RA; ++i) {
+              simdgroup_multiply_accumulate(dx[i * @P@_DT + (c0 + cc) / NNX_MMA], ga[i * @P@_CT + j], b,
+                                            dx[i * @P@_DT + (c0 + cc) / NNX_MMA]);
+            }
+//@if GATED
+            simdgroup_load(b, wsa + (@P@_CT * NNX_MMA + j * NNX_MMA) * @P@_KC + cc, @P@_KC);
+            _Pragma("clang loop unroll(full)")
+            for (uint i = 0; i < @P@_RA; ++i) {
+              simdgroup_multiply_accumulate(dx[i * @P@_DT + (c0 + cc) / NNX_MMA], hh[i * @P@_CT + j], b,
+                                            dx[i * @P@_DT + (c0 + cc) / NNX_MMA]);
+            }
+//@endif
+          }
+        }
+      }
+    }
+//@else
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+      if (jb * @P@_CT + j < @P@_HT) {
+        const uint n0 = (jb * @P@_CT + j) * NNX_MMA;
+        _Pragma("clang loop unroll(full)")
+        for (uint c = 0; c < @P@_DT; ++c) {
+          const simdgroup_float8x8 b = nnx_frag_w(w1, n0, c * NNX_MMA, NNX_HID, NNX_D, fr, fc);
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            simdgroup_multiply_accumulate(dx[i * @P@_DT + c], ga[i * @P@_CT + j], b, dx[i * @P@_DT + c]);
+          }
+//@if GATED
+          const simdgroup_float8x8 b2 = nnx_frag_w(w1 + ulong(NNX_HID) * NNX_D, n0, c * NNX_MMA, NNX_HID, NNX_D, fr, fc);
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            simdgroup_multiply_accumulate(dx[i * @P@_DT + c], hh[i * @P@_CT + j], b2, dx[i * @P@_DT + c]);
+          }
+//@endif
+        }
+      }
+    }
+//@endif
+  }
+
+  // ---- phase 3: LN2 backward (row sums: per lane a pairwise tree over its tiles, then the 4 lanes of the row)
+  float mur[@P@_RA], rsr[@P@_RA], m1[@P@_RA], m2[@P@_RA];
+  _Pragma("clang loop unroll(full)")
+  for (uint i = 0; i < @P@_RA; ++i) {
+    const long row = rs0 + i * NNX_MMA + fr;
+    const bool ok = active && row < nrows;
+//@if !RMS
+    mur[i] = ok ? mu[row] : 0.0f;
+//@else
+    mur[i] = 0.0f;
+//@endif
+    rsr[i] = ok ? rs[row] : 0.0f;
+    float p1[@P@_DT], p2[@P@_DT];
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c < @P@_DT; ++c) {
+      const simdgroup_float8x8 xm = nnx_frag_a(xmid, rs0 + i * NNX_MMA, active ? nrows : 0, NNX_D, c * NNX_MMA, NNX_D, fr, fc, 0.0f);
+      float s1 = 0.0f, s2 = 0.0f;
+      _Pragma("clang loop unroll(full)")
+      for (uint e = 0; e < 2; ++e) {
+        const uint col = c * NNX_MMA + fc + e;
+        if (ok && col < NNX_D) {
+//@if !RMS
+          const float xh = (xm.thread_elements()[e] - mur[i]) * rsr[i];
+//@else
+          const float xh = xm.thread_elements()[e] * rsr[i];
+//@endif
+          const float g = dx[i * @P@_DT + c].thread_elements()[e] * lnw[col];
+          s1 += g;
+          s2 += g * xh;
+        }
+      }
+      p1[c] = s1;
+      p2[c] = s2;
+    }
+//@if !RMS
+    m1[i] = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(p1)) / float(NNX_D);
+    m2[i] = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(p2)) / float(NNX_D);
+//@if MUT_LN_BWD_NO_MEAN_G
+    m1[i] = 0.0f;
+//@endif
+//@if MUT_LN_BWD_NO_MEAN_GX
+    m2[i] = 0.0f;
+//@endif
+//@else
+    // RMSNorm 2 (step 2b): x^ = x_mid r (no mean; mu is not read); m2 = mean(g x^); no mean(g) term (m1 = +0.0, unused)
+//@if MUT_RMS_BWD_MEAN_G
+    m1[i] = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(p1)) / float(NNX_D);
+//@else
+    m1[i] = 0.0f;
+//@endif
+    m2[i] = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(p2)) / float(NNX_D);
+//@if MUT_RMS_BWD_NO_MEAN_GX
+    m2[i] = 0.0f;
+//@endif
+//@endif
+  }
+  _Pragma("clang loop unroll(full)")
+  for (uint c = 0; c < @P@_DT; ++c) {
+    float qg0[@P@_RA], qg1[@P@_RA], qb0[@P@_RA], qb1[@P@_RA], qp0[@P@_RA], qp1[@P@_RA];
+    _Pragma("clang loop unroll(full)")
+    for (uint i = 0; i < @P@_RA; ++i) {
+      const long r0i = rs0 + i * NNX_MMA;
+      const bool ok = active && r0i + fr < nrows;
+      const simdgroup_float8x8 xm = nnx_frag_a(xmid, r0i, active ? nrows : 0, NNX_D, c * NNX_MMA, NNX_D, fr, fc, 0.0f);
+      simdgroup_float8x8 pg;
+//@if XT
+      simdgroup_float8x8 xo;
+//@endif
+      _Pragma("clang loop unroll(full)")
+      for (uint e = 0; e < 2; ++e) {
+        const uint col = c * NNX_MMA + fc + e;
+        float vx = 0.0f, vg = 0.0f, vo = 0.0f, vt = 0.0f;
+        if (ok && col < NNX_D) {
+//@if !RMS
+          const float xh = (xm.thread_elements()[e] - mur[i]) * rsr[i];
+//@else
+          const float xh = xm.thread_elements()[e] * rsr[i];
+//@endif
+          const float dt = dx[i * @P@_DT + c].thread_elements()[e];
+          const float g = dt * lnw[col];
+//@if !RMS
+          vo = yv[i * @P@_DT + c].thread_elements()[e] + rsr[i] * ((g - m1[i]) - xh * m2[i]);
+//@else
+//@if MUT_RMS_BWD_MEAN_G
+          vo = yv[i * @P@_DT + c].thread_elements()[e] + rsr[i] * ((g - m1[i]) - xh * m2[i]);
+//@else
+          vo = yv[i * @P@_DT + c].thread_elements()[e] + rsr[i] * (g - xh * m2[i]);
+//@endif
+//@endif
+          vx = dt * xh;
+          vg = dt;
+//@if XT
+//@if !NOLNB
+          vt = xh * lnw[col] + lnb[col];
+//@else
+          vt = xh * lnw[col];
+//@endif
+//@endif
+        }
+        pg.thread_elements()[e] = vx;
+        yv[i * @P@_DT + c].thread_elements()[e] = vg;      // dy is no longer needed: keep dx~2 here for its column sums
+        dx[i * @P@_DT + c].thread_elements()[e] = vo;      // dx_mid (the A operand of phase 4)
+//@if XT
+        xo.thread_elements()[e] = vt;
+//@endif
+      }
+      if (active) {
+        nnx_frag_store(dx[i * @P@_DT + c], dxm, r0i, nrows, NNX_D, c * NNX_MMA, NNX_D, fr, fc, @P@_FSIMD);
+//@if XT
+        nnx_frag_store(xo, xt_out, r0i, nrows, NNX_D, c * NNX_MMA, NNX_D, fr, fc, @P@_FSIMD);
+//@endif
+      }
+      qg0[i] = nnx_frag_colsum(pg.thread_elements()[0]);
+      qg1[i] = nnx_frag_colsum(pg.thread_elements()[1]);
+      qb0[i] = nnx_frag_colsum(yv[i * @P@_DT + c].thread_elements()[0]);
+      qb1[i] = nnx_frag_colsum(yv[i * @P@_DT + c].thread_elements()[1]);
+      qp0[i] = nnx_frag_colsum(dx[i * @P@_DT + c].thread_elements()[0]);
+      qp1[i] = nnx_frag_colsum(dx[i * @P@_DT + c].thread_elements()[1]);
+    }
+    if (active) {
+      nnx_put_colpair(pd + @P@_OG2, c * NNX_MMA, NNX_D, fr, fc, nnx_tree_sum<@P@_RA>(qg0), nnx_tree_sum<@P@_RA>(qg1));
+      nnx_put_colpair(pd + @P@_OBE2, c * NNX_MMA, NNX_D, fr, fc, nnx_tree_sum<@P@_RA>(qb0), nnx_tree_sum<@P@_RA>(qb1));
+      nnx_put_colpair(pd + @P@_OBP, c * NNX_MMA, NNX_D, fr, fc, nnx_tree_sum<@P@_RA>(qp0), nnx_tree_sum<@P@_RA>(qp1));
+    }
+  }
+
+  // ---- phase 4: do = dx_mid Wproj (Wproj [d, E]: B[k][e] = Wproj[k][e]), @P@_CT column tiles of E per pass
+  for (uint eb = 0; eb < @P@_NBE; ++eb) {
+    simdgroup_float8x8 acc[@P@_RA * @P@_CT];
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+      _Pragma("clang loop unroll(full)")
+      for (uint i = 0; i < @P@_RA; ++i) { acc[i * @P@_CT + j] = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f); }
+    }
+//@if STAGE
+    _Pragma("clang loop unroll(full)")      // compile-time trip count: the fragment indices below are constants
+    for (uint k0 = 0; k0 < NNX_DP; k0 += @P@_KC) {
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      for (uint e = tid; e < @P@_KC * @P@_CT * NNX_MMA; e += @P@_NTHR) {
+        const uint kr = e / (@P@_CT * NNX_MMA), nn = e - kr * (@P@_CT * NNX_MMA);
+        const uint gk = k0 + kr, gn = eb * @P@_CT * NNX_MMA + nn;
+        wsa[e] = (gk < NNX_D && gn < NNX_E) ? wp[ulong(gk) * NNX_E + gn] : 0.0f;
+      }
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      _Pragma("clang loop unroll(full)")
+      for (uint kk = 0; kk < @P@_KC; kk += NNX_MMA) {
+        if (k0 + kk < NNX_DP) {
+          _Pragma("clang loop unroll(full)")
+          for (uint j = 0; j < @P@_CT; ++j) {
+            simdgroup_float8x8 b;
+            simdgroup_load(b, wsa + kk * @P@_CT * NNX_MMA + j * NNX_MMA, @P@_CT * NNX_MMA);
+            _Pragma("clang loop unroll(full)")
+            for (uint i = 0; i < @P@_RA; ++i) {
+              simdgroup_multiply_accumulate(acc[i * @P@_CT + j], dx[i * @P@_DT + (k0 + kk) / NNX_MMA], b, acc[i * @P@_CT + j]);
+            }
+          }
+        }
+      }
+    }
+//@else
+    _Pragma("clang loop unroll(full)")
+    for (uint k = 0; k < @P@_DT; ++k) {
+      _Pragma("clang loop unroll(full)")
+      for (uint j = 0; j < @P@_CT; ++j) {
+        if (eb * @P@_CT + j < @P@_ET) {
+          const simdgroup_float8x8 b = nnx_frag_w(wp, k * NNX_MMA, (eb * @P@_CT + j) * NNX_MMA, NNX_D, NNX_E, fr, fc);
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            simdgroup_multiply_accumulate(acc[i * @P@_CT + j], dx[i * @P@_DT + k], b, acc[i * @P@_CT + j]);
+          }
+        }
+      }
+    }
+//@endif
+    if (active) {
+      _Pragma("clang loop unroll(full)")
+      for (uint j = 0; j < @P@_CT; ++j) {
+        if (eb * @P@_CT + j < @P@_ET) {
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            nnx_frag_store(acc[i * @P@_CT + j], dout, rs0 + i * NNX_MMA, nrows, NNX_E, (eb * @P@_CT + j) * NNX_MMA, NNX_E, fr, fc,
+                           @P@_FSIMD);
+          }
+        }
+      }
+    }
+  }
+
+//@if PSTG
+  // ---- the threadgroup's partial row: pairwise tree over the simdgroups
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+  for (uint c = tid; c < @P@_PW; c += @P@_NTHR) {
+    float v[@P@_SG];
+    _Pragma("clang loop unroll(full)")
+    for (uint s = 0; s < @P@_SG; ++s) { v[s] = ps[s * @P@_PW + c]; }
+    part[ulong(tgx) * @P@_PW + c] = nnx_tree_sum<@P@_SG>(v);
+  }
+//@endif
+}

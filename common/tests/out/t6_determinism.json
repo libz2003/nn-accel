@@ -1,0 +1,51 @@
+{
+ "models": 27,
+ "realNets": [
+  "runs__v5-tfm-full__nextjs__nets__N-C1F.json",
+  "runs__v5-tfm-full__nextjs__nets__bid4-kv-L3.json",
+  "runs__tfm-online__run2__lanes__3p__snapshots__v42__play.json"
+ ],
+ "secondPass": true,
+ "reversedOrder": true,
+ "singleVsBatch": true,
+ "contextReuse": true,
+ "traceOnSameOutputs": true,
+ "interleaved": true,
+ "afterGcReload": true,
+ "workerThreads": true,
+ "trace": {
+  "calls": 78,
+  "deterministic": true,
+  "batchEqualsSingle": true,
+  "listSumMatches": true
+ },
+ "negativeControls": {
+  "lnOrder": {
+   "calls": 72,
+   "doublesChanged": 66,
+   "traceChanged": 66,
+   "traceMissed": 0,
+   "outputChanged": 0
+  },
+  "uBiasLast": {
+   "calls": 28,
+   "doublesChanged": 14,
+   "traceChanged": 14,
+   "traceMissed": 0,
+   "outputChanged": 0
+  }
+ },
+ "stress": {
+  "models": 25,
+  "calls": 100,
+  "nanOutputs": 956,
+  "infOutputs": 0,
+  "negZeroOutputs": 156,
+  "errors": [],
+  "repeatSame": true,
+  "traceSame": true
+ },
+ "seconds": 5.9,
+ "pass": true,
+ "skippedParts": []
+}

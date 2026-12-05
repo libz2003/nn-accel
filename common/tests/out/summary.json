@@ -1,0 +1,3892 @@
+{
+ "made": "2026-12-04T18:24:40.377Z",
+ "pass": true,
+ "complete": true,
+ "verdict": "PASSED (complete)",
+ "tests": {
+  "t0_deps": {
+   "state": "pass",
+   "pass": true,
+   "rsiluF32Coeffs": {
+    "float32Hex": true,
+    "rsiluF32VsOwn": {
+     "inputs": 200000,
+     "differ": 0
+    }
+   },
+   "qsiluConst": {
+    "aHex": "3ffb4dd0800ddac2",
+    "aF32Hex": "3fda6e84",
+    "tmax": 1000000,
+    "qsiluF32VsOwn": {
+     "inputs": 200000,
+     "differ": 0
+    },
+    "ok": true,
+    "qsiluVsOwn": {
+     "inputs": 200000,
+     "differ": 0
+    }
+   },
+   "crsqrt": {
+    "inputs": 499834,
+    "differ": 0
+   },
+   "crsqrtFaulty": {
+    "inputs": 499834,
+    "wrong": 0,
+    "stats": {
+     "sqrtFix": 200074,
+     "sqrtExact": 0,
+     "mlp": {
+      "sparse": 13,
+      "dense": 27,
+      "fix0": 0,
+      "union": 0,
+      "rows": 0
+     }
+    }
+   }
+  },
+  "t1_validate": {
+   "state": "pass",
+   "pass": true,
+   "cases": 1130,
+   "valid": 80,
+   "invalid": 1050,
+   "mismatches": 0,
+   "errorPathsDiffer": 0,
+   "byExpected": {
+    "E_CHECKSUM": 1,
+    "E_FORMAT": 32,
+    "E_NONFINITE": 3,
+    "E_SCHEMA": 747,
+    "E_SHAPE": 10,
+    "E_UNSUPPORTED": 69,
+    "E_VALUE": 186,
+    "E_VERSION": 2,
+    "ok": 80
+   }
+  },
+  "t3_torch": {
+   "state": "pass",
+   "pass": true,
+   "structures": 200,
+   "outputs": 122975,
+   "maxErr": {
+    "emu": 0,
+    "f64": 0.0000012425837021379903,
+    "f32": 0.000005874076581175542
+   },
+   "mps": {
+    "structures": 5,
+    "maxErr": 5.175902439428363e-7,
+    "ok": true,
+    "rmsStructures": 4,
+    "rmsMaxErr": 8.979256928776264e-7,
+    "rswigluTrainStepGradRelErr": 4.4898590090269863e-7,
+    "qswigluTrainStepGradRelErr": 5.252849746284483e-7
+   },
+   "emuOutputsNotBitIdentical": 0,
+   "negativeControls": {
+    "swap_ln12": "6/6",
+    "eps_f32": "6/6",
+    "eps_div10": "6/6",
+    "swap_heads": "6/6",
+    "shuffle_type": "6/6"
+   },
+   "pytorch": {
+    "exportTwiceSameBin": true,
+    "exportTwiceSameJson": true,
+    "exportLoadBitwise": true,
+    "cacheVsMaskedFullMaxErr": 3.4969927958921014e-15,
+    "cacheVsMaskedFullOk": true,
+    "adamwLossDown": true,
+    "compile": {
+     "relu": {
+      "maxErr": 3.725290298461914e-7,
+      "gradMaxErr": 9.691575542092323e-8
+     },
+     "swiglu": {
+      "maxErr": 2.384185791015625e-7,
+      "gradMaxErr": 7.450580596923828e-8
+     },
+     "rswiglu": {
+      "maxErr": 5.960464477539062e-7,
+      "gradMaxErr": 8.940696716308594e-8
+     },
+     "qswiglu": {
+      "maxErr": 4.172325134277344e-7,
+      "gradMaxErr": 7.450580596923828e-8
+     }
+    },
+    "compileOk": true
+   },
+   "epsBound": {
+    "cpuFloat32Finite": true,
+    "mpsFloat32Finite": true,
+    "below2pow126Rejected": true
+   },
+   "rsiluNoBytecode": {
+    "pycacheWritten": false,
+    "flagRestored": true,
+    "controlPycacheWritten": true
+   },
+   "qsiluNoBytecode": {
+    "pycacheWritten": false,
+    "flagRestored": true,
+    "controlPycacheWritten": true
+   },
+   "qswigluStructures": 40,
+   "rmsStructures": 40,
+   "rmsBias": {
+    "off": 19,
+    "on": 21
+   },
+   "rmsNegativeControls": {
+    "ln_as_rms": "3/3",
+    "rms_as_ln": "6/6"
+   }
+  },
+  "t4_wizard": {
+   "state": "pass",
+   "pass": true,
+   "files": 283,
+   "converted": 283,
+   "unsupported": 0,
+   "refused": [],
+   "checked": 279,
+   "rows": 3025849,
+   "diff": 0,
+   "batchDiff": 0,
+   "kvRows": 365877,
+   "kvDiff": 0,
+   "uRows": 55398,
+   "uDiff": 0,
+   "condRows": 61504,
+   "condDiff": 0,
+   "plainMathExp": {
+    "rows": 725812,
+    "diffRows": 4,
+    "maxAbs": 9.5367431640625e-7,
+    "maxRel": 0.0000065454737908476134,
+    "maxProb": 0,
+    "decisions": 117946,
+    "argmaxChanged": 0,
+    "netsWithDiff": [
+     "runs/tfm-online/run1/snapshots/v19/play.js"
+    ]
+   },
+   "positions": {
+    "plays": 8336,
+    "playRows": 27720,
+    "bids": 2033,
+    "bidRows": 17225,
+    "trumps": 2033
+   }
+  },
+  "t4f_swiglu": {
+   "state": "pass",
+   "pass": true,
+   "bid": {
+    "rows": 3450,
+    "outputs": 72450,
+    "jsVsTorchEmu": 0,
+    "jsVsTorchEmuBitIdentical": true,
+    "jsVsOriginalF64": 7.917880838687937e-7,
+    "torchEmuVsOriginalF64": 7.917880838687937e-7
+   },
+   "play": {
+    "rows": 1116,
+    "outputs": 140616,
+    "jsVsTorchEmu": 0,
+    "jsVsTorchEmuBitIdentical": true,
+    "jsVsOriginalF64": 0.0000015274925369417012,
+    "torchEmuVsOriginalF64": 0.0000015274925369417012
+   }
+  },
+  "t4g_ratglu": {
+   "state": "pass",
+   "pass": true,
+   "runsUntouched": {
+    "dirs": 16,
+    "changed": []
+   },
+   "a": {
+    "pass": true,
+    "pairs": 1000190,
+    "ratglu": {
+     "2/5": {
+      "qswiglu": 808295,
+      "rswiglu": 0
+     },
+     "1/3": {
+      "qswiglu": 808845,
+      "rswiglu": 807263
+     }
+    },
+    "ratglu02": {
+     "0/2": {
+      "qswiglu": 0,
+      "rswiglu": 808295
+     },
+     "2/5": {
+      "qswiglu": 808295,
+      "rswiglu": 0
+     }
+    },
+    "gateSeedsStatic": true
+   },
+   "b": {
+    "pass": true,
+    "exports": {
+     "rt02": "qswiglu",
+     "rt25": "rswiglu",
+     "rt13": "refused"
+    },
+    "checkpointsSame": 3,
+    "refusedCheckpoints": 5,
+    "logChecks": {
+     "swiglu": "refused",
+     "ratglu02": "accepted",
+     "two acts": "refused",
+     "no act": "accepted"
+    },
+    "mutantsRefused": "26/26",
+    "gateSeeds": {
+     "dryrun": {
+      "exportOk": true,
+      "ffnKind": "qswiglu",
+      "checkpointOk": true,
+      "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+      "sameBinary": true,
+      "sameModelId": true
+     },
+     "live": {
+      "RQ-s1/init.pt": {
+       "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s1.json",
+       "ok": true,
+       "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+       "reason": null
+      },
+      "RQ-s1/tfm-best.pt": {
+       "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s1.json",
+       "ok": true,
+       "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+       "reason": null
+      },
+      "RQ-s2/init.pt": {
+       "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s2.json",
+       "ok": true,
+       "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+       "reason": null
+      },
+      "RQ-s2/tfm-best.pt": {
+       "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s2.json",
+       "ok": true,
+       "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+       "reason": null
+      }
+     }
+    }
+   },
+   "c": {
+    "pass": true,
+    "rt02": {
+     "ffnKind": "qswiglu",
+     "decisions": 400,
+     "rows": 1116,
+     "outputs": 140616,
+     "jsVsTorchEmu": 0,
+     "jsVsTorchEmuNotBitIdentical": 0,
+     "jsVsOriginalF64": 8.456392372738384e-7,
+     "torchEmuVsOriginalF64": 8.456392372738384e-7
+    },
+    "rt25": {
+     "ffnKind": "rswiglu",
+     "decisions": 400,
+     "rows": 1116,
+     "outputs": 140616,
+     "jsVsTorchEmu": 0,
+     "jsVsTorchEmuNotBitIdentical": 0,
+     "jsVsOriginalF64": 0.000001239953426679712,
+     "torchEmuVsOriginalF64": 0.000001239953426679712
+    },
+    "rt02x": {
+     "ffnKind": "rswiglu",
+     "decisions": 400,
+     "rows": 1116,
+     "outputs": 140616,
+     "jsVsTorchEmu": 0,
+     "jsVsTorchEmuNotBitIdentical": 0,
+     "jsVsOriginalF64": 0.24953031905925527,
+     "torchEmuVsOriginalF64": 0.24953031905925527,
+     "caught": true
+    },
+    "rt25x": {
+     "ffnKind": "qswiglu",
+     "decisions": 400,
+     "rows": 1116,
+     "outputs": 140616,
+     "jsVsTorchEmu": 0,
+     "jsVsTorchEmuNotBitIdentical": 0,
+     "jsVsOriginalF64": 0.20966407205371881,
+     "torchEmuVsOriginalF64": 0.20966407205371881,
+     "caught": true
+    }
+   }
+  },
+  "t4c_checkpoint": {
+   "state": "pass",
+   "pass": true,
+   "pairs": 4,
+   "same": 4
+  },
+  "t4h_trust_js": {
+   "state": "pass",
+   "pass": true,
+   "checks": {
+    "convert_files-default": true,
+    "cli-default": true,
+    "tool-default": true,
+    "convert_files-trusted": true,
+    "cli-trusted": true,
+    "tool-trusted": true,
+    "convert_checkpoint-default": true
+   }
+  },
+  "t6_determinism": {
+   "state": "pass",
+   "pass": true,
+   "negativeControls": {
+    "lnOrder": {
+     "calls": 72,
+     "doublesChanged": 66,
+     "traceChanged": 66,
+     "traceMissed": 0,
+     "outputChanged": 0
+    },
+    "uBiasLast": {
+     "calls": 28,
+     "doublesChanged": 14,
+     "traceChanged": 14,
+     "traceMissed": 0,
+     "outputChanged": 0
+    }
+   },
+   "trace": {
+    "calls": 78,
+    "deterministic": true,
+    "batchEqualsSingle": true,
+    "listSumMatches": true
+   }
+  },
+  "t7_browser": {
+   "state": "pass",
+   "selfTest": 0,
+   "hasRequire": "undefined",
+   "models": 40,
+   "outputs": 3349,
+   "diff": 0,
+   "pass": true
+  },
+  "t8_bench": {
+   "state": "pass",
+   "passGate": true,
+   "A": {
+    "N-C1F": {
+     "usCtxAi": 1548.1032877604166,
+     "usCtxNew": 1483.962003580729,
+     "usCandAi": 74.78076512140679,
+     "usCandNew": 71.43160319577527,
+     "ratioCtx": 0.9577324009573297,
+     "ratioCand": 0.9582378578663803
+    },
+    "bid4-kv-L3": {
+     "usCtxAi": 731.8840576171875,
+     "usCtxNew": 661.4222412109375,
+     "usCandAi": 64.785010119452,
+     "usCandNew": 62.13710831351902,
+     "ratioCtx": 0.904263477344422,
+     "ratioCand": 0.9594892401931112
+    },
+    "playnetMLP": {
+     "usAi": 116.49644422364983,
+     "usNew": 31.719003497931183,
+     "ratio": 0.27163366841802483,
+     "sink": true
+    }
+   },
+   "B": {
+    "N-C1F": {
+     "hooksCostCtx": 0.9824157021357606,
+     "hooksCostCand": 1.0091805880747664,
+     "crsqrtCostCtx": 0.985983650885925,
+     "crsqrtCostCand": 0.9827509187046949,
+     "crexpCostCtx": 1.0193113963283227,
+     "crexpCostCand": 1.0293931896005797
+    },
+    "bid4-kv-L3": {
+     "hooksCostCtx": 0.9844371997512991,
+     "hooksCostCand": 1.0179305929254698,
+     "crsqrtCostCtx": 1.00391373331319,
+     "crsqrtCostCand": 1.0148328376071385,
+     "crexpCostCtx": 1.0149121706593063,
+     "crexpCostCand": 1.0346241484760732
+    }
+   }
+  },
+  "t1c_validate": {
+   "state": "pass",
+   "pass": true,
+   "cases": 1130,
+   "mismatches": 0,
+   "pathsDifferCvsJs": 0,
+   "pathsDifferCvsPy": 0,
+   "valid": 80,
+   "dumpsEqual": 80,
+   "modelIdsEqual": 80,
+   "localeSame": 1130,
+   "localeProbe": {
+    "default": "1.5",
+    "de_DE": "1,5"
+   }
+  },
+  "t2_c_vs_js": {
+   "state": "pass",
+   "pass": true,
+   "models": {
+    "total": 907,
+    "random": 300,
+    "mlp": 40,
+    "mlpRowsEmpty": 179,
+    "stress": 30,
+    "qswiglu": 134,
+    "qsilu": 64,
+    "rmsnorm": 95,
+    "tanh": 65
+   },
+   "coverage": {
+    "oddD": 299,
+    "headDims": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     16,
+     18,
+     24,
+     32,
+     33,
+     36,
+     48,
+     64,
+     128
+    ],
+    "ffn": {
+     "relu": 149,
+     "swiglu": 124,
+     "rswiglu": 115,
+     "qswiglu": 161
+    }
+   },
+   "noPragma": {
+    "nopragma_assoc": {
+     "selftest": 203,
+     "kprobe": 203,
+     "kprobeGroups": 89,
+     "caught": true
+    },
+    "nopragma_recip": {
+     "selftest": 484,
+     "kprobe": 484,
+     "kprobeGroups": 2209,
+     "caught": true
+    },
+    "nopragma_port_assoc": {
+     "selftest": 188,
+     "kprobe": 188,
+     "kprobeGroups": 89,
+     "caught": true
+    },
+    "x86_64_nopragma_fpfast": {
+     "selftest": 580,
+     "kprobe": 580,
+     "kprobeGroups": 2297,
+     "caught": true
+    }
+   },
+   "refused": {
+    "fast_math": true,
+    "fp_model_fast": true,
+    "fp_model_aggressive": true,
+    "unsafe_math": true,
+    "assoc_recip_afn_nsz": true
+   },
+   "breakSelftest": {
+    "break1": {
+     "selftest": 28,
+     "kprobeGroups": 32
+    },
+    "break2": {
+     "selftest": 84,
+     "kprobeGroups": 1
+    },
+    "break3": {
+     "selftest": 10,
+     "kprobeGroups": 16
+    },
+    "break4": {
+     "selftest": 0,
+     "kprobeGroups": 0
+    },
+    "break5": {
+     "selftest": 6,
+     "kprobeGroups": 0
+    },
+    "break6": {
+     "selftest": 0,
+     "kprobeGroups": 0
+    },
+    "break7": {
+     "selftest": 6,
+     "kprobeGroups": 64
+    },
+    "break8": {
+     "selftest": 23,
+     "kprobeGroups": 4
+    },
+    "break9": {
+     "selftest": 4,
+     "kprobeGroups": 16
+    },
+    "break10": {
+     "selftest": 38,
+     "kprobeGroups": 64
+    },
+    "break11": {
+     "selftest": 37,
+     "kprobeGroups": 512
+    },
+    "break16": {
+     "selftest": 96,
+     "kprobeGroups": 1024
+    },
+    "break17": {
+     "selftest": 2,
+     "kprobeGroups": 2048
+    },
+    "break18": {
+     "selftest": 197,
+     "kprobeGroups": 2048
+    },
+    "break19": {
+     "selftest": 1517,
+     "kprobeGroups": 2048
+    },
+    "break20": {
+     "selftest": 199,
+     "kprobeGroups": 2048
+    },
+    "break21": {
+     "selftest": 52,
+     "kprobeGroups": 2048
+    },
+    "break22": {
+     "selftest": 115,
+     "kprobeGroups": 2048
+    },
+    "break23": {
+     "selftest": 86,
+     "kprobeGroups": 2048
+    },
+    "break24": {
+     "selftest": 1862,
+     "kprobeGroups": 2048
+    },
+    "break25": {
+     "selftest": 939,
+     "kprobeGroups": 2048
+    },
+    "break26": {
+     "selftest": 82,
+     "kprobeGroups": 2048
+    },
+    "break27": {
+     "selftest": 1027,
+     "kprobeGroups": 2048
+    },
+    "break28": {
+     "selftest": 920,
+     "kprobeGroups": 2048
+    },
+    "break29": {
+     "selftest": 63,
+     "kprobeGroups": 8192
+    }
+   },
+   "cProbeUpToDate": true,
+   "pragmaSameCode": {
+    "nnx_fwd.c": true,
+    "nnx_selftest.c": true,
+    "nnx_load.c": true,
+    "nnx_spec.c": true,
+    "nnx_json.c": true,
+    "nnx_util.c": true
+   },
+   "variants": {
+    "neon": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "port": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "neon_O0": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "port_O0": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "neon_O2_generic": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "contract_on": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "contract_fast": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "port_contract_fast": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "trace": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    },
+    "trace_port": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    },
+    "trace_O0": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    },
+    "unsafe_assoc": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "unsafe_recip": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "unsafe_afn_nsz": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "unsafe_port_assoc": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "trace_unsafe_assoc": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    },
+    "trace_unsafe_recip": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    },
+    "x86_64": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "x86_64_trace": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    },
+    "x86_64_fma_fast": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "x86_64_O0": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "x86_64_fpfast": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0
+    },
+    "x86_64_fpfast_trace": {
+     "values": 33304790,
+     "diff": 0,
+     "traces": 159832,
+     "traceDiff": 0
+    }
+   },
+   "breaks": {
+    "break1": {
+     "caught": true,
+     "traceDiffCalls": 125225,
+     "outputDiffValues": 0
+    },
+    "break2": {
+     "caught": true,
+     "traceDiffCalls": 107519,
+     "outputDiffValues": 0
+    },
+    "break3": {
+     "caught": true,
+     "traceDiffCalls": 99308,
+     "outputDiffValues": 0
+    },
+    "break4": {
+     "caught": true,
+     "traceDiffCalls": 32687,
+     "outputDiffValues": 0
+    },
+    "break5": {
+     "caught": true,
+     "traceDiffCalls": 146840,
+     "outputDiffValues": 10149548
+    },
+    "break6": {
+     "caught": true,
+     "traceDiffCalls": 29827,
+     "outputDiffValues": 22652
+    },
+    "break7": {
+     "caught": true,
+     "traceDiffCalls": 442,
+     "outputDiffValues": 0
+    },
+    "break8": {
+     "caught": true,
+     "traceDiffCalls": 94,
+     "outputDiffValues": 658
+    },
+    "break9": {
+     "caught": true,
+     "traceDiffCalls": 1551,
+     "outputDiffValues": 0
+    },
+    "break10": {
+     "caught": true,
+     "traceDiffCalls": 31818,
+     "outputDiffValues": 2125886
+    },
+    "break11": {
+     "caught": true,
+     "traceDiffCalls": 41748,
+     "outputDiffValues": 2746502
+    },
+    "break16": {
+     "caught": true,
+     "traceDiffCalls": 2536,
+     "outputDiffValues": 66650
+    },
+    "break17": {
+     "caught": true,
+     "traceDiffCalls": 10825,
+     "outputDiffValues": 0
+    },
+    "break18": {
+     "caught": true,
+     "traceDiffCalls": 13546,
+     "outputDiffValues": 0
+    },
+    "break19": {
+     "caught": true,
+     "traceDiffCalls": 28156,
+     "outputDiffValues": 4752511
+    },
+    "break20": {
+     "caught": true,
+     "traceDiffCalls": 16849,
+     "outputDiffValues": 0
+    },
+    "break21": {
+     "caught": true,
+     "traceDiffCalls": 24352,
+     "outputDiffValues": 0
+    },
+    "break22": {
+     "caught": true,
+     "traceDiffCalls": 27464,
+     "outputDiffValues": 0
+    },
+    "break23": {
+     "caught": true,
+     "traceDiffCalls": 76,
+     "outputDiffValues": 0
+    },
+    "break24": {
+     "caught": true,
+     "traceDiffCalls": 28378,
+     "outputDiffValues": 4872968
+    },
+    "break25": {
+     "caught": true,
+     "traceDiffCalls": 11618,
+     "outputDiffValues": 2990544
+    },
+    "break26": {
+     "caught": true,
+     "traceDiffCalls": 26607,
+     "outputDiffValues": 0
+    },
+    "break27": {
+     "caught": true,
+     "traceDiffCalls": 28156,
+     "outputDiffValues": 2762545
+    },
+    "break28": {
+     "caught": true,
+     "traceDiffCalls": 28156,
+     "outputDiffValues": 2826683
+    },
+    "break29": {
+     "caught": true,
+     "traceDiffCalls": 2124,
+     "outputDiffValues": 0
+    }
+   },
+   "lint": true
+  },
+  "t4b_c_wizard": {
+   "state": "pass",
+   "pass": true,
+   "nets": 283,
+   "refused": [],
+   "b": {
+    "values": 2645502556,
+    "diff": 0,
+    "traces": 14798,
+    "traceDiff": 0
+   },
+   "f": {
+    "play": {
+     "contexts": 400,
+     "rows": 1116,
+     "values": 3710832,
+     "diff": 0,
+     "traces": 2632,
+     "traceDiff": 0
+    },
+    "rt25": {
+     "contexts": 400,
+     "rows": 1116,
+     "values": 3710832,
+     "diff": 0,
+     "traces": 2632,
+     "traceDiff": 0
+    },
+    "rt02": {
+     "contexts": 400,
+     "rows": 1116,
+     "values": 3710832,
+     "diff": 0,
+     "traces": 2632,
+     "traceDiff": 0
+    },
+    "bid": {
+     "contexts": 300,
+     "rows": 3450,
+     "values": 1757700,
+     "diff": 0,
+     "traces": 7200,
+     "traceDiff": 0
+    }
+   },
+   "d": {
+    "nets": 270,
+    "rows": 2992054,
+    "diff": 0,
+    "condRows": 61504,
+    "condDiff": 0,
+    "meanPoolNotSupported": 9
+   },
+   "tmp": {
+    "tasks": 48,
+    "inputMB": 3121,
+    "peakMB": 5905
+   }
+  },
+  "t5_robust": {
+   "state": "pass",
+   "pass": true,
+   "asan": {
+    "asan": {
+     "report": false,
+     "diff": 0
+    },
+    "asan_trace": {
+     "report": false,
+     "diff": 0
+    },
+    "asan_port": {
+     "report": false,
+     "diff": 0
+    }
+   },
+   "api": {
+    "apiChecks": 52,
+    "apiFailures": 0
+   },
+   "fuzz": {
+    "inputs": 20000,
+    "accepted": 3337,
+    "codeDiff": 0,
+    "report": false
+   },
+   "leaks": {
+    "run": {
+     "leaks": 0,
+     "bytes": 0,
+     "exit": 0
+    },
+    "fuzz": {
+     "leaks": 0,
+     "bytes": 0,
+     "exit": 0
+    },
+    "selftest": {
+     "leaks": 0,
+     "bytes": 0,
+     "exit": 0
+    },
+    "apitest": {
+     "leaks": 0,
+     "bytes": 0,
+     "exit": 0
+    }
+   },
+   "addon": {
+    "n": 284,
+    "diff": 0,
+    "errs": 280,
+    "mem": {
+     "checks": 13,
+     "fails": 0,
+     "bad": []
+    }
+   },
+   "addonReport": false,
+   "nodeReload": {
+    "loads": 1000,
+    "rssGrowthMB": 28,
+    "maxArrayBuffersMB": 2
+   },
+   "rowsRace": {
+    "pass": true,
+    "outOfRangeStores": 0
+   }
+  },
+  "t6c_determinism": {
+   "state": "pass",
+   "pass": true,
+   "trace": {
+    "calls": 408,
+    "equal": 408
+   },
+   "workerThreads": true,
+   "cThreads": 9,
+   "apiEdges": {
+    "checks": 124,
+    "failed": 0,
+    "mlpModels": 8,
+    "candModels": 8,
+    "bad": []
+   }
+  },
+  "t8c_bench": {
+   "state": "pass",
+   "passGate": false,
+   "gates": {
+    "ctxVsJs8x": true,
+    "candBatchVsJs4x": true,
+    "mlpVsJs10x": false,
+    "vsNativeFwd125": true
+   },
+   "kv": {
+    "N-C1F": {
+     "usCtx": {
+      "js": 1487.9456339518229,
+      "c": 121.94673665364583,
+      "nf": 115.6185546875
+     },
+     "usCandBatch": {
+      "js": 71.54798086345819,
+      "c": 8.427310744229095,
+      "nf": 8.147445625544425
+     },
+     "usCandSingle": {
+      "js": 72.342529296875,
+      "c": 13.659521484375,
+      "nf": 13.018046061197916
+     },
+     "speedupCtxVsJs": 12.193788866550562,
+     "speedupCandBatchVsJs": 8.465844654954907,
+     "speedupCandSingleVsJs": 5.2857972149383095,
+     "ratioCtxVsNativeFwd": 1.0540835953662013,
+     "ratioCandBatchVsNativeFwd": 1.0352227887252172,
+     "ratioCandSingleVsNativeFwd": 1.0449391073024303,
+     "decisions": 240,
+     "candidates": 574
+    },
+    "bid4-kv-L3": {
+     "usCtx": {
+      "js": 657.6834676106771,
+      "c": 51.57879638671875,
+      "nf": 50.77865804036458
+     },
+     "usCandBatch": {
+      "js": 61.42007118999094,
+      "c": 5.456586489470109,
+      "nf": 5.192375382133152
+     },
+     "usCandSingle": {
+      "js": 61.899454752604164,
+      "c": 11.545340983072917,
+      "nf": 10.998319498697917
+     },
+     "speedupCtxVsJs": 12.773021840674728,
+     "speedupCandBatchVsJs": 11.261997020532284,
+     "speedupCandSingleVsJs": 5.3592727051132165,
+     "ratioCtxVsNativeFwd": 1.0163863660226786,
+     "ratioCandBatchVsNativeFwd": 1.0521815076890986,
+     "ratioCandSingleVsNativeFwd": 1.0493405319098246,
+     "decisions": 240,
+     "candidates": 2760
+    }
+   },
+   "mlp": {
+    "parrot": {
+     "dims": [
+      462,
+      512,
+      512,
+      21
+     ],
+     "usJs": 89.11621604148519,
+     "usC": 10.016186438371081,
+     "usNativeFwd": 11.922038327526133,
+     "speedupVsJs": 8.913207168215873,
+     "ratioVsNativeFwd": 0.8381872153121096,
+     "sink": true
+    }
+   }
+  },
+  "t10_gate": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "gate": {
+    "pass": true,
+    "pairs": 1052672,
+    "c": {
+     "neon_h85": 0,
+     "neon_h13": 0,
+     "port_h85": 0
+    },
+    "js": 0,
+    "torch": {
+     "hid": 0,
+     "aPrime": 0,
+     "cPrime": 0,
+     "trainEagerCpu": 0
+    },
+    "oldDoubleGate": {
+     "differ": 531533,
+     "fraction": 0.5049369604207199,
+     "byKind": {
+      "special": {
+       "pairs": 2500,
+       "differ": 830
+      },
+      "midpoint": {
+       "pairs": 400005,
+       "differ": 195101
+      },
+      "random": {
+       "pairs": 650167,
+       "differ": 335602
+      }
+     }
+    },
+    "coverage": {
+     "hidNaN": 160,
+     "hidInf": 7505,
+     "hidSubnormal": 17290,
+     "hidNegZero": 8431,
+     "aBeyondFltMax": 747,
+     "tAbove1e6": 133282
+    }
+   },
+   "beforeAfter": {
+    "pass": true,
+    "models": 553,
+    "byKind": {
+     "relu": {
+      "models": 157,
+      "same": 157,
+      "differ": 0,
+      "outputsSame": 157,
+      "outputsDiffer": 0
+     },
+     "swiglu": {
+      "models": 141,
+      "same": 141,
+      "differ": 0,
+      "outputsSame": 141,
+      "outputsDiffer": 0
+     },
+     "rswiglu": {
+      "models": 129,
+      "same": 0,
+      "differ": 129,
+      "outputsSame": 13,
+      "outputsDiffer": 116
+     },
+     "mlp-rsilu": {
+      "models": 64,
+      "same": 64,
+      "differ": 0,
+      "outputsSame": 64,
+      "outputsDiffer": 0
+     },
+     "mlp-relu": {
+      "models": 62,
+      "same": 62,
+      "differ": 0,
+      "outputsSame": 62,
+      "outputsDiffer": 0
+     }
+    },
+    "rswigluAt1_0_0VsNow": {
+     "models": 129,
+     "modelsWithOutputDiff": 116,
+     "values": 8606038,
+     "valuesDiffer": 2504492,
+     "traces": 29970,
+     "tracesDiffer": 29866
+    },
+    "c": {
+     "neon": {
+      "values": 22327228,
+      "diff": 0
+     },
+     "port": {
+      "values": 22327228,
+      "diff": 0
+     }
+    }
+   },
+   "negativeControls": {
+    "gate_nobarrier_fast": {
+     "selftest": 285,
+     "ffnGroup": true
+    },
+    "gate_nobarrier_fast_port": {
+     "selftest": 212,
+     "ffnGroup": true
+    },
+    "break10": {
+     "selftest": 38,
+     "ffnGroup": true
+    },
+    "gate_nobarrier_off": {
+     "selftest": 0,
+     "ffnGroup": false
+    },
+    "float32FmaInstructions": {
+     "production": 0,
+     "noBarrierContractFast": 52,
+     "contractFastWithBarriers": 0
+    },
+    "jsRsiluF32Rounded": {
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "selfTestFailures": 2
+    },
+    "jsRsiluF32Missing": {
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "selfTestFailures": 2
+    },
+    "jsRsiluF32Variants": {
+     "referenceInputs": 1000011,
+     "probeInputs": 4118,
+     "variants": 47,
+     "caughtOrEquivalentOk": 47,
+     "missed": 0,
+     "equivalent": 2,
+     "equivalentNames": [
+      "canonical (control)",
+      "rounding x left out"
+     ],
+     "minProbeHitsOfDiffering": 1
+    },
+    "pass": true
+   },
+   "guard": {
+    "pass": true,
+    "js": {
+     "old": "E_UNSUPPORTED",
+     "new": "loaded"
+    },
+    "addon": {
+     "old": "E_UNSUPPORTED",
+     "new": "loaded"
+    },
+    "c": {
+     "old": "E_UNSUPPORTED",
+     "new": "loaded"
+    },
+    "python": {
+     "oldRefused": "E_UNSUPPORTED",
+     "newProducer": "nnx-tfm 1.7.0",
+     "pass": true
+    }
+   }
+  },
+  "t11_qswiglu": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "gate": {
+    "pass": true,
+    "pairs": 1052672,
+    "c": {
+     "neon_h85": 0,
+     "neon_h13": 0,
+     "port_h85": 0
+    },
+    "js": 0,
+    "torch": {
+     "aPrime": 0,
+     "cPrime": 0,
+     "emu": 0,
+     "trainEagerCpu": 0,
+     "trainNaiveCpu": 0,
+     "rt02Gate": 0
+    },
+    "rt02": "931203487af12469c9d9de168250106cd1842cb6bb9cd20fdaf0a156a74b2e11",
+    "doubleGateDiffers": 479274,
+    "rswigluGateDiffers": 839140,
+    "coverage": {
+     "hidNaN": 160,
+     "hidInf": 7505,
+     "hidSubnormal": 17064,
+     "hidNegZero": 7573,
+     "tAbove1e6": 133282
+    }
+   },
+   "beforeAfter": {
+    "pass": true,
+    "models": 687,
+    "byKind": {
+     "relu": {
+      "models": 157,
+      "same": 157,
+      "differ": 0,
+      "outputsSame": 157,
+      "oldError": {}
+     },
+     "swiglu": {
+      "models": 141,
+      "same": 141,
+      "differ": 0,
+      "outputsSame": 141,
+      "oldError": {}
+     },
+     "rswiglu": {
+      "models": 129,
+      "same": 129,
+      "differ": 0,
+      "outputsSame": 129,
+      "oldError": {}
+     },
+     "mlp-rsilu": {
+      "models": 64,
+      "same": 64,
+      "differ": 0,
+      "outputsSame": 64,
+      "oldError": {}
+     },
+     "mlp-relu": {
+      "models": 62,
+      "same": 62,
+      "differ": 0,
+      "outputsSame": 62,
+      "oldError": {}
+     },
+     "qswiglu": {
+      "models": 134,
+      "same": 0,
+      "differ": 0,
+      "outputsSame": 0,
+      "oldError": {
+       "E_VALUE ffn.kind": 134
+      }
+     }
+    },
+    "old110": {
+     "qswigluRefusedCleanly": true,
+     "noKindReadAsRswiglu": true,
+     "noKindOutputsDifferFrom120": true
+    },
+    "c": {
+     "neon": {
+      "values": 8689684,
+      "diff": 0
+     },
+     "port": {
+      "values": 8689684,
+      "diff": 0
+     }
+    }
+   },
+   "negativeControls": {
+    "pass": true,
+    "c": {
+     "gate_nobarrier_fast": {
+      "selftest": 285,
+      "qsiluGroup": true
+     },
+     "gate_nobarrier_fast_port": {
+      "selftest": 212,
+      "qsiluGroup": true
+     },
+     "break11": {
+      "selftest": 37,
+      "qsiluGroup": true
+     },
+     "gate_nobarrier_off": {
+      "selftest": 0,
+      "qsiluGroup": false
+     }
+    },
+    "js": {
+     "rounded": {
+      "qswigluLoad": "E_UNSUPPORTED",
+      "rswigluLoad": "loaded",
+      "reluLoad": "loaded",
+      "selfTestFailures": 2
+     },
+     "missing": {
+      "qswigluLoad": "E_UNSUPPORTED",
+      "rswigluLoad": "loaded",
+      "reluLoad": "loaded",
+      "selfTestFailures": 2
+     },
+     "aChanged": {
+      "qswigluLoad": "E_UNSUPPORTED",
+      "rswigluLoad": "loaded",
+      "reluLoad": "loaded",
+      "selfTestFailures": 3
+     },
+     "variants": 15,
+     "missed": 0,
+     "equivalent": [
+      "canonical (control)",
+      "rounding x left out"
+     ]
+    }
+   },
+   "defaultKind": {
+    "pass": true,
+    "singleSource": true,
+    "noKindFiles": true,
+    "schemaDefault": "qswiglu",
+    "files": {
+     "models": 13,
+     "variants": 19,
+     "noFfn": 6
+    },
+    "js": 1338816,
+    "c": {
+     "neon": {
+      "values": 1338816,
+      "diff": 0
+     },
+     "port": {
+      "values": 1338816,
+      "diff": 0
+     }
+    },
+    "addon": {
+     "values": 20401,
+     "diff": 0
+    },
+    "python": true
+   }
+  },
+  "t12_mlp": {
+   "state": "pass",
+   "pass": true,
+   "ref": "1.2.0",
+   "a": {
+    "pass": true,
+    "models": 71,
+    "rows": 2769,
+    "outDiff": 0,
+    "traceDiff": 0,
+    "batchRowDiff": 0,
+    "paths": {
+     "sparse": 305146,
+     "dense": 232704,
+     "fix0": 538088,
+     "union": 50190,
+     "rows": 136062
+    }
+   },
+   "b": {
+    "pass": true,
+    "rows": 528,
+    "diff": 0,
+    "batchDiff": 0
+   },
+   "c": {
+    "pass": true,
+    "cases": 75,
+    "builds": {
+     "neon": 0,
+     "port": 0,
+     "neon_O0": 0,
+     "port_O0": 0,
+     "contract_fast": 0,
+     "port_contract_fast": 0,
+     "unsafe_assoc": 0,
+     "unsafe_port_assoc": 0,
+     "trace": 0,
+     "mb_union": 0,
+     "mb_rows": 0,
+     "mb_union_port": 0,
+     "mb_rows_port": 0,
+     "asan": 0,
+     "asan_port": 0,
+     "x86_64": 0,
+     "x86_64_fma_fast": 0,
+     "x86_64_fpfast": 0
+    },
+    "breaks": {
+     "break8": {
+      "caught": true,
+      "diff": 380
+     },
+     "break12": {
+      "caught": true,
+      "diff": 8838
+     },
+     "break13": {
+      "caught": true,
+      "diff": 102
+     }
+    }
+   },
+   "d": {
+    "pass": true,
+    "variants": {
+     "neon": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "neon_O0": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port_O0": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "neon_O2_generic": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "contract_on": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "contract_fast": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port_contract_fast": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "trace": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "trace_port": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "trace_O0": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "unsafe_assoc": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "unsafe_recip": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "unsafe_afn_nsz": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "unsafe_port_assoc": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "trace_unsafe_assoc": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "trace_unsafe_recip": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "mb_union": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "mb_rows": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "mb_union_port": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "mb_rows_port": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "mb_union_trace": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "mb_rows_trace": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "asan": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "asan_port": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "asan_trace": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "x86_64": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_trace": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     },
+     "x86_64_fma_fast": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_O0": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_fpfast": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_fpfast_trace": {
+      "values": 3572673,
+      "diff": 0,
+      "traces": 71994,
+      "traceDiff": 0
+     }
+    },
+    "breaks": {
+     "break8": {
+      "traceDiff": 2486,
+      "diff": 56545,
+      "caught": true
+     },
+     "break12": {
+      "traceDiff": 0,
+      "diff": 0,
+      "caught": false,
+      "note": "reported only: these models have finite weights, so skipping regardless of them changes nothing (c catches break12)"
+     },
+     "break13": {
+      "traceDiff": 530,
+      "diff": 5552,
+      "caught": true
+     }
+    },
+    "jsNoTrace": {
+     "values": 3572673,
+     "diff": 0
+    }
+   },
+   "e": {
+    "pass": true,
+    "rows": 11076,
+    "diff": 0,
+    "edges": {
+     "checks": 314,
+     "failed": 0
+    }
+   },
+   "f": {
+    "pass": true,
+    "nets": 211,
+    "rows": 33760,
+    "oldDiff": 0,
+    "batchDiff": 0,
+    "nodeDiff": 0,
+    "c": {
+     "neon": 0,
+     "port": 0,
+     "mb_union": 0,
+     "mb_rows": 0
+    }
+   },
+   "g": {
+    "noFix0": {
+     "applied": true,
+     "diff": 122,
+     "caught": true
+    },
+    "fixWrongZero": {
+     "applied": true,
+     "diff": 123,
+     "caught": true
+    },
+    "skipNonFinite": {
+     "applied": true,
+     "diff": 167,
+     "caught": true
+    },
+    "unionNoFix0": {
+     "applied": true,
+     "diff": 4,
+     "caught": true
+    },
+    "unionFirstRow": {
+     "applied": true,
+     "diff": 785,
+     "caught": true
+    },
+    "pass": true,
+    "seconds": 1.002
+   }
+  },
+  "t13_attn": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "selftest": true,
+   "breakSelftest": {
+    "break14": {
+     "selftest": 60,
+     "kprobeGroups": 8,
+     "attnGroup": true
+    },
+    "break15": {
+     "selftest": 28,
+     "kprobeGroups": 32,
+     "attnGroup": true
+    }
+   },
+   "a": {
+    "pass": true,
+    "coverage": {
+     "records": 3064,
+     "rows": 21966,
+     "dh8Rows": 7755,
+     "dh8Pairs": 3560,
+     "dh8Tails": 635,
+     "withSelf": 1482,
+     "nanOut": 117614,
+     "infOut": 5187,
+     "negZeroOut": 390,
+     "subnormalOut": 472,
+     "nanScores": 79957,
+     "infScores": 50238,
+     "mNegInf": 1998,
+     "zZero": 0,
+     "headDims": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      12,
+      16,
+      24,
+      32
+     ]
+    },
+    "builds": {
+     "neon": 0,
+     "port": 0,
+     "neon_O0": 0,
+     "port_O0": 0,
+     "neon_O2_generic": 0,
+     "contract_on": 0,
+     "contract_fast": 0,
+     "port_contract_fast": 0,
+     "trace": 0,
+     "trace_port": 0,
+     "trace_O0": 0,
+     "unsafe_assoc": 0,
+     "unsafe_recip": 0,
+     "unsafe_afn_nsz": 0,
+     "unsafe_port_assoc": 0,
+     "trace_unsafe_assoc": 0,
+     "trace_unsafe_recip": 0,
+     "asan": 0,
+     "asan_trace": 0,
+     "asan_port": 0,
+     "x86_64": 0,
+     "x86_64_trace": 0,
+     "x86_64_fma_fast": 0,
+     "x86_64_O0": 0,
+     "x86_64_fpfast": 0,
+     "x86_64_fpfast_trace": 0
+    },
+    "breaks": {
+     "break14": {
+      "mode0VsRef": 0,
+      "mode1VsRef": 20063,
+      "recordsDiff1": 686,
+      "otherDiff1": 0
+     },
+     "break15": {
+      "mode0VsRef": 0,
+      "mode1VsRef": 1886,
+      "recordsDiff1": 147,
+      "otherDiff1": 0
+     }
+    }
+   },
+   "b": {
+    "pass": true,
+    "models": 182,
+    "groups": {
+     "dh8": 120,
+     "other": 30,
+     "nc1f": 8,
+     "stress": 24
+    },
+    "coverage": {
+     "dh8": 152,
+     "headDims": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9,
+      16
+     ],
+     "ctxTokens": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      13,
+      22,
+      31,
+      40
+     ],
+     "oddC": 101,
+     "withCand": 136,
+     "pooled": 69,
+     "layers": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "ffn": {
+      "relu": 39,
+      "swiglu": 43,
+      "rswiglu": 44,
+      "qswiglu": 56
+     },
+     "heads": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    "variants": {
+     "neon": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "neon_O0": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port_O0": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "neon_O2_generic": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "contract_on": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "contract_fast": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port_contract_fast": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "trace": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "trace_port": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "trace_O0": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "unsafe_assoc": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "unsafe_recip": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "unsafe_afn_nsz": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "unsafe_port_assoc": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "trace_unsafe_assoc": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "trace_unsafe_recip": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "asan": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "asan_trace": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "asan_port": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_trace": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     },
+     "x86_64_fma_fast": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_O0": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_fpfast": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "x86_64_fpfast_trace": {
+      "values": 4914644,
+      "diff": 0,
+      "traces": 25384,
+      "traceDiff": 0
+     }
+    },
+    "breaks": {
+     "break14": {
+      "traceDiffCalls": 9595,
+      "dh8TraceDiff": 9595,
+      "otherTraceDiff": 0,
+      "outputDiffValues": 0,
+      "exit": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "caught": true
+     },
+     "break15": {
+      "traceDiffCalls": 7244,
+      "dh8TraceDiff": 7244,
+      "otherTraceDiff": 0,
+      "outputDiffValues": 0,
+      "exit": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "caught": true
+     }
+    }
+   },
+   "c": {
+    "pass": true,
+    "nets": 70,
+    "withCand": 61,
+    "builds": {
+     "neon": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "port": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "trace": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 3910,
+      "traceDiff": 0
+     },
+     "trace_port": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 3910,
+      "traceDiff": 0
+     },
+     "asan": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "break14": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 3910,
+      "traceDiff": 1932
+     },
+     "break15": {
+      "values": 2133952,
+      "diff": 0,
+      "traces": 3910,
+      "traceDiff": 1652
+     }
+    }
+   },
+   "d": {
+    "pass": true,
+    "models": 92,
+    "dh8": 62,
+    "values": 817924,
+    "diff": 0,
+    "traces": 12468,
+    "traceDiff": 0
+   }
+  },
+  "t14_qsilu": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "ref": "1.3.0",
+   "act": {
+    "pass": true,
+    "inputs": 1056860,
+    "js": {
+     "mlpCallsQsiluJs": true,
+     "ownVsQsiluJs": {
+      "values": 1056860,
+      "diff": 0
+     }
+    },
+    "c": {
+     "neon_h85": 0,
+     "neon_h64": 0,
+     "neon_h13": 0,
+     "port_h85": 0,
+     "port_h13": 0,
+     "neon_O0_h85": 0,
+     "contract_fast_h85": 0,
+     "port_contract_fast_h85": 0,
+     "trace_h85": 0,
+     "x86_64_h85": 0,
+     "x86_64_fma_fast_h85": 0
+    },
+    "torch": {
+     "auto": 0,
+     "eager": 0,
+     "naive": 0,
+     "ref": 0,
+     "emuZ": 0,
+     "f32eagerVsQsiluF32": 0,
+     "f32naiveVsQsiluF32": 0,
+     "f32refVsQsiluF32": 0
+    },
+    "f32TrainingZDiffersFromSpec": 184188,
+    "coverage": {
+     "yNaN": 2,
+     "yInf": 2,
+     "ySubnormal": 6690,
+     "yNegZero": 2,
+     "tAbove1e6": 194881,
+     "zSubnormal": 2960,
+     "zOverflow": 55673
+    }
+   },
+   "models": {
+    "pass": true,
+    "models": 66,
+    "byGroup": {
+     "random": 40,
+     "wizardSize": 8,
+     "stress": 18
+    },
+    "js": {
+     "rows": 2574,
+     "refDiff": 0,
+     "listDiff": 0,
+     "batchCalls": 48312,
+     "batchRowDiff": 0,
+     "batchListDiff": 0,
+     "emptyListWrote": 0,
+     "traceBatchDiff": 0,
+     "pass": true
+    },
+    "c": {
+     "pass": true,
+     "variants": {
+      "neon": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "port": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "neon_O0": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "port_O0": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "neon_O2_generic": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "contract_on": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "contract_fast": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "port_contract_fast": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "trace": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "trace_port": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "trace_O0": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "unsafe_assoc": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "unsafe_recip": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "unsafe_afn_nsz": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "unsafe_port_assoc": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "trace_unsafe_assoc": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "trace_unsafe_recip": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "mb_union": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_rows": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_union_port": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_rows_port": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_union_trace": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "mb_rows_trace": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "asan": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "asan_port": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "asan_trace": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "x86_64": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_trace": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      },
+      "x86_64_fma_fast": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_O0": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_fpfast": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_fpfast_trace": {
+       "values": 2909868,
+       "diff": 0,
+       "traces": 66924,
+       "traceDiff": 0
+      }
+     },
+     "negative": {
+      "break16": {
+       "traceDiff": 45708,
+       "diff": 822816,
+       "errors": 0,
+       "caught": true
+      },
+      "gate_nobarrier_fast": {
+       "traceDiff": 0,
+       "diff": 0,
+       "errors": 0,
+       "caught": false
+      },
+      "gate_nobarrier_fast_port": {
+       "traceDiff": 0,
+       "diff": 0,
+       "errors": 0,
+       "caught": false
+      }
+     }
+    },
+    "addon": {
+     "models": 66,
+     "rows": 10296,
+     "diff": 0,
+     "traceDiff": 0,
+     "infoAct": [
+      "qsilu"
+     ],
+     "pass": true
+    },
+    "torch": {
+     "pass": true,
+     "ordDiff": 0,
+     "emuBitDiff": 4877,
+     "values": 215046,
+     "emuGateFail": 0,
+     "f32GateFail": 0,
+     "train": {
+      "loss0": 1.0292332172393799,
+      "loss40": 0.4139139950275421,
+      "gradsFinite": true,
+      "eagerVsNaiveGradMax": 2.220446049250313e-16,
+      "gradAtZero": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "mps": {
+       "forwardMaxDiff": 0,
+       "afterStepParamMaxDiff": 1.4901161193847656e-8
+      },
+      "compile": {
+       "maxDiff": 0
+      },
+      "pass": true
+     }
+    }
+   },
+   "before130": {
+    "pass": true,
+    "js": {
+     "models": 66,
+     "byAct": {
+      "relu": 41,
+      "rsilu": 25
+     },
+     "rows": 2574,
+     "outDiff": 0,
+     "listDiff": 0,
+     "batchDiff": 0,
+     "traceDiff": 0,
+     "pass": true
+    },
+    "c": {
+     "now": {
+      "values": 4413903,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "old": {
+      "values": 4413903,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "oldNeon": {
+      "values": 4413903,
+      "diff": 0,
+      "traceDiff": 0
+     }
+    },
+    "golden": {
+     "old": 6,
+     "now": 10,
+     "prefixSame": true,
+     "selfTest": 0,
+     "added": [
+      "golden-mlp-qsilu",
+      "golden-kv-rmsnorm",
+      "golden-ctx-rmsnorm-bias",
+      "golden-mlp-tanh"
+     ],
+     "pass": true
+    },
+    "oldReaders": {
+     "js": {
+      "code": "E_VALUE",
+      "path": "act"
+     },
+     "python": {
+      "code": "E_VALUE",
+      "path": "act",
+      "version": "1.3.0"
+     },
+     "c": {
+      "code": "E_VALUE",
+      "path": "act"
+     },
+     "pass": true
+    }
+   },
+   "negativeControls": {
+    "pass": true,
+    "c": {
+     "gate_nobarrier_fast": {
+      "selftest": 285,
+      "qsiludGroup": true
+     },
+     "gate_nobarrier_fast_port": {
+      "selftest": 212,
+      "qsiludGroup": true
+     },
+     "break16": {
+      "selftest": 96,
+      "qsiludGroup": true
+     },
+     "gate_nobarrier_off": {
+      "selftest": 0,
+      "qsiludGroup": false
+     },
+     "neon": {
+      "selftest": 0,
+      "qsiludGroup": false
+     },
+     "port": {
+      "selftest": 0,
+      "qsiludGroup": false
+     }
+    },
+    "cPatched": {
+     "fma": {
+      "selftest": 31,
+      "kprobeGroups": 1024,
+      "qsiludGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded"
+      }
+     },
+     "fma_port": {
+      "selftest": 23,
+      "kprobeGroups": 1024,
+      "qsiludGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded"
+      }
+     },
+     "aPlus1ulp": {
+      "selftest": 48,
+      "kprobeGroups": 1024,
+      "qsiludGroup": true,
+      "load": {
+       "m40.json": "E_UNSUPPORTED",
+       "m41.json": "E_UNSUPPORTED",
+       "relu": "loaded",
+       "rsilu": "loaded"
+      }
+     },
+     "aPlus1ulp_port": {
+      "selftest": 37,
+      "kprobeGroups": 1024,
+      "qsiludGroup": true,
+      "load": {
+       "m40.json": "E_UNSUPPORTED",
+       "m41.json": "E_UNSUPPORTED",
+       "relu": "loaded",
+       "rsilu": "loaded"
+      }
+     }
+    },
+    "js": {
+     "qsiluRoundedF32": {
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "qsiluMissing": {
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "qsiluAChanged": {
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qswigluLoad": "E_UNSUPPORTED",
+      "selfTestFailures": 3
+     },
+     "mutants": {
+      "referenceInputs": 1000012,
+      "probeInputs": 8242,
+      "variants": 15,
+      "missed": 0,
+      "equivalentNames": [
+       "canonical (control)",
+       "-(t / D) (control)"
+      ],
+      "minProbeHitsOfDiffering": 1
+     },
+     "withoutQsiluJs": {
+      "threw": true,
+      "message": "nnx-tfm: needs crexp.js, rsilu.js, qsilu.js, rtanh.js and sha256.js loaded first",
+      "withAll": true
+     }
+    },
+    "python": true
+   },
+   "format": {
+    "pass": true,
+    "schema": {
+     "enum": [
+      "relu",
+      "rsilu",
+      "qsilu",
+      "tanh"
+     ],
+     "default": "relu"
+    },
+    "versions": {
+     "js": "1.7.0",
+     "python": "1.7.0",
+     "c": "1.7.0",
+     "addon": "1.7.0"
+    },
+    "upToDate": {
+     "schemaJs": true,
+     "schemaC": true,
+     "golden": true,
+     "goldenC": true,
+     "probe": true,
+     "bundle": true
+    },
+    "t1Cases": [
+     [
+      "q10",
+      "ok"
+     ],
+     [
+      "q11",
+      "E_VALUE"
+     ],
+     [
+      "q12",
+      "E_VALUE"
+     ],
+     [
+      "v-mq",
+      "ok"
+     ]
+    ]
+   }
+  },
+  "t18_rmsnorm": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "ref": "1.4.0-metal",
+   "a2": {
+    "pass": true,
+    "goldenJson": true,
+    "goldenJs": true,
+    "goldenC": true,
+    "t1": {
+     "pass": true,
+     "oldCases": 749,
+     "verdictKept": 746,
+     "three": 3,
+     "newIds": 381
+    },
+    "probe": true
+   },
+   "schema": {
+    "pass": true,
+    "tablesEqual": true,
+    "upToDate": {
+     "embed-schema.js": true,
+     "embed-schema-c.js": true,
+     "make-golden.js": true,
+     "embed-golden-c.js": true,
+     "make-probe.js": true
+    }
+   },
+   "kernel": {
+    "pass": true,
+    "rmsRows": 204800,
+    "lnRows": 2560,
+    "refDiff": 0,
+    "sqrtDiff": 0,
+    "builds": {
+     "neon": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "port": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "neon_O0": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "contract_fast": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "port_contract_fast": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "trace": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "asan": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "x86_64": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     },
+     "x86_64_fma_fast": {
+      "rms": 0,
+      "ln": 0,
+      "values": 13685760
+     }
+    }
+   },
+   "models": {
+    "pass": true,
+    "models": 95,
+    "biasOff": 48,
+    "biasOn": 47,
+    "builds": {
+     "trace": {
+      "values": 5117224,
+      "diff": 0,
+      "traces": 28378,
+      "traceDiff": 0
+     },
+     "asan": {
+      "values": 5117224,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     },
+     "asan_trace": {
+      "values": 5117224,
+      "diff": 0,
+      "traces": 28378,
+      "traceDiff": 0
+     },
+     "asan_port": {
+      "values": 5117224,
+      "diff": 0,
+      "traces": 0,
+      "traceDiff": 0
+     }
+    },
+    "addon": {
+     "values": 10234448,
+     "diff": 0,
+     "traces": 28378,
+     "traceDiff": 0,
+     "infoDiff": 0
+    },
+    "threads": true
+   },
+   "t1rms": {
+    "pass": true,
+    "cases": 381,
+    "valid": 13,
+    "mismatches": 0,
+    "pathsDiffer": 0
+   },
+   "mutants": {
+    "pass": true,
+    "nullControlOk": true,
+    "js": {
+     "J0": false,
+     "J1": true,
+     "J2": true,
+     "J3": true,
+     "J4": true,
+     "J5": true,
+     "J6": true,
+     "J7": true,
+     "J8": true,
+     "J9": true,
+     "J10": true,
+     "J11": true,
+     "J12": true,
+     "J13": true
+    },
+    "c": {
+     "break17": true,
+     "break18": true,
+     "break19": true,
+     "break20": true,
+     "break21": true,
+     "break22": true,
+     "break23": true,
+     "break24": true,
+     "break25": true,
+     "break26": true,
+     "break27": true,
+     "break28": true
+    }
+   }
+  },
+  "t18_rms_py": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "a7": true,
+   "fit": true,
+   "canon": true
+  },
+  "t15_metal_lint": {
+   "state": "pass",
+   "pass": true
+  },
+  "t15_reference": {
+   "state": "pass",
+   "pass": true
+  },
+  "ts3_block_lint": {
+   "state": "pass",
+   "pass": true
+  },
+  "t19_site_lint": {
+   "state": "pass",
+   "pass": true
+  },
+  "t19_default": {
+   "state": "pass",
+   "pass": true,
+   "parts": {
+    "b1": true,
+    "b1t": true,
+    "named": true,
+    "plan": true,
+    "fit": true,
+    "mech": true,
+    "extra": true
+   }
+  },
+  "t20_unpickle": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "parts": {
+    "make": true,
+    "routes": true,
+    "compile": true,
+    "error": true,
+    "named": true,
+    "helpers": true,
+    "threads": true,
+    "mps": true
+   },
+   "failedCases": []
+  },
+  "t21_tanh": {
+   "state": "pass",
+   "pass": true,
+   "version": "1.7.0",
+   "ref": "1.5.1",
+   "act": {
+    "pass": true,
+    "inputs": 13421308,
+    "js": {
+     "goldenModel": "golden-mlp-tanh",
+     "mlpCallsRtanhJs": true,
+     "ownVsRtanhJs": {
+      "values": 13421308,
+      "diff": 0
+     },
+     "arrayVsScalar": {
+      "values": 13421308,
+      "diff": 0
+     },
+     "storeF32VsZ": {
+      "values": 13421308,
+      "diff": 0
+     }
+    },
+    "c": {
+     "neon_h85": 0,
+     "neon_h64": 0,
+     "neon_h13": 0,
+     "port_h85": 0,
+     "port_h13": 0,
+     "neon_O0_h85": 0,
+     "port_O0_h85": 0,
+     "neon_O2_generic_h85": 0,
+     "contract_on_h85": 0,
+     "contract_fast_h85": 0,
+     "port_contract_fast_h85": 0,
+     "trace_h85": 0,
+     "trace_port_h85": 0,
+     "unsafe_assoc_h85": 0,
+     "unsafe_recip_h85": 0,
+     "unsafe_afn_nsz_h85": 0,
+     "unsafe_port_assoc_h85": 0,
+     "x86_64_h85": 0,
+     "x86_64_O0_h85": 0,
+     "x86_64_fma_fast_h85": 0,
+     "x86_64_fpfast_h85": 0
+    },
+    "cOtherActs": {
+     "neon_relu": 0,
+     "neon_rsilu": 0,
+     "neon_qsilu": 0,
+     "port_relu": 0,
+     "port_rsilu": 0,
+     "port_qsilu": 0
+    },
+    "torch": {
+     "act64": 0,
+     "ref": 0,
+     "emuZ": 0,
+     "refStore": 0,
+     "act32VsTorchTanh": 0,
+     "bwdVsNumpy": 0,
+     "f32TrainingZDiffersFromSpec": 156981
+    },
+    "coverage": {
+     "yNaN": 517,
+     "yByThreshold": 1151978,
+     "clampActs": 205121,
+     "ySubnormal": 27310,
+     "yNegZero": 2,
+     "zSubnormal": 22956,
+     "zOneBelowOne": 6835352
+    }
+   },
+   "models": {
+    "pass": true,
+    "models": 73,
+    "byGroup": {
+     "random": 40,
+     "wizardSize": 8,
+     "stress": 18,
+     "wide": 6,
+     "zexp": 1
+    },
+    "js": {
+     "rows": 2817,
+     "refDiff": 0,
+     "listDiff": 0,
+     "batchCalls": 52902,
+     "batchRowDiff": 0,
+     "batchListDiff": 0,
+     "emptyListWrote": 0,
+     "traceBatchDiff": 0,
+     "tanhSums": {
+      "sums": 228231,
+      "aboveC": 6006,
+      "clampActs": 15
+     },
+     "pass": true
+    },
+    "c": {
+     "pass": true,
+     "variants": {
+      "neon": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "port": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "neon_O0": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "port_O0": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "neon_O2_generic": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "contract_on": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "contract_fast": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "port_contract_fast": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "trace": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "trace_port": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "trace_O0": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "unsafe_assoc": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "unsafe_recip": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "unsafe_afn_nsz": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "unsafe_port_assoc": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "trace_unsafe_assoc": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "trace_unsafe_recip": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "mb_union": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_rows": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_union_port": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_rows_port": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "mb_union_trace": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "mb_rows_trace": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "asan": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "asan_port": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "asan_trace": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "x86_64": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_trace": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      },
+      "x86_64_fma_fast": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_O0": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_fpfast": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 0,
+       "traceDiff": 0
+      },
+      "x86_64_fpfast_trace": {
+       "values": 3645429,
+       "diff": 0,
+       "traces": 73242,
+       "traceDiff": 0
+      }
+     },
+     "negative": {
+      "break29": {
+       "traceDiff": 43108,
+       "diff": 2898,
+       "errors": 0,
+       "caught": true
+      },
+      "gate_nobarrier_fast": {
+       "traceDiff": 0,
+       "diff": 2691,
+       "errors": 0,
+       "caught": true
+      },
+      "gate_nobarrier_fast_port": {
+       "traceDiff": 0,
+       "diff": 2691,
+       "errors": 0,
+       "caught": true
+      }
+     }
+    },
+    "addon": {
+     "models": 73,
+     "rows": 11268,
+     "diff": 0,
+     "traceDiff": 0,
+     "infoAct": [
+      "tanh"
+     ],
+     "pass": true
+    },
+    "torch": {
+     "pass": true,
+     "ordDiff": 0,
+     "emuBitDiff": 0,
+     "values": 270663,
+     "emuGateFail": 0,
+     "f32GateFail": 0,
+     "train": {
+      "loss0": 1.0540539026260376,
+      "loss40": 0.5672441720962524,
+      "gradsFinite": true,
+      "gradcheck": true,
+      "gradgradcheck": true,
+      "mps": {
+       "forwardMaxDiff": 6.705522537231445e-8,
+       "afterStepParamMaxDiff": 1.4901161193847656e-8
+      },
+      "compile": {
+       "maxDiff": 0,
+       "f64BitsDiffer": 0
+      },
+      "pass": true
+     }
+    }
+   },
+   "before151": {
+    "pass": true,
+    "js": {
+     "models": 72,
+     "byAct": {
+      "qsilu": 27,
+      "relu": 18,
+      "rsilu": 27
+     },
+     "rows": 2808,
+     "outDiff": 0,
+     "listDiff": 0,
+     "batchDiff": 0,
+     "traceDiff": 0,
+     "pass": true
+    },
+    "c": {
+     "now": {
+      "values": 2912013,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "nowNeon": {
+      "values": 2912013,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "nowPort": {
+      "values": 2912013,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "old": {
+      "values": 2912013,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "oldNeon": {
+      "values": 2912013,
+      "diff": 0,
+      "traceDiff": 0
+     },
+     "oldPort": {
+      "values": 2912013,
+      "diff": 0,
+      "traceDiff": 0
+     }
+    },
+    "written": {
+     "pass": true,
+     "jsFiles": 72,
+     "jsDiff": 0,
+     "cOldDiff": 0
+    },
+    "torch": {
+     "versions": [
+      "1.7.0",
+      "1.5.1",
+      "1.5.1"
+     ],
+     "errors": [],
+     "tensorsDiffer": 0,
+     "producersWritten": [
+      "nnx-tfm 1.7.0"
+     ],
+     "values": 643383,
+     "diffOld": 0,
+     "diffOldWritten": 0,
+     "sizeErrors": 0,
+     "pass": true
+    },
+    "golden": {
+     "old": 9,
+     "now": 10,
+     "prefixSame": true,
+     "jsPrefixSame": true,
+     "cBlocksOld": 9,
+     "cBlocksNow": 10,
+     "cPrefixSame": true,
+     "firstSha256Same": true,
+     "selfTest": 0,
+     "added": [
+      "golden-mlp-tanh"
+     ],
+     "pass": true
+    },
+    "oldReaders": {
+     "js": {
+      "code": "E_VALUE",
+      "path": "act"
+     },
+     "python": {
+      "code": "E_VALUE",
+      "path": "act",
+      "version": "1.5.1"
+     },
+     "c": {
+      "code": "E_VALUE",
+      "path": "act"
+     },
+     "pass": true
+    }
+   },
+   "negativeControls": {
+    "pass": true,
+    "c": {
+     "gate_nobarrier_fast": {
+      "selftest": 285,
+      "tanhGroup": true
+     },
+     "gate_nobarrier_fast_port": {
+      "selftest": 212,
+      "tanhGroup": true
+     },
+     "break29": {
+      "selftest": 63,
+      "tanhGroup": true
+     },
+     "gate_nobarrier_off": {
+      "selftest": 0,
+      "tanhGroup": false
+     },
+     "neon": {
+      "selftest": 0,
+      "tanhGroup": false
+     },
+     "port": {
+      "selftest": 0,
+      "tanhGroup": false
+     }
+    },
+    "cPatched": {
+     "control": {
+      "selftest": 0,
+      "kprobeGroups": 0,
+      "tanhGroup": false,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "control_port": {
+      "selftest": 0,
+      "kprobeGroups": 0,
+      "tanhGroup": false,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "fmaP": {
+      "selftest": 137,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "fmaP_port": {
+      "selftest": 102,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "fmaQ": {
+      "selftest": 186,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "fmaQ_port": {
+      "selftest": 139,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "thr19": {
+      "selftest": 7,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "thr19_port": {
+      "selftest": 5,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "loaded",
+       "m41.json": "loaded",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "q10Plus1ulp": {
+      "selftest": 10,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "E_UNSUPPORTED",
+       "m41.json": "E_UNSUPPORTED",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     },
+     "q10Plus1ulp_port": {
+      "selftest": 8,
+      "kprobeGroups": 8192,
+      "tanhGroup": true,
+      "load": {
+       "m40.json": "E_UNSUPPORTED",
+       "m41.json": "E_UNSUPPORTED",
+       "relu": "loaded",
+       "rsilu": "loaded",
+       "qsilu": "loaded"
+      }
+     }
+    },
+    "js": {
+     "rtanhRoundedF32": {
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "rtanhMissing": {
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "rtanhMathTanh": {
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "coeffsQ10Changed": {
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "coeffsCChanged": {
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 1
+     },
+     "unpatched": {
+      "tanhMlpLoad": "loaded",
+      "reluLoad": "loaded",
+      "rsiluLoad": "loaded",
+      "qsiluLoad": "loaded",
+      "qswigluLoad": "loaded",
+      "selfTestFailures": 0
+     },
+     "mutants": {
+      "referenceInputs": 13421308,
+      "probeInputs": 4160,
+      "variants": 65,
+      "controls": 5,
+      "missed": 0
+     },
+     "withoutRtanhJs": {
+      "threw": true,
+      "message": "nnx-tfm: needs crexp.js, rsilu.js, qsilu.js, rtanh.js and sha256.js loaded first",
+      "withAll": true
+     }
+    },
+    "python": true
+   },
+   "format": {
+    "pass": true,
+    "schema": {
+     "enum": [
+      "relu",
+      "rsilu",
+      "qsilu",
+      "tanh"
+     ],
+     "default": "relu"
+    },
+    "versions": {
+     "js": "1.7.0",
+     "python": "1.7.0",
+     "pythonSpec": "1.7.0",
+     "c": "1.7.0",
+     "addon": "1.7.0"
+    },
+    "cEnums": {
+     "actTanh": true,
+     "groups": 14,
+     "tanhBit": 13,
+     "qsiludBit": 10
+    },
+    "upToDate": {
+     "schemaJs": true,
+     "schemaC": true,
+     "golden": true,
+     "goldenC": true,
+     "probe": true,
+     "bundle": true
+    },
+    "t1Cases": [
+     [
+      "v-mt",
+      "ok"
+     ],
+     [
+      "t01",
+      "E_VALUE"
+     ],
+     [
+      "t02",
+      "E_VALUE"
+     ],
+     [
+      "t03",
+      "E_VALUE"
+     ]
+    ],
+    "rtanhJson": {
+     "sha256": "052044aec4e80bbe17eeb30d9f8b701486b6234edf267b4322ab5c144e1cd859",
+     "coeffsEqualJsonHex": true
+    }
+   }
+  },
+  "t22_write_model": {
+   "state": "pass",
+   "pass": true,
+   "refused": {
+    "emb_to_ext": true,
+    "ext_to_emb": true,
+    "ext_to_ext": true,
+    "bin_only": true
+   },
+   "controls": {
+    "emb_to_ext_overwrite": true,
+    "ext_to_emb_overwrite": true,
+    "ext_to_ext_overwrite": true,
+    "emb_next_to_bin": true
+   }
+  },
+  "t9_fit_cpu": {
+   "state": "pass",
+   "pass": true,
+   "checks": {
+    "passed": 31,
+    "total": 31,
+    "failed": []
+   },
+   "e2e": {
+    "bestValLoss": 0.09534171968698502,
+    "threshold": 0.3,
+    "jsEmuErr": 0
+   },
+   "seconds": 170.5
+  },
+  "t9_fit_mps": {
+   "state": "pass",
+   "pass": true,
+   "checks": {
+    "passed": 14,
+    "total": 14,
+    "failed": []
+   },
+   "resumeBitwise": true,
+   "seconds": 28.9
+  },
+  "t9_fit_bench": {
+   "state": "pass",
+   "msPerStep": {
+    "base": 28.50479999324307,
+    "S1+S3": 26.04155207518488,
+    "S1+S3+S4": 21.845479169860482
+   },
+   "speedup": {
+    "base / S1+S3": {
+     "median": 1.0939614195141147,
+     "ci95": [
+      1.0903868786891238,
+      1.0967652810651565
+     ]
+    },
+    "base / S1+S3+S4": {
+     "median": 1.303587925267629,
+     "ci95": [
+      1.2984496090563633,
+      1.3083909655638362
+     ]
+    },
+    "S1+S3 / S1+S3+S4": {
+     "median": 1.192528905647532,
+     "ci95": [
+      1.1886023003551962,
+      1.19533427374749
+     ]
+    }
+   },
+   "rounds": 40,
+   "noisy": false
+  },
+  "t23_portable": {
+   "state": "pass",
+   "pass": true,
+   "mode": "git",
+   "files": 1622,
+   "hits": 0,
+   "byPattern": {
+    "users": 0,
+    "home": 0,
+    "var-folders": 0,
+    "login": 0,
+    "torchinductor": 0,
+    "email": 0,
+    "token": 0,
+    "home-relative": 0
+   }
+  }
+ },
+ "depends": {
+  "common/rsilu/js/rsilu.js": "488da336cfd1aa31ce4b40ac1d8d5d484159e420e8b062e7c08f8174551dbbd4",
+  "common/rsilu/python/rsilu.py": "454c7cb05c589bc48a45383be877fac656723ebe16bd569691bfaa31daf8ee3e",
+  "common/rsilu/coeffs.json": "fa9509efc653b292b29417d00796ca543a87bc7fb590abec88d74cbc782ed2b1",
+  "infer/exp/js/crexp.js": "66720d8afdeabd3cd0742c167dbf465793301057664d1a9d2dcf501f23ed14f9",
+  "infer/exp/c/crexp.h": "0a197ae0902c22d6632be83e6e292bb1802b467a83f24ba7a51dcc79ec4f7b3c",
+  "infer/js/tfm.js": "d3340d60b9a65296f6b097430f5188dbdfcfab6a11035207fc12e593bc807b5e",
+  "common/spec/schema.json": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+  "Wizard src/ai.js": "2b84faf0f6df5ebe1cc4e367c39100b3bf120b12c75c1b4016a4169cbf2617fd",
+  "common/rsilu/c/rsilu.h": "eea72d99d77bf2c89d3d7f6261be7cb3fa9dc6083fe9330d809a856593314a0c",
+  "common/rsilu/c/qsilu.h": "67c2fdd2db8bf86c2f1886f7aa624052a559b22a901d00a7ad455077faea2ccb",
+  "common/rsilu/js/qsilu.js": "92d7c4f235a219a18d03755593869523d07d0e5b5d2d47c28ff05e3caa45d4c5",
+  "common/rsilu/python/qsilu.py": "92d069862be0eaf6ff7586b805a227b80143c07eea6f65a74c600d3959f5c6f1",
+  "common/rsilu/qsilu.json": "e1969ab0c126933f8792a1de933f15a51205681e4fda48bb2b66bca0a5d5c85c",
+  "runs/v5-tfm-full/ratglu02/lib/rq_gate.py": "931203487af12469c9d9de168250106cd1842cb6bb9cd20fdaf0a156a74b2e11",
+  "runs/v5-tfm-full/ratglu/lib/rt_gate.py": "88beb5d583427b8781e7a41c2b6823cc143faa2699275c82e68b033e926b33bb",
+  "runs/v5-tfm-full/gate-seeds/lib/rq_gate.py": "ad1966a849c00881eee9df1159be08c9c92da36e962e2080a5ce848a76f132ae",
+  "common/rtanh/rtanh.json": "052044aec4e80bbe17eeb30d9f8b701486b6234edf267b4322ab5c144e1cd859",
+  "common/rtanh/c/rtanh.h": "047a6e025c2b16ca1945cfb5c86e686d4ed879c026c5fc922096bd23baa07a77",
+  "common/rtanh/js/rtanh.js": "f59f2c59f2cf161f3dec11f18b807e87bab297453413dff71720c8fbf9d799c6",
+  "common/rtanh/python/rtanh.py": "1fb2922ac9c8db0a1c3e0cd35bdbc7f0ccbe1460ac97de391f1564d74b3a3d87",
+  "common/tests/t21_tanh.js": "ffbdd2e8d436e329649d983e7f02e953f9674c0dcdebb298723a2b14e0c5f649",
+  "common/tests/lib/t21_torch.py": "17cf42678112f05fbdf369a4b248a216bc7399979e333ec9ec07700581c1faf3",
+  "common/tests/lib/rtanh-d-mutants.js": "7a5e583529ea36e495a2afc27a520c3f6634f07ec7e68efed47e680adc671476",
+  "train/tests/t22_write_model.py": "9e2547df01d4cdb5c5003a3f61c8f5e61a50040a490be37ca9da56a8e93fb208",
+  "train/python/nnx_tfm/__init__.py": "61fcef24a29b63b883989e26c3e15dcffbeba848b4dbf1b799a842130c9d247e",
+  "train/python/nnx_tfm/spec.py": "e9dbf07fcf0cc12886d5798f1b9923f1d0ea06a81cf48258f2ae5fe106067b80",
+  "train/python/nnx_tfm/io.py": "faa4b09331d8336225dd5c12f5046af8afa1b7c0b4bff38c742b9450ec2e6458",
+  "train/python/nnx_tfm/model.py": "86944b1e1085c76c462a8aaaf8698624074a2d9584f6439e94a09983c14c2cd8",
+  "train/python/nnx_tfm/wizard.py": "58ee3e8e0c8755657b80f444026eeb00a7388cda3338a78893148a9141d6cad2",
+  "train/python/nnx_tfm/fit.py": "4deddafc1cf7abc7ac076fc88c72a3f5bb14dc1ebc689b504a3eb01934e07ea6",
+  "common/spec/golden/golden.json": "4daf831c8fe4a38decfc8ecdc184c9ac5d5539c9186e5a028f0dbc56fbe43cea",
+  "common/tests/t10_before.json": "d4cd20eb8116ca6cc7360444c6eca42d4fbb4cef48ed5d5c661525599d9b325e",
+  "common/tests/t10_gate.js": "39d6bcbbfcdfe5b36a4d4bc4668f19411a2a1907fa9dbdb2c285b97f0098220d",
+  "common/tests/lib/rsilu-f32-mutants.js": "7f709b24e8b92600ee74cbf0f610d795d6f44c58e613012b53d62820a2d7ff3e",
+  "common/tests/t3_torch.py": "8b831ac48d1b4bb0030897ee2ca75899a9e2ac1441ff6d95b162e3096c530702",
+  "common/tests/cases/index.json": "a56256f2a14841fb3b9bde57e74e99bc32edbdc39551e31b2a3793b5e7a82ecb",
+  "common/tests/t11_before.json": "6cc1eb3f324e7ced8731f46972a1b3987be62a259e66e9a9e6dc727c845f556c",
+  "common/tests/t11_qswiglu.js": "eb3d617fe4fd935593d5e95a17887e36128528af6b9d3ae40ff100084a7dd930",
+  "common/tests/lib/qsilu-f32-mutants.js": "6ed14468122c28e3d432b69ee5f74064ce09875b3c9d69f5a1d24930d205779a",
+  "common/tests/lib/t11_torch.py": "58cfab1fc1d3c7ec9bfa79122a7d55d2173013edde558f7cf8c3417838ebf24b",
+  "common/tests/lib/gate-pairs.js": "f7786d09a222e7db338c2d06d22ec328646c872881e7bf5ade8fd1e3fc90f39d",
+  "infer/tests/lib/t2-models.js": "284e986af85533bc47040ea69696938a701b69ed7ac22f1bae10d9d581976b7c",
+  "infer/tests/t12_mlp.js": "4cec72093abfec33d4c154b82de0cfb70519bfaeab6c423b4b5dbee4329a84a6",
+  "infer/tests/t13_attn.js": "e8ebd64f722c2aaaaafc5ef8c51444c8258beac882bb32492469af9d458087ab",
+  "common/tests/t14_qsilu.js": "05f06c7a2c94bfc2541fdb4efaf18ede6a586de04f48ae579508082576599a00",
+  "common/tests/lib/t14_torch.py": "50a36969167d85225b3107cc3c3a4620f89f2624f6fa70cddc1fbe7f9773d7a1",
+  "common/tests/lib/qsilu-d-mutants.js": "aa70207a74e64b6ecab4d71c3321ed8c477392bb907c0fe197d44b37e7c42de3",
+  "infer/tests/lib/run-js-seg.js": "24b4e0f7802b644a797deb26fe13dda63bdba93eba64cb5e06cbd609479f344b",
+  "infer/tests/lib/tool-paths.js": "bcf411fa201df179d9783cf4d388767352ee020148efa1bfb588ac5d19ad26fe",
+  "infer/tests/c/nnx_test.c": "8823b8bc8e3f6c50e23735bbe36e7232a372fdc1e1fae40aeb87bc39b5412bf9",
+  "common/tests/t18_rmsnorm.js": "05b1f86154bde266fd26b395f40b6143274360b88237f4fda97301c300334693",
+  "train/tests/t18_rms_py.py": "a86a22da0e64d2c003b87ae457edf01e405b01cc8d1bcec99e1643af6a5ea3bd",
+  "common/tools/make-golden.js": "6785389db766baff0608698c583589072b31b0ca9b17d5b43140181c5874b637",
+  "infer/tools/make-probe.js": "808ea8fa0dc2f22377adc278162bc449411be9a81f6f69f84f793c885c7b01c6",
+  "common/tools/gen-random.js": "7214e63be6a1f2ce5593419ff9cbbde12d89708f7a18b91d618a52154e91fd47",
+  "common/tests/t4g_ratglu.py": "5dfd0d450f7483ed8ef7c0d1118781a9dd0db3227e2de3817015833be51e0de6",
+  "common/tests/lib/rat_orig.py": "a92d3bdbb9b30a1dc587ee87860e18893ecaa90b0498f70140566f20d206ff1f",
+  "common/tests/lib/rat_import.py": "c0d670b6bf9576fe9d9426a07706e8265c0e4b23a29b6eefc07c96ae4127e6ce",
+  "common/wizard/net-list.js": "3f4050d213d90b4069a40d7700c58174910d22e3ae9c80f2125df556f9e984c2",
+  "train/tools/dump-wizard-net.js": "25b8867a568a2941627884cfd23c0a5e906ab1161ce15be012a2d751b5a4f275",
+  "train/tests/t4h_trust_js.py": "97a8800e30ea841f3f4b08d92d60bf561075205e3501ed5659d965dfb9ba4dfe",
+  "train/python/nnx_tfm/metal/plan.py": "dc090f09a355bdb1655ad915f1cb1a3d264b78d2c4f5fc9cbaef07c32b7b7fb5",
+  "train/tests/t19_default.py": "5395e3dbba482b56ab430b6aa416c486ff1d5146b2b9404c194dcfdb3c242f52",
+  "train/tests/t19_site_lint.py": "84c6e6bae9240286bddeab5b8ecd5dacf75a4af0d08c6843f97cb093c832524f",
+  "train/tests/t19_sites.tsv": "8ae660bbb100ae8d71833c2e023e7186c9770ae045e947309db97e0a007171e9",
+  "train/tests/t20_unpickle.py": "bb0fd6d20b085fea79981abfb18e4e413d5f53415e0563411188d5d7b9d0e156",
+  "infer/c/nnx_tfm.h": "57423588f9a8b24f6d6aaabc6f1ef3bb7f9370b921b734158031cefdb70d95f2",
+  "infer/c/nnx_internal.h": "17eeba296044354062ee12bb3da8e167eadde77f56c5b6fb893a187a08897fb1",
+  "infer/c/nnx_schema.h": "bd8c74388e7b2a4f2f1f699752489cf337f41dba8d69eb4483841de6bb4ac1b5",
+  "infer/c/nnx_golden.h": "6b201fa236f1107bca7d32bc22f82aba09c16abd64efbbc64415530943b715bd",
+  "infer/c/nnx_probe.h": "38bef8aa5c15e87db8e927caed4f70ce614fe6f7cf61a20a2330b1e1229fcd26",
+  "infer/c/nnx_json.c": "08d4b110a86accb477328383c027fcb3980fd7104b925c96ac5b1152e9c881ae",
+  "infer/c/nnx_util.c": "158db7b0ca892b10380e51995ef028654a4228e3aa67e8932e9be499b1e31099",
+  "infer/c/nnx_spec.c": "bec1ffd76166cc23f58ef1b528ed96faa0c9355ee6ecb4bfd80e45bcbbce27f4",
+  "infer/c/nnx_load.c": "a912fd359ba24147c9e56c7b1aeedf89bdc07a28196d1e38aa0cd6e4d9b034c5",
+  "infer/c/nnx_fwd.c": "1815a2a4f7eea33a5ec3c774ec623797448c34cbde5ab8d1ac95a3e2de4cc141",
+  "infer/c/nnx_selftest.c": "695faa69b11905605dca7f30188828c9bc8025301a746191244ad40c04b3e182",
+  "infer/node/nnx_tfm_node.c": "57207d5d9c02e793162279e384415410f276e89217e7dc3db8e1c06bd3713e8a",
+  "infer/node/index.js": "3a1195e63d3f857ee4f048ce637998b2714d5ada1d633c6c1d43bbd3c073c82c",
+  "infer/build/nnx_tfm.node": "cf4fd845100703adf8876f0413b3f75f99f44475cb5a6b0ced546bbe19cf479a",
+  "runs/native-fwd/build/native_fwd.node": "da4c50967f0b8cc3951ca694beb91012cfc42325dc9806431c4253e8516c9561",
+  "common/tests/ref/MANIFEST.tsv": "d5a7e59c5dc6ecf9d503a6c779422107b6da8e75535fc52cf5161011f20ee996"
+ },
+ "wizard": true,
+ "requireComplete": true,
+ "skipped": [],
+ "failed": [],
+ "missing": [],
+ "problems": [],
+ "steps": {
+  "failed": [],
+  "skipped": []
+ }
+}

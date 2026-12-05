@@ -1,0 +1,28 @@
+{
+ "format": "nnx-tfm",
+ "version": 1,
+ "kind": "mlp",
+ "name": "mlpq",
+ "inputs": {"x": 7},
+ "hidden": [5, 3],
+ "act": "qsilu",
+ "bias": true,
+ "outputs": {"n": 2},
+ "weights": {
+  "dtype": "f32",
+  "endian": "little",
+  "align": 64,
+  "file": "v-mq.bin",
+  "bytes": 512,
+  "sha256": "ec6fe46ccb48611e7c543a00efe73d5c017b2c0aaa7852e572efde809457f2fb",
+  "tensors": [
+   {"name": "mlp.0.weight", "shape": [5, 7], "offset": 0},
+   {"name": "mlp.0.bias", "shape": [5], "offset": 192},
+   {"name": "mlp.1.weight", "shape": [3, 5], "offset": 256},
+   {"name": "mlp.1.bias", "shape": [3], "offset": 320},
+   {"name": "mlp.2.weight", "shape": [2, 3], "offset": 384},
+   {"name": "mlp.2.bias", "shape": [2], "offset": 448}
+  ]
+ },
+ "meta": {"producer": "nnx-tfm 1.7.0"}
+}

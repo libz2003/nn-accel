@@ -1,0 +1,1 @@
+{"format": "nnx-tfm", "version": 1, "kind": "mlp", "name": "tiny-mlp", "inputs": {"x": 7}, "hidden": [5, 3], "act": "relu", "bias": true, "outputs": {"n": 2}, "meta": {"producer": "nnx-tfm 1.7.0"}}

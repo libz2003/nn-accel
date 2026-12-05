@@ -1,0 +1,475 @@
+// attn_stream_bwd (tiled path, DESIGN-metal.md §3.4, §5.1): the same function as bwd_attn for any n, H, dh, in two dispatches.
+// Lanes as in bwd_attn (@P@_LANES per (row, head); lane l holds elements i * lanes + l, i < @P@_DHL; fixed xor butterflies).
+// PHA (phase 0 + A): one threadgroup = @P@_QB query rows of one sample x @P@_HS heads (grid x = sample * nqb + query block,
+//   nqb = ceil(queries / QB), queries = C + K (kv_only: K); grid y = head block). Each query thread: D = sum dO * O (written to
+//   dbuf [rows, H] for phase B), then the context keys stream through threadgroup memory in blocks of @P@_KB (STG; otherwise
+//   read from device memory): P = exp(s - lse), dS = P (dO . v - D), dQ += dS k; a candidate also its own key, whose dK, dV it
+//   writes (only it sees that key). Accumulator dq in registers, or (ACCTG) in threadgroup memory.
+// PHB (phase B): one threadgroup = @P@_KG context keys of one sample x @P@_HS heads (grid x = sample * ceil(C / KG) + key
+//   block). Each key thread scans the queries that see its key, the C context queries then the sample's K candidates (kv_only:
+//   the candidates only), streamed in blocks of @P@_QS (STG: q, dO, lse, D staged; otherwise read from device memory):
+//   dV += P dO, dK += dS q. Accumulators dk, dv in registers or (ACCTG) threadgroup memory. kv_only: also writes the context
+//   rows' dq columns (0).
+// RENORM (bwd_attn.renorm, as bwd_attn): P = exp(s - lse) / Z, Z = sum over the keys the query sees, accumulated by PHA and
+// written to dbuf (rows x H after D) for PHB. dbuf = [2, rows, H]: D, then 1 / Z (rows = B * (C + K), kv_only B * K).
+// DSUMP (bwd_attn.dsum = p, as bwd_attn): PHA first streams the keys once for Z and D = sum_j P_j (dO . v_j), then again
+// for dQ; D (consistent with this P) goes to dbuf. dsum = o: D = dO . O.
+// Long sums are two-level as in bwd_attn (partials of @P@_SB terms; bwd_attn.sum_block).
+// No atomics; fixed loop orders. Mutations: MUT_BWD_NO_D, MUT_NO_CAND_Q (PHB), MUT_NO_SELF_DK (PHA).
+kernel void @K@(
+    device const float* qkv [[buffer(@B@)]],
+    device const float* lse [[buffer(@B@)]],
+//@if PHA
+    device const float* o [[buffer(@B@)]],
+//@endif
+    device const float* dout [[buffer(@B@)]],
+    device float* dbuf [[buffer(@B@)]],
+    device float* dqkv [[buffer(@B@)]],
+    constant long* rp [[buffer(@B@)]],
+    uint2 tgp [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]])
+{
+  const long B = rp[NNX_RP_B], C = rp[NNX_RP_C], K = rp[NNX_RP_K];
+  const bool kvo = rp[NNX_RP_KV] != 0;
+  const long n = C + K;
+  const uint lane = tid % @P@_LANES;
+  const uint u1 = tid / @P@_LANES;
+  const uint hd = u1 % @P@_HS;
+  const uint li = u1 / @P@_HS;
+  const uint head = tgp.y * @P@_HS + hd;
+//@if PHA
+//@if STG
+  threadgroup float kv[@P@_NKV];
+//@endif
+//@if ACCTG
+  threadgroup float acct[@P@_QB * @P@_HS * NNX_DH];
+//@endif
+  const long nq = kvo ? K : n;
+  const long nqb = (nq + @P@_QB - 1) / @P@_QB;
+  const long b = long(tgp.x) / nqb;
+  const long qb = long(tgp.x) - b * nqb;
+  const long r = (kvo ? C : 0) + qb * @P@_QB + li;
+  const bool active = b < B && r < n && head < NNX_H;
+  const bool cand = r >= C;
+  const long row = cand ? B * C + b * K + (r - C) : b * C + r;
+  const long orow = kvo ? b * K + (r - C) : row;
+  device float* dq_out = dqkv + row * NNX_NQKV + head * NNX_DH;
+
+  float q[@P@_DHL], g[@P@_DHL];
+//@if ACCTG
+  threadgroup float* accp = acct + (li * @P@_HS + hd) * NNX_DH;
+//@else
+  float acc[@P@_DHL];
+//@endif
+  float lv = 0.0f, dv0 = 0.0f, zs = 0.0f, rz = 1.0f;
+  const long nrows = kvo ? B * K : B * n;
+  {
+    float dsum = 0.0f;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      const bool in = active && e < NNX_DH;
+      q[i] = in ? qkv[row * NNX_NQKV + head * NNX_DH + e] : 0.0f;
+      g[i] = in ? dout[orow * NNX_E + head * NNX_DH + e] : 0.0f;
+      const float oe = in ? o[orow * NNX_E + head * NNX_DH + e] : 0.0f;
+      dsum += g[i] * oe;
+//@if ACCTG
+      if (e < NNX_DH) { accp[e] = 0.0f; }
+//@else
+      acc[i] = 0.0f;
+//@endif
+    }
+    for (uint off = @P@_LANES / 2; off > 0; off /= 2) { dsum += simd_shuffle_xor(dsum, ushort(off)); }
+    dv0 = dsum;
+    if (active) { lv = lse[orow * NNX_H + head]; }
+  }
+//@if DSUMP
+  {
+    // ---- first pass over the keys: Z and sum_j e_j (dO . v_j)
+    float dc = 0.0f, zb = 0.0f, dcb = 0.0f;
+    uint cnt = 0;
+    for (long k0 = 0; k0 < C; k0 += @P@_KB) {
+      const uint kn = uint(min(long(@P@_KB), C - k0));
+//@if STG
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      for (uint e = tid; e < @P@_KB * @P@_HS * NNX_DH; e += @P@_NTHR) {
+        const uint dd = e % NNX_DH;
+        const uint t1 = e / NNX_DH;
+        const uint h2 = t1 % @P@_HS;
+        const uint t = t1 / @P@_HS;
+        const uint hg = tgp.y * @P@_HS + h2;
+        float kk = 0.0f, vv = 0.0f;
+        if (b < B && t < kn && hg < NNX_H) {
+          const long base = (b * C + k0 + t) * NNX_NQKV + NNX_E + hg * NNX_DH + dd;
+          kk = qkv[base];
+          vv = qkv[base + NNX_E];
+        }
+        kv[e] = kk;
+        kv[e + @P@_KB * @P@_HS * NNX_DH] = vv;
+      }
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+//@endif
+      if (active) {
+        for (uint t = 0; t < kn; ++t) {
+//@if STG
+          threadgroup const float* kj = kv + (t * @P@_HS + hd) * NNX_DH;
+          threadgroup const float* vj = kj + @P@_KB * @P@_HS * NNX_DH;
+//@else
+          device const float* kj = qkv + (b * C + k0 + t) * NNX_NQKV + NNX_E + head * NNX_DH;
+          device const float* vj = kj + NNX_E;
+//@endif
+          float sd = 0.0f, pd = 0.0f;
+          for (uint i = 0; i < @P@_DHL; ++i) {
+            const uint e = i * @P@_LANES + lane;
+            if (e < NNX_DH) { sd += q[i] * kj[e]; pd += g[i] * vj[e]; }
+          }
+          for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+            sd += simd_shuffle_xor(sd, ushort(off));
+            pd += simd_shuffle_xor(pd, ushort(off));
+          }
+          const float p = precise::exp(sd * NNX_SCALE - lv);
+          zb += p;
+          dcb += p * pd;
+          if (++cnt == @P@_SB) { zs += zb; dc += dcb; zb = 0.0f; dcb = 0.0f; cnt = 0; }
+        }
+      }
+    }
+    if (active && cand) {
+      device const float* ks = qkv + row * NNX_NQKV + NNX_E + head * NNX_DH;
+      device const float* vs = ks + NNX_E;
+      float sd = 0.0f, pd = 0.0f;
+      for (uint i = 0; i < @P@_DHL; ++i) {
+        const uint e = i * @P@_LANES + lane;
+        if (e < NNX_DH) { sd += q[i] * ks[e]; pd += g[i] * vs[e]; }
+      }
+      for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+        sd += simd_shuffle_xor(sd, ushort(off));
+        pd += simd_shuffle_xor(pd, ushort(off));
+      }
+      const float p = precise::exp(sd * NNX_SCALE - lv);
+      zb += p;
+      dcb += p * pd;
+    }
+    zs += zb;
+    dc += dcb;
+//@if RENORM
+    dv0 = dc * (1.0f / zs);
+//@else
+    dv0 = dc;
+//@endif
+    zs = 0.0f;
+  }
+//@endif
+
+  float accb[@P@_DHL];
+  for (uint i = 0; i < @P@_DHL; ++i) { accb[i] = 0.0f; }
+  float zb = 0.0f;
+  uint cnt = 0;
+  for (long k0 = 0; k0 < C; k0 += @P@_KB) {
+    const uint kn = uint(min(long(@P@_KB), C - k0));
+//@if STG
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    for (uint e = tid; e < @P@_KB * @P@_HS * NNX_DH; e += @P@_NTHR) {
+      const uint dd = e % NNX_DH;
+      const uint t1 = e / NNX_DH;
+      const uint h2 = t1 % @P@_HS;
+      const uint t = t1 / @P@_HS;
+      const uint hg = tgp.y * @P@_HS + h2;
+      float kk = 0.0f, vv = 0.0f;
+      if (b < B && t < kn && hg < NNX_H) {
+        const long base = (b * C + k0 + t) * NNX_NQKV + NNX_E + hg * NNX_DH + dd;
+        kk = qkv[base];
+        vv = qkv[base + NNX_E];
+      }
+      kv[e] = kk;
+      kv[e + @P@_KB * @P@_HS * NNX_DH] = vv;
+    }
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+//@endif
+    if (active) {
+      for (uint t = 0; t < kn; ++t) {
+//@if STG
+        threadgroup const float* kj = kv + (t * @P@_HS + hd) * NNX_DH;
+        threadgroup const float* vj = kj + @P@_KB * @P@_HS * NNX_DH;
+//@else
+        device const float* kj = qkv + (b * C + k0 + t) * NNX_NQKV + NNX_E + head * NNX_DH;
+        device const float* vj = kj + NNX_E;
+//@endif
+        float sd = 0.0f, pd = 0.0f;
+        for (uint i = 0; i < @P@_DHL; ++i) {
+          const uint e = i * @P@_LANES + lane;
+          if (e < NNX_DH) { sd += q[i] * kj[e]; pd += g[i] * vj[e]; }
+        }
+        for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+          sd += simd_shuffle_xor(sd, ushort(off));
+          pd += simd_shuffle_xor(pd, ushort(off));
+        }
+        const float p = precise::exp(sd * NNX_SCALE - lv);
+//@if MUT_BWD_NO_D
+        const float ds = p * pd;
+//@else
+        const float ds = p * (pd - dv0);
+//@endif
+        zb += p;
+        for (uint i = 0; i < @P@_DHL; ++i) {
+          const uint e = i * @P@_LANES + lane;
+          if (e < NNX_DH) { accb[i] += ds * kj[e]; }
+        }
+        if (++cnt == @P@_SB) {
+          zs += zb;
+          zb = 0.0f;
+          for (uint i = 0; i < @P@_DHL; ++i) {
+            const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+            if (e < NNX_DH) { accp[e] += accb[i]; }
+//@else
+            acc[i] += accb[i];
+//@endif
+            accb[i] = 0.0f;
+          }
+          cnt = 0;
+        }
+      }
+    }
+  }
+  zs += zb;
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+    if (active && e < NNX_DH) { accp[e] += accb[i]; }
+//@else
+    acc[i] += accb[i];
+//@endif
+  }
+  if (!active) { return; }
+  float p_s = 0.0f, ds_s = 0.0f;
+  if (cand) {
+    device const float* ks = qkv + row * NNX_NQKV + NNX_E + head * NNX_DH;
+    device const float* vs = ks + NNX_E;
+    float sd = 0.0f, pd = 0.0f;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) { sd += q[i] * ks[e]; pd += g[i] * vs[e]; }
+    }
+    for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+      sd += simd_shuffle_xor(sd, ushort(off));
+      pd += simd_shuffle_xor(pd, ushort(off));
+    }
+    p_s = precise::exp(sd * NNX_SCALE - lv);
+//@if MUT_BWD_NO_D
+    ds_s = p_s * pd;
+//@else
+    ds_s = p_s * (pd - dv0);
+//@endif
+    zs += p_s;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) {
+//@if ACCTG
+        accp[e] += ds_s * ks[e];
+//@else
+        acc[i] += ds_s * ks[e];
+//@endif
+      }
+    }
+  }
+//@if RENORM
+  rz = 1.0f / zs;
+//@endif
+  if (lane == 0) {
+    dbuf[orow * NNX_H + head] = dv0;
+    dbuf[(nrows + orow) * NNX_H + head] = rz;
+  }
+  if (cand) {
+    const float pn = p_s * rz, dsn = ds_s * rz;
+    for (uint i = 0; i < @P@_DHL; ++i) {
+      const uint e = i * @P@_LANES + lane;
+      if (e < NNX_DH) {
+//@if MUT_NO_SELF_DK
+        dq_out[NNX_E + e] = 0.0f;
+//@else
+        dq_out[NNX_E + e] = NNX_SCALE * (dsn * q[i]);
+//@endif
+        dq_out[NNX_E + NNX_E + e] = pn * g[i];
+      }
+    }
+  }
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+    if (e < NNX_DH) { dq_out[e] = NNX_SCALE * (accp[e] * rz); }
+//@else
+    if (e < NNX_DH) { dq_out[e] = NNX_SCALE * (acc[i] * rz); }
+//@endif
+  }
+//@else
+//@if STG
+  threadgroup float qst[@P@_NQS];
+//@endif
+//@if ACCTG
+  threadgroup float acct[@P@_KG * @P@_HS * NNX_DH * 2];
+//@endif
+  const long nkb = (C + @P@_KG - 1) / @P@_KG;
+  const long b = long(tgp.x) / nkb;
+  const long kb = long(tgp.x) - b * nkb;
+  const long j = kb * @P@_KG + li;
+  const bool active = b < B && j < C && head < NNX_H;
+  const long krow = b * C + j;
+  device float* dk_out = dqkv + krow * NNX_NQKV + head * NNX_DH;
+
+  float kr[@P@_DHL], vr[@P@_DHL];
+//@if ACCTG
+  threadgroup float* dkp = acct + (li * @P@_HS + hd) * NNX_DH;
+  threadgroup float* dvp = dkp + @P@_KG * @P@_HS * NNX_DH;
+//@else
+  float dk[@P@_DHL], dvv[@P@_DHL];
+//@endif
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+    const bool in = active && e < NNX_DH;
+    kr[i] = in ? qkv[krow * NNX_NQKV + NNX_E + head * NNX_DH + e] : 0.0f;
+    vr[i] = in ? qkv[krow * NNX_NQKV + NNX_E + NNX_E + head * NNX_DH + e] : 0.0f;
+//@if ACCTG
+    if (e < NNX_DH) { dkp[e] = 0.0f; dvp[e] = 0.0f; }
+//@else
+    dk[i] = 0.0f;
+    dvv[i] = 0.0f;
+//@endif
+  }
+  const long i0 = kvo ? C : 0;
+  const long nrows = kvo ? B * K : B * n;
+  float dkb[@P@_DHL], dvb[@P@_DHL];
+  for (uint i = 0; i < @P@_DHL; ++i) { dkb[i] = 0.0f; dvb[i] = 0.0f; }
+  uint cntb = 0;
+//@if MUT_NO_CAND_Q
+  const long iend = C;
+//@else
+  const long iend = n;
+//@endif
+  for (long q0 = i0; q0 < iend; q0 += @P@_QS) {
+    const uint qn = uint(min(long(@P@_QS), iend - q0));
+//@if STG
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+    for (uint e = tid; e < @P@_QS * @P@_HS * NNX_DH; e += @P@_NTHR) {
+      const uint dd = e % NNX_DH;
+      const uint t1 = e / NNX_DH;
+      const uint h2 = t1 % @P@_HS;
+      const uint t = t1 / @P@_HS;
+      const uint hg = tgp.y * @P@_HS + h2;
+      float qq = 0.0f, gg = 0.0f;
+      if (b < B && t < qn && hg < NNX_H) {
+        const long qi = q0 + t;
+        const long qrow = qi >= C ? B * C + b * K + (qi - C) : b * C + qi;
+        const long grow = kvo ? b * K + (qi - C) : qrow;
+        qq = qkv[qrow * NNX_NQKV + hg * NNX_DH + dd];
+        gg = dout[grow * NNX_E + hg * NNX_DH + dd];
+      }
+      qst[e] = qq;
+      qst[e + @P@_QS * @P@_HS * NNX_DH] = gg;
+    }
+    for (uint e = tid; e < @P@_QS * @P@_HS; e += @P@_NTHR) {
+      const uint h2 = e % @P@_HS;
+      const uint t = e / @P@_HS;
+      const uint hg = tgp.y * @P@_HS + h2;
+      float ll = 0.0f, dd2 = 0.0f, rr = 0.0f;
+      if (b < B && t < qn && hg < NNX_H) {
+        const long qi = q0 + t;
+        const long qrow = qi >= C ? B * C + b * K + (qi - C) : b * C + qi;
+        const long grow = kvo ? b * K + (qi - C) : qrow;
+        ll = lse[grow * NNX_H + hg];
+        dd2 = dbuf[grow * NNX_H + hg];
+        rr = dbuf[(nrows + grow) * NNX_H + hg];
+      }
+      qst[e + @P@_QS * @P@_HS * NNX_DH * 2] = ll;
+      qst[e + @P@_QS * @P@_HS * NNX_DH * 2 + @P@_QS * @P@_HS] = dd2;
+//@if RENORM
+      qst[e + @P@_QS * @P@_HS * NNX_DH * 2 + @P@_QS * @P@_HS * 2] = rr;
+//@endif
+    }
+    threadgroup_barrier(mem_flags::mem_threadgroup);
+//@endif
+    if (active) {
+      for (uint t = 0; t < qn; ++t) {
+//@if STG
+        threadgroup const float* qq = qst + (t * @P@_HS + hd) * NNX_DH;
+        threadgroup const float* gg = qq + @P@_QS * @P@_HS * NNX_DH;
+        const float lq = qst[@P@_QS * @P@_HS * NNX_DH * 2 + t * @P@_HS + hd];
+        const float dq0 = qst[@P@_QS * @P@_HS * NNX_DH * 2 + @P@_QS * @P@_HS + t * @P@_HS + hd];
+//@if RENORM
+        const float rq = qst[@P@_QS * @P@_HS * NNX_DH * 2 + @P@_QS * @P@_HS * 2 + t * @P@_HS + hd];
+//@else
+        const float rq = 1.0f;
+//@endif
+//@else
+        const long qi = q0 + t;
+        const long qrow = qi >= C ? B * C + b * K + (qi - C) : b * C + qi;
+        const long grow = kvo ? b * K + (qi - C) : qrow;
+        device const float* qq = qkv + qrow * NNX_NQKV + head * NNX_DH;
+        device const float* gg = dout + grow * NNX_E + head * NNX_DH;
+        const float lq = lse[grow * NNX_H + head];
+        const float dq0 = dbuf[grow * NNX_H + head];
+        const float rq = dbuf[(nrows + grow) * NNX_H + head];
+//@endif
+        float sd = 0.0f, pd = 0.0f;
+        for (uint i = 0; i < @P@_DHL; ++i) {
+          const uint e = i * @P@_LANES + lane;
+          if (e < NNX_DH) { sd += qq[e] * kr[i]; pd += gg[e] * vr[i]; }
+        }
+        for (uint off = @P@_LANES / 2; off > 0; off /= 2) {
+          sd += simd_shuffle_xor(sd, ushort(off));
+          pd += simd_shuffle_xor(pd, ushort(off));
+        }
+        const float p = precise::exp(sd * NNX_SCALE - lq) * rq;
+//@if MUT_BWD_NO_D
+        const float dsv = p * pd;
+//@else
+        const float dsv = p * (pd - dq0);
+//@endif
+        for (uint i = 0; i < @P@_DHL; ++i) {
+          const uint e = i * @P@_LANES + lane;
+          if (e < NNX_DH) {
+            dvb[i] += p * gg[e];
+            dkb[i] += dsv * qq[e];
+          }
+        }
+        if (++cntb == @P@_SB) {
+          for (uint i = 0; i < @P@_DHL; ++i) {
+            const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+            if (e < NNX_DH) { dkp[e] += dkb[i]; dvp[e] += dvb[i]; }
+//@else
+            dk[i] += dkb[i];
+            dvv[i] += dvb[i];
+//@endif
+            dkb[i] = 0.0f;
+            dvb[i] = 0.0f;
+          }
+          cntb = 0;
+        }
+      }
+    }
+  }
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+//@if ACCTG
+    if (active && e < NNX_DH) { dkp[e] += dkb[i]; dvp[e] += dvb[i]; }
+//@else
+    dk[i] += dkb[i];
+    dvv[i] += dvb[i];
+//@endif
+  }
+  if (!active) { return; }
+  for (uint i = 0; i < @P@_DHL; ++i) {
+    const uint e = i * @P@_LANES + lane;
+    if (e < NNX_DH) {
+//@if ACCTG
+      dk_out[NNX_E + e] = NNX_SCALE * dkp[e];
+      dk_out[NNX_E + NNX_E + e] = dvp[e];
+//@else
+      dk_out[NNX_E + e] = NNX_SCALE * dk[i];
+      dk_out[NNX_E + NNX_E + e] = dvv[i];
+//@endif
+      if (kvo) { dk_out[e] = 0.0f; }
+    }
+  }
+//@endif
+}

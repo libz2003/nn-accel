@@ -1,0 +1,445 @@
+{
+ "version": "1.7.0",
+ "a": {
+  "pairs": 1000190,
+  "ratglu": {
+   "forms": [
+    "1/3",
+    "2/5"
+   ],
+   "compiledCalls": 0,
+   "bootCheck": [
+    "['rt_gate']",
+    "3"
+   ],
+   "1/3": {
+    "qswiglu": 808845,
+    "rswiglu": 807263
+   },
+   "2/5": {
+    "qswiglu": 808295,
+    "rswiglu": 0
+   }
+  },
+  "ratglu02": {
+   "forms": [
+    "0/2",
+    "1/3",
+    "2/5"
+   ],
+   "compiledCalls": 0,
+   "bootCheck": [
+    "['rq_gate']",
+    "3"
+   ],
+   "0/2": {
+    "qswiglu": 0,
+    "rswiglu": 808295
+   },
+   "1/3": {
+    "qswiglu": 808845,
+    "rswiglu": 807263
+   },
+   "2/5": {
+    "qswiglu": 808295,
+    "rswiglu": 0
+   }
+  },
+  "a02": {
+   "training": 1.7064976694215805,
+   "trainingHex": "3ffb4dd0800ddac2",
+   "tfmHex": "3ffb4dd0800ddac2"
+  },
+  "gateSeedsStatic": {
+   "same": {
+    "_load_02": true,
+    "_load_25": true,
+    "_load_13": true,
+    "_make_s": true,
+    "_make_gate": true,
+    "export_spec": true,
+    "check_spec": true,
+    "TASK_02_A": true,
+    "TASK_02_A_HEX": true,
+    "TMAX": true,
+    "FORMS": true,
+    "OP_ORDER_02": true,
+    "OP_ORDER": true,
+    "S_EAGER": true,
+    "GATE_EAGER": true
+   },
+   "pass": true
+  },
+  "pass": true
+ },
+ "b": {
+  "exports": {
+   "rt02": {
+    "ok": true,
+    "reason": null,
+    "ffnKind": "qswiglu",
+    "hidden": 85,
+    "params": 137852,
+    "modelId": "bea9e2a9e766adffda63c70eee1f250e1841524e42cea5edfbff670bef0bee3d",
+    "sha256": "da0bf1fa3034467fe9b425d7db93767d95980f7cdd784b3be92f0efb545a1277",
+    "rat": {
+     "form": "0/2",
+     "nHex": [
+      "0x1.0000000000000p+0"
+     ],
+     "dHex": [
+      "0x1.0000000000000p+1",
+      "0x0.0p+0",
+      "0x1.b4dd0800ddac2p+0"
+     ],
+     "tmax": 1000000.0
+    }
+   },
+   "rt25": {
+    "ok": true,
+    "reason": null,
+    "ffnKind": "rswiglu",
+    "hidden": 85,
+    "params": 137852,
+    "modelId": "523c7e4587eec1e20a1908bbf40d729fb1251d8c7c37b42ca266f638cf83e93d",
+    "sha256": "0d3bb1b352cfd8c7812a27f6a9d74855762839592c1504b0036d613b450d4a90",
+    "rat": {
+     "form": "2/5",
+     "nHex": [
+      "0x1.0000000000000p+0",
+      "-0x1.47f1ede3bd217p-3",
+      "0x1.96ea31d8d831ep-8"
+     ],
+     "dHex": [
+      "0x1.0000000000000p+1",
+      "0x1.61507b57965aep-1",
+      "0x1.3fe9027e534a2p-2",
+      "0x1.27461670e749ep-3",
+      "-0x1.3aed4ec8ee0f6p-7",
+      "0x1.2003460bda4e7p-7"
+     ],
+     "tmax": 1000000.0
+    }
+   },
+   "rt13": {
+    "ok": false,
+    "reason": "rat form '1/3' (RT13: N = 1 + n1 t, D of degree 3): tfm has no FFN kind with this gate (only 0/2 -> qswiglu, 2/5 -> rswiglu)"
+   }
+  },
+  "checkpoints": {
+   "rt02": {
+    "ok": true,
+    "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+    "sameBinary": true,
+    "sameModelId": true,
+    "reason": null
+   },
+   "rt25": {
+    "ok": true,
+    "gateCheck": "results.json act 'ratglu25' = the export's gate; log.txt TFM_ACT 'ratglu25' = the export's gate",
+    "sameBinary": true,
+    "sameModelId": true,
+    "reason": null
+   },
+   "compiledPrefix": {
+    "ok": true,
+    "gateCheck": "no results.json config.act and no log.txt TFM_ACT next to the checkpoint: gate taken from the export, not cross-checked",
+    "sameBinary": true,
+    "sameModelId": true,
+    "reason": null
+   }
+  },
+  "refusedCheckpoints": {
+   "rt02 checkpoint + SG-play export": {
+    "refused": true,
+    "reason": "the checkpoint was trained with act 'ratglu02' (results.json) but the structure export's gate is 'swiglu' (type 'tfm-exp-swiglu'): use an export of the same run"
+   },
+   "SG-play checkpoint + rt02 export": {
+    "refused": true,
+    "reason": "the checkpoint was trained with act 'swiglu' (results.json) but the structure export's gate is 'ratglu02' (type 'tfm-exp-ratglu'): use an export of the same run"
+   },
+   "rt25 checkpoint + rt02 export": {
+    "refused": true,
+    "reason": "the checkpoint was trained with act 'ratglu25' (results.json) but the structure export's gate is 'ratglu02' (type 'tfm-exp-ratglu'): use an export of the same run"
+   },
+   "rt02 checkpoint + rt25 export": {
+    "refused": true,
+    "reason": "the checkpoint was trained with act 'ratglu02' (results.json) but the structure export's gate is 'ratglu25' (type 'tfm-exp-ratglu'): use an export of the same run"
+   },
+   "rt13 checkpoint + its export": {
+    "refused": true,
+    "reason": "rat form '1/3' (RT13: N = 1 + n1 t, D of degree 3): tfm has no FFN kind with this gate (only 0/2 -> qswiglu, 2/5 -> rswiglu)"
+   }
+  },
+  "mutants": {
+   "form 2/5 with the 0/2 coefficients": {
+    "refused": true,
+    "reason": "rat 2/5: n [1.0], d [2.0, 0.0, 1.7064976694215805] differ from the rswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "form 1/3 with the 0/2 coefficients": {
+    "refused": true,
+    "reason": "rat form '1/3' (RT13: N = 1 + n1 t, D of degree 3): tfm has no FFN kind with this gate (only 0/2 -> qswiglu, 2/5 -> rswiglu)"
+   },
+   "form 0/3": {
+    "refused": true,
+    "reason": "rat form '0/3': only 0/2 (-> qswiglu) and 2/5 (-> rswiglu) convert"
+   },
+   "form is a list": {
+    "refused": true,
+    "reason": "rat.form ['0/2']: expected a string"
+   },
+   "a + 1 ulp": {
+    "refused": true,
+    "reason": "rat 0/2: n [1.0], d [2.0, 0.0, 1.7064976694215808] differ from the qswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "a - 1 ulp": {
+    "refused": true,
+    "reason": "rat 0/2: n [1.0], d [2.0, 0.0, 1.7064976694215803] differ from the qswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "a rounded to float32": {
+    "refused": true,
+    "reason": "rat 0/2: n [1.0], d [2.0, 0.0, 1.7064976692199707] differ from the qswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "n = [1, 0]": {
+    "refused": true,
+    "reason": "rat 0/2: n [1.0, 0.0], d [2.0, 0.0, 1.7064976694215805] differ from the qswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "d with a cubic term 0": {
+    "refused": true,
+    "reason": "rat 0/2: n [1.0], d [2.0, 0.0, 1.7064976694215805, 0.0] differ from the qswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "d[1] = -0.0": {
+    "refused": true,
+    "reason": "rat 0/2: n [1.0], d [2.0, -0.0, 1.7064976694215805] differ from the qswiglu definition (DESIGN.md \u00a72.7) in some bit"
+   },
+   "dHex says a + 1 ulp": {
+    "refused": true,
+    "reason": "rat 0/2: nHex / dHex ['0x1.0000000000000p+0'] / ['0x1.0000000000000p+1', '0x0.0p+0', '0x1.b4dd0800ddac3p+0'] differ from the qswiglu definition"
+   },
+   "nHex not hex": {
+    "refused": true,
+    "reason": "rat.nHex ['one']: expected a list of hex floats"
+   },
+   "tmax 1e5": {
+    "refused": true,
+    "reason": "rat.tmax 100000.0 (the qswiglu guard is 1e6)"
+   },
+   "0/2 with the Horner op order": {
+    "refused": true,
+    "reason": "rat 0/2: opOrder differs from the order the qswiglu bit-identity was checked for: ['t = where(x < 0, -x, x) + 0.0; t = min(t, 1e6)', 'N = t*n_k + n_(k-1); N = N"
+   },
+   "op order step changed": {
+    "refused": true,
+    "reason": "rat 0/2: opOrder differs from the order the qswiglu bit-identity was checked for: ['t = where(x < 0, -x, x) + 0.0; t = min(t, 1e6)', 'N = 1 (form 0/2: no numera"
+   },
+   "extra rat key": {
+    "refused": true,
+    "reason": "rat keys ['d', 'dHex', 'extra', 'form', 'n', 'nHex', 'opOrder', 'source', 'tmax'] (expected ['d', 'dHex', 'form', 'n', 'nHex', 'opOrder', 'source', 'tmax'])"
+   },
+   "rat without source": {
+    "refused": true,
+    "reason": "rat keys ['d', 'dHex', 'form', 'n', 'nHex', 'opOrder', 'tmax'] (expected ['d', 'dHex', 'form', 'n', 'nHex', 'opOrder', 'source', 'tmax'])"
+   },
+   "act swiglu": {
+    "refused": true,
+    "reason": "type 'tfm-exp-ratglu' with act 'swiglu' (expected 'ratglu')"
+   },
+   "no rat": {
+    "refused": true,
+    "reason": "type 'tfm-exp-ratglu' without a rat object (form and coefficients)"
+   },
+   "rat is a string": {
+    "refused": true,
+    "reason": "rat: str, expected an object"
+   },
+   "no optC (bid3 shape)": {
+    "refused": true,
+    "reason": "tfm-exp-ratglu without optC (the bid3 kv shape): no such export exists, not converted"
+   },
+   "2/5 with d1 + 1 ulp": {
+    "refused": true,
+    "reason": "rat 2/5: n [1.0, -0.16012941218618046, 0.006209027452172914], d [2.0, 0.6900671524446603, 0.31241229911831614, 0.14417665035299349, -0.009610808819943344, 0.008"
+   },
+   "2/5 with the 0/2 op order": {
+    "refused": true,
+    "reason": "rat 2/5: opOrder differs from the order the rswiglu bit-identity was checked for: ['t = where(x < 0, -x, x) + 0.0; t = min(t, 1e6)', 'N = 1 (form 0/2: no numera"
+   },
+   "swiglu type with a rat key": {
+    "refused": true,
+    "reason": "tfm-exp-swiglu net with keys v1 does not convert: ['rat']"
+   },
+   "n = [10**400] (outside the double range)": {
+    "refused": true,
+    "reason": "rat.n: a number outside the double range"
+   },
+   "tmax = 10**400": {
+    "refused": true,
+    "reason": "rat.tmax 1000000000000000000000000000000000000000 (the qswiglu guard is 1e6)"
+   }
+  },
+  "gateSeeds": {
+   "dryrun": {
+    "exportOk": true,
+    "ffnKind": "qswiglu",
+    "checkpointOk": true,
+    "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+    "sameBinary": true,
+    "sameModelId": true
+   },
+   "live": {
+    "RQ-s1/init.pt": {
+     "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s1.json",
+     "ok": true,
+     "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+     "reason": null
+    },
+    "RQ-s1/tfm-best.pt": {
+     "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s1.json",
+     "ok": true,
+     "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+     "reason": null
+    },
+    "RQ-s2/init.pt": {
+     "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s2.json",
+     "ok": true,
+     "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+     "reason": null
+    },
+    "RQ-s2/tfm-best.pt": {
+     "structure": "runs/v5-tfm-full/gate-seeds/nets/tfm-optB-RQ-s2.json",
+     "ok": true,
+     "gateCheck": "results.json act 'ratglu02' = the export's gate; log.txt TFM_ACT 'ratglu02' = the export's gate",
+     "reason": null
+    }
+   }
+  },
+  "logChecks": {
+   "swiglu": {
+    "ok": false,
+    "expected": false,
+    "gateCheck": null,
+    "reason": "the checkpoint was trained with act 'swiglu' (log.txt) but the structure export's gate is 'ratglu02' (type 'tfm-exp-ratglu'): use an export of the same run",
+    "metaGateCheck": null,
+    "sameBinary": false
+   },
+   "ratglu02": {
+    "ok": true,
+    "expected": true,
+    "gateCheck": "log.txt TFM_ACT 'ratglu02' = the export's gate",
+    "reason": null,
+    "metaGateCheck": "log.txt TFM_ACT 'ratglu02' = the export's gate",
+    "sameBinary": true
+   },
+   "two acts": {
+    "ok": false,
+    "expected": false,
+    "gateCheck": null,
+    "reason": "log.txt next to the checkpoint names several acts ['ratglu02', 'swiglu'] on its first line",
+    "metaGateCheck": null,
+    "sameBinary": false
+   },
+   "no act": {
+    "ok": true,
+    "expected": true,
+    "gateCheck": "no results.json config.act and no log.txt TFM_ACT next to the checkpoint: gate taken from the export, not cross-checked",
+    "reason": null,
+    "metaGateCheck": "no results.json config.act and no log.txt TFM_ACT next to the checkpoint: gate taken from the export, not cross-checked",
+    "sameBinary": true
+   }
+  },
+  "pass": true
+ },
+ "c": {
+  "original": {
+   "rt02": {
+    "tree": "ratglu02",
+    "forms": [
+     "0/2",
+     "1/3",
+     "2/5"
+    ],
+    "a02": 1.7064976694215805,
+    "rows": 1116,
+    "nout": 126,
+    "kind": "optC",
+    "act": "ratglu02",
+    "calls": {
+     "compiled": 0,
+     "eager": 3
+    },
+    "bootCheck": [
+     "['rq_act', 'rq_gate', 'tfm_model', 'tfm_kv_model', 'tfm_kv2_model', 'optA_model', 'optB_model', 'optC_model']",
+     "9"
+    ]
+   },
+   "rt25": {
+    "tree": "ratglu",
+    "forms": [
+     "1/3",
+     "2/5"
+    ],
+    "a02": null,
+    "rows": 1116,
+    "nout": 126,
+    "kind": "optC",
+    "act": "ratglu25",
+    "calls": {
+     "compiled": 0,
+     "eager": 3
+    },
+    "bootCheck": [
+     "['rt_act', 'rt_gate', 'tfm_model', 'tfm_kv_model', 'tfm_kv2_model', 'optA_model', 'optB_model', 'optC_model']",
+     "9"
+    ]
+   }
+  },
+  "rt02": {
+   "ffnKind": "qswiglu",
+   "decisions": 400,
+   "rows": 1116,
+   "outputs": 140616,
+   "jsVsTorchEmu": 0.0,
+   "jsVsTorchEmuNotBitIdentical": 0,
+   "jsVsOriginalF64": 8.456392372738384e-07,
+   "torchEmuVsOriginalF64": 8.456392372738384e-07
+  },
+  "rt25": {
+   "ffnKind": "rswiglu",
+   "decisions": 400,
+   "rows": 1116,
+   "outputs": 140616,
+   "jsVsTorchEmu": 0.0,
+   "jsVsTorchEmuNotBitIdentical": 0,
+   "jsVsOriginalF64": 1.239953426679712e-06,
+   "torchEmuVsOriginalF64": 1.239953426679712e-06
+  },
+  "rt02x": {
+   "ffnKind": "rswiglu",
+   "decisions": 400,
+   "rows": 1116,
+   "outputs": 140616,
+   "jsVsTorchEmu": 0.0,
+   "jsVsTorchEmuNotBitIdentical": 0,
+   "jsVsOriginalF64": 0.24953031905925527,
+   "torchEmuVsOriginalF64": 0.24953031905925527,
+   "caught": true
+  },
+  "rt25x": {
+   "ffnKind": "qswiglu",
+   "decisions": 400,
+   "rows": 1116,
+   "outputs": 140616,
+   "jsVsTorchEmu": 0.0,
+   "jsVsTorchEmuNotBitIdentical": 0,
+   "jsVsOriginalF64": 0.20966407205371881,
+   "torchEmuVsOriginalF64": 0.20966407205371881,
+   "caught": true
+  },
+  "pass": true
+ },
+ "runsUntouched": {
+  "dirs": 16,
+  "changed": []
+ },
+ "pass": true
+}

@@ -1,0 +1,75 @@
+{
+ "shape_u": [
+  1024,
+  23,
+  170
+ ],
+ "dtype": "float32",
+ "rounds": 8,
+ "iters_per_round": 15,
+ "ms_per_fwd_bwd": {
+  "silu_eager (F.silu(a)*b)": {
+   "median": 0.804,
+   "min": 0.747,
+   "max": 1.151,
+   "vs_silu_eager": 1.0
+  },
+  "rswiglu_metal": {
+   "median": 0.457,
+   "min": 0.405,
+   "max": 0.497,
+   "vs_silu_eager": 0.568
+  },
+  "rswiglu_eager": {
+   "median": 4.828,
+   "min": 4.766,
+   "max": 4.919,
+   "vs_silu_eager": 6.007
+  },
+  "rswiglu_naive": {
+   "median": 4.809,
+   "min": 4.687,
+   "max": 4.953,
+   "vs_silu_eager": 5.983
+  },
+  "rswiglu_naive_gate_compiled": {
+   "median": 0.731,
+   "min": 0.629,
+   "max": 0.789,
+   "vs_silu_eager": 0.909
+  },
+  "silu_gate_compiled": {
+   "median": 0.481,
+   "min": 0.346,
+   "max": 0.527,
+   "vs_silu_eager": 0.598
+  },
+  "rswiglu_naive_abs_t_gate_compiled (old naive: t = abs(x), grad 1 at 0)": {
+   "median": 0.472,
+   "min": 0.41,
+   "max": 0.529,
+   "vs_silu_eager": 0.588
+  },
+  "rswiglu_eager_fn_gate_compiled": {
+   "median": 0.487,
+   "min": 0.377,
+   "max": 0.541,
+   "vs_silu_eager": 0.606
+  },
+  "rswiglu_metal_bf16": {
+   "median": 0.26,
+   "min": 0.158,
+   "max": 0.31,
+   "vs_silu_eager": 0.324
+  },
+  "silu_eager_bf16": {
+   "median": 0.676,
+   "min": 0.651,
+   "max": 0.74,
+   "vs_silu_eager": 0.841
+  }
+ },
+ "wall_seconds": 2.8,
+ "torch": "2.13.0",
+ "note": "MPS shared with running trainings during the measurement; informative only"
+}

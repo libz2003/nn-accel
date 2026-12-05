@@ -1,0 +1,98 @@
+// row_stats (tiled path, DESIGN-metal.md §3.4): per row of x [N, @P@_K], mean and r = rsqrt(var + eps), one simdgroup per row.
+// mean = (sum of x) / K as in the fast path's LN. M2: each lane keeps (count, mean, M2) with Welford's update over its columns of
+// the shifted data x - x[0]; the lanes are merged with Chan's formula in a fixed butterfly (simd_shuffle_xor), so the result is
+// deterministic. Not E[x^2] - mean^2 (§4.2). (The shifted Welford mean x[0] + mean(x - x[0]) is not used for mu: it carries an
+// absolute error of about ulp(x[0]), large against a mean near 0.)
+kernel void @K@(
+    device const float* x [[buffer(@B@)]],
+    device float* mu_out [[buffer(@B@)]],
+    device float* rs_out [[buffer(@B@)]],
+    constant long* rp [[buffer(@B@)]],
+    constant float& eps [[buffer(@B@)]],
+    uint tgx [[threadgroup_position_in_grid]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+  const long nrows = rp[NNX_RP_N];
+  for (uint r = sgid; r < @P@_ROWS; r += @P@_SG) {
+    const long row = long(tgx) * @P@_ROWS + r;
+    if (row >= nrows) { break; }
+    device const float* xr = x + row * @P@_K;
+//@if !RMS
+//@if MUT_NAIVE_VAR
+    float s = 0.0f, q = 0.0f;
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) { const float v = xr[c]; s += v; q += v * v; }
+    const float mean = simd_sum(s) / float(@P@_K);
+    float var = simd_sum(q) / float(@P@_K) - mean * mean;
+//@else
+    // shifted data: Welford / Chan on x - x[0], so a large common offset (|mean| >> sigma) costs no digits
+    const float shift = xr[0];
+    float cnt = 0.0f, mean = 0.0f, m2 = 0.0f;
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) {
+      const float v = xr[c] - shift;
+      cnt += 1.0f;
+      const float dl = v - mean;
+      mean += dl / cnt;
+      m2 += dl * (v - mean);
+    }
+    for (uint off = NNX_SIMD / 2; off > 0; off /= 2) {
+      const float cb = simd_shuffle_xor(cnt, off);
+      const float mb = simd_shuffle_xor(mean, off);
+      const float qb = simd_shuffle_xor(m2, off);
+      const float n = cnt + cb;
+      if (n > 0.0f) {
+        const float dl = mb - mean, f = cb / n;
+        mean = mean + dl * f;
+        m2 = m2 + qb + dl * dl * cnt * f;
+      }
+      cnt = n;
+    }
+    float sx = 0.0f;
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) { sx += xr[c]; }
+    mean = simd_sum(sx) / float(@P@_K);
+    // corrected mean (deviation 59, verify C1): mean += sum(x - mean) / K, exact on constant rows (see ln_mm.metal.in)
+    float tx = 0.0f;
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) { tx += xr[c] - mean; }
+    mean = mean + simd_sum(tx) / float(@P@_K);
+//@if MUT_VAR_D_MINUS_1
+    float var = m2 / float(@P@_K - 1);
+//@else
+    float var = m2 / float(@P@_K);
+//@endif
+//@endif
+    var = (var < 0.0f) ? 0.0f : var;   // not max(): Metal's max drops NaN (probe mathmode)
+//@if MUT_NO_EPS
+    const float rs = precise::rsqrt(var);
+//@else
+    const float rs = precise::rsqrt(var + eps);
+//@endif
+//@else
+    // RMSNorm (step 2b): ms = (sum of x^2, lane-strided, then simd_sum) / K; r = rsqrt(ms + eps); the mu slot holds +0.0
+    float q = 0.0f;
+//@if MUT_RMS_SUB_MEAN
+    float sx = 0.0f;
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) { sx += xr[c]; }
+    const float mean = simd_sum(sx) / float(@P@_K);
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) { const float t = xr[c] - mean; q += t * t; }
+//@else
+    const float mean = 0.0f;
+    for (uint c = lane; c < @P@_K; c += NNX_SIMD) { q += xr[c] * xr[c]; }
+//@endif
+//@if MUT_RMS_D_MINUS_1
+    const float ms = simd_sum(q) / float(@P@_K - 1);
+//@else
+    const float ms = simd_sum(q) / float(@P@_K);
+//@endif
+//@if MUT_RMS_NO_EPS
+    const float rs = precise::rsqrt(ms);
+//@else
+//@if MUT_RMS_EPS_OUT
+    const float rs = 1.0f / (precise::sqrt(ms) + eps);
+//@else
+    const float rs = precise::rsqrt(ms + eps);
+//@endif
+//@endif
+//@endif
+    if (lane == 0) { mu_out[row] = mean; rs_out[row] = rs; }
+  }
+}

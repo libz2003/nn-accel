@@ -1,0 +1,148 @@
+// ln_bwd_rows (tiled backward path, DESIGN-metal.md §3.4 / §5.3; step 2): LayerNorm backward over rows streamed from device
+// memory, any d. Threadgroup = @P@_ROWS rows.
+//   pass 1 (one simdgroup per row): mean(g) and mean(g x^) of the row, g = dxt lnw, x^ = (xin - mu) r (lane sums + simd_sum)
+//   pass 2 (one thread per column): dxo = r (g - mean(g) - x^ mean(g x^)) (+ res[row - rp[NNX_RP_ROFF]] where row >= ROFF:
+//          RES), x~ = x^ lnw + lnb (XT); the threadgroup's partial row (pairwise tree over its @P@_ROWS rows):
+//          [sum dxt x^ (dlnw) | sum dxt (dlnb) | (OSUM) sum dxo] (@P@_PW columns)
+kernel void @K@(
+    device const float* xin [[buffer(@B@)]],
+    device const float* mu [[buffer(@B@)]],
+    device const float* rs [[buffer(@B@)]],
+    device const float* lnw [[buffer(@B@)]],
+//@if XT
+//@if !NOLNB
+    device const float* lnb [[buffer(@B@)]],
+//@endif
+//@endif
+    device const float* dxt [[buffer(@B@)]],
+//@if RES
+    device const float* res [[buffer(@B@)]],
+//@endif
+    device float* dxo [[buffer(@B@)]],
+    device float* part [[buffer(@B@)]],
+//@if XT
+    device float* xt_out [[buffer(@B@)]],
+//@endif
+    constant long* rp [[buffer(@B@)]],
+//@if MUT_BWD_SKIP_LAST
+    uint ntg [[threadgroups_per_grid]],
+//@endif
+    uint tgx [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+  threadgroup float st[@P@_ROWS * 2 * 2];
+//@if MUT_BWD_SKIP_LAST
+  if (tgx + 1 == ntg) { return; }
+//@endif
+  const long nrows = rp[NNX_RP_N];
+  const long roff = rp[NNX_RP_ROFF];
+  const long row0 = long(tgx) * @P@_ROWS;
+  for (uint r = sgid; r < @P@_ROWS; r += @P@_SG) {
+    const long row = row0 + r;
+    float m = 0.0f, rr = 0.0f, s1 = 0.0f, s2 = 0.0f;
+//@if !RMS
+    if (row < nrows) {
+      m = mu[row];
+      rr = rs[row];
+      for (uint c = lane; c < @P@_K; c += NNX_SIMD) {
+        const float g = dxt[row * @P@_K + c] * lnw[c];
+        const float xh = (xin[row * @P@_K + c] - m) * rr;
+        s1 += g;
+        s2 += g * xh;
+      }
+      s1 = simd_sum(s1) / float(@P@_K);
+      s2 = simd_sum(s2) / float(@P@_K);
+    }
+//@if MUT_LN_BWD_NO_MEAN_G
+    s1 = 0.0f;
+//@endif
+//@if MUT_LN_BWD_NO_MEAN_GX
+    s2 = 0.0f;
+//@endif
+//@else
+    // RMSNorm (step 2b): x^ = x r (no mean; mu is not read), g = dxt lnw; s2 = mean(g x^) (lane sums + simd_sum); s1 and m stay
+    // +0.0 (no mean(g) term)
+    if (row < nrows) {
+      rr = rs[row];
+      for (uint c = lane; c < @P@_K; c += NNX_SIMD) {
+        const float g = dxt[row * @P@_K + c] * lnw[c];
+        const float xh = xin[row * @P@_K + c] * rr;
+//@if MUT_RMS_BWD_MEAN_G
+        s1 += g;
+//@endif
+        s2 += g * xh;
+      }
+//@if MUT_RMS_BWD_MEAN_G
+      s1 = simd_sum(s1) / float(@P@_K);
+//@endif
+      s2 = simd_sum(s2) / float(@P@_K);
+    }
+//@if MUT_RMS_BWD_NO_MEAN_GX
+    s2 = 0.0f;
+//@endif
+//@endif
+    if (lane == 0) {
+      st[r] = s1;
+      st[@P@_ROWS + r] = s2;
+      st[2 * @P@_ROWS + r] = m;
+      st[(2 + 1) * @P@_ROWS + r] = rr;
+    }
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+  for (uint c = tid; c < @P@_K; c += @P@_NTHR) {
+    float pa[@P@_ROWS], pb[@P@_ROWS];
+//@if OSUM
+    float pc[@P@_ROWS];
+//@endif
+    _Pragma("clang loop unroll(full)")
+    for (uint r = 0; r < @P@_ROWS; ++r) {
+      const long row = row0 + r;
+      float va = 0.0f, vb = 0.0f, vo = 0.0f;
+      if (row < nrows) {
+//@if !RMS
+        const float m = st[2 * @P@_ROWS + r], rr = st[(2 + 1) * @P@_ROWS + r];
+        const float xh = (xin[row * @P@_K + c] - m) * rr;
+//@else
+        const float rr = st[(2 + 1) * @P@_ROWS + r];
+        const float xh = xin[row * @P@_K + c] * rr;
+//@endif
+        const float dt = dxt[row * @P@_K + c];
+        const float g = dt * lnw[c];
+//@if !RMS
+        vo = rr * ((g - st[r]) - xh * st[@P@_ROWS + r]);
+//@else
+//@if MUT_RMS_BWD_MEAN_G
+        vo = rr * ((g - st[r]) - xh * st[@P@_ROWS + r]);
+//@else
+        vo = rr * (g - xh * st[@P@_ROWS + r]);
+//@endif
+//@endif
+//@if RES
+        if (row >= roff) { vo = res[(row - roff) * @P@_K + c] + vo; }
+//@endif
+        dxo[row * @P@_K + c] = vo;
+//@if XT
+//@if !NOLNB
+        xt_out[row * @P@_K + c] = xh * lnw[c] + lnb[c];
+//@else
+        xt_out[row * @P@_K + c] = xh * lnw[c];
+//@endif
+//@endif
+        va = dt * xh;
+        vb = dt;
+      }
+      pa[r] = va;
+      pb[r] = vb;
+//@if OSUM
+      pc[r] = vo;
+//@endif
+    }
+    part[ulong(tgx) * @P@_PW + c] = nnx_tree_sum<@P@_ROWS>(pa);
+    part[ulong(tgx) * @P@_PW + @P@_K + c] = nnx_tree_sum<@P@_ROWS>(pb);
+//@if OSUM
+    part[ulong(tgx) * @P@_PW + 2 * @P@_K + c] = nnx_tree_sum<@P@_ROWS>(pc);
+//@endif
+  }
+}

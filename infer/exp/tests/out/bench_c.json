@@ -1,0 +1,229 @@
+{
+ "flags": "-std=c11 -O3 -mcpu=native -ffp-contract=off -Wall -Wextra -Werror",
+ "machine": "Apple M5 Pro",
+ "fdlibm_port": "$WIZARD_ROOT/runs/native-fwd/src/fdlibm_exp.h",
+ "default": {
+  "neon": 1,
+  "fma": 1,
+  "have_fdlibm_port": 1,
+  "rounds": 15,
+  "clock": "thread CPU time",
+  "distributions": {
+   "softmax [-50, 0]": {
+    "ns_per_element": {
+     "crexp (scalar loop)": {
+      "median": 3.271,
+      "best": 3.196
+     },
+     "crexp_d2 (NEON, per element)": {
+      "median": 2.033,
+      "best": 2.031
+     },
+     "crexp_array": {
+      "median": 2.031,
+      "best": 2.028
+     },
+     "nf_exp (fdlibm port, scalar loop)": {
+      "median": 4.326,
+      "best": 4.091
+     },
+     "nf_exp2 (fdlibm port, NEON, per element)": {
+      "median": 3.125,
+      "best": 2.975
+     },
+     "libm exp (scalar loop)": {
+      "median": 2.522,
+      "best": 2.328
+     },
+     "accurate path alone (crexp__accurate)": {
+      "median": 1138.811,
+      "best": 1053.752
+     }
+    },
+    "paired_ratio_crexp_over_fdlibm": {
+     "scalar: crexp / nf_exp": {
+      "median": 0.757,
+      "min": 0.632,
+      "max": 0.831
+     },
+     "NEON: crexp_d2 / nf_exp2": {
+      "median": 0.66,
+      "min": 0.647,
+      "max": 0.718
+     }
+    }
+   },
+   "[-1, 1]": {
+    "ns_per_element": {
+     "crexp (scalar loop)": {
+      "median": 3.304,
+      "best": 3.195
+     },
+     "crexp_d2 (NEON, per element)": {
+      "median": 2.044,
+      "best": 2.031
+     },
+     "crexp_array": {
+      "median": 2.107,
+      "best": 2.027
+     },
+     "nf_exp (fdlibm port, scalar loop)": {
+      "median": 4.629,
+      "best": 4.38
+     },
+     "nf_exp2 (fdlibm port, NEON, per element)": {
+      "median": 3.113,
+      "best": 2.836
+     },
+     "libm exp (scalar loop)": {
+      "median": 3.062,
+      "best": 2.856
+     },
+     "accurate path alone (crexp__accurate)": {
+      "median": 1139.896,
+      "best": 1067.159
+     }
+    },
+    "paired_ratio_crexp_over_fdlibm": {
+     "scalar: crexp / nf_exp": {
+      "median": 0.705,
+      "min": 0.641,
+      "max": 0.808
+     },
+     "NEON: crexp_d2 / nf_exp2": {
+      "median": 0.671,
+      "min": 0.649,
+      "max": 0.744
+     }
+    }
+   },
+   "[-708, 708]": {
+    "ns_per_element": {
+     "crexp (scalar loop)": {
+      "median": 3.425,
+      "best": 3.195
+     },
+     "crexp_d2 (NEON, per element)": {
+      "median": 2.196,
+      "best": 2.031
+     },
+     "crexp_array": {
+      "median": 2.156,
+      "best": 2.028
+     },
+     "nf_exp (fdlibm port, scalar loop)": {
+      "median": 4.235,
+      "best": 3.914
+     },
+     "nf_exp2 (fdlibm port, NEON, per element)": {
+      "median": 3.126,
+      "best": 3.066
+     },
+     "libm exp (scalar loop)": {
+      "median": 3.132,
+      "best": 2.586
+     },
+     "accurate path alone (crexp__accurate)": {
+      "median": 1153.507,
+      "best": 1087.731
+     }
+    },
+    "paired_ratio_crexp_over_fdlibm": {
+     "scalar: crexp / nf_exp": {
+      "median": 0.803,
+      "min": 0.673,
+      "max": 0.904
+     },
+     "NEON: crexp_d2 / nf_exp2": {
+      "median": 0.702,
+      "min": 0.648,
+      "max": 0.743
+     }
+    }
+   }
+  }
+ },
+ "no_fma_portable": {
+  "neon": 0,
+  "fma": 0,
+  "have_fdlibm_port": 0,
+  "rounds": 15,
+  "clock": "thread CPU time",
+  "distributions": {
+   "softmax [-50, 0]": {
+    "ns_per_element": {
+     "crexp (scalar loop)": {
+      "median": 9.044,
+      "best": 8.27
+     },
+     "crexp_array": {
+      "median": 8.816,
+      "best": 8.269
+     },
+     "libm exp (scalar loop)": {
+      "median": 2.553,
+      "best": 2.522
+     },
+     "accurate path alone (crexp__accurate)": {
+      "median": 1160.502,
+      "best": 1083.598
+     }
+    },
+    "paired_ratio_crexp_over_fdlibm": {}
+   },
+   "[-1, 1]": {
+    "ns_per_element": {
+     "crexp (scalar loop)": {
+      "median": 9.261,
+      "best": 8.456
+     },
+     "crexp_array": {
+      "median": 9.294,
+      "best": 8.902
+     },
+     "libm exp (scalar loop)": {
+      "median": 3.19,
+      "best": 2.75
+     },
+     "accurate path alone (crexp__accurate)": {
+      "median": 1181.037,
+      "best": 1098.412
+     }
+    },
+    "paired_ratio_crexp_over_fdlibm": {}
+   },
+   "[-708, 708]": {
+    "ns_per_element": {
+     "crexp (scalar loop)": {
+      "median": 9.28,
+      "best": 8.444
+     },
+     "crexp_array": {
+      "median": 9.245,
+      "best": 8.472
+     },
+     "libm exp (scalar loop)": {
+      "median": 3.207,
+      "best": 2.813
+     },
+     "accurate path alone (crexp__accurate)": {
+      "median": 1215.098,
+      "best": 1102.403
+     }
+    },
+    "paired_ratio_crexp_over_fdlibm": {}
+   }
+  }
+ },
+ "load_average_before": [
+  19.525390625,
+  18.515625,
+  18.64892578125
+ ],
+ "load_average_after": [
+  19.525390625,
+  18.515625,
+  18.64892578125
+ ],
+ "note": "15 rounds; per round each kernel runs once (rotating start), 300 reps over 4096 L1-resident inputs (accurate path: 3), thread CPU time; median and best round per kernel; paired_ratio = crexp time / fdlibm-port time of the same round (median, min, max over rounds); other jobs were running (nice 10)"
+}

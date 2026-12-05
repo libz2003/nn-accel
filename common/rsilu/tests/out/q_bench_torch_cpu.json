@@ -1,0 +1,121 @@
+{
+ "date": "2026-11-04 18:54 EST",
+ "device": "cpu",
+ "shape_u": [
+  1024,
+  23,
+  170
+ ],
+ "dtype": "float32 (bf16 rows: bfloat16)",
+ "rounds": 9,
+ "iters_per_round": 5,
+ "torch": "2.13.0",
+ "cpu_threads": 6,
+ "load1_before_after": [
+  2.39,
+  2.36
+ ],
+ "ms_per_call": {
+  "fwd": {
+   "[exact] F.silu(a)*b": {
+    "median": 0.669,
+    "min": 0.622,
+    "max": 0.865,
+    "vs_exact_eager": 1.0
+   },
+   "qswiglu eager": {
+    "median": 4.407,
+    "min": 4.155,
+    "max": 5.892,
+    "vs_exact_eager": 6.591
+   },
+   "qswiglu naive": {
+    "median": 4.452,
+    "min": 4.113,
+    "max": 4.85,
+    "vs_exact_eager": 6.658
+   },
+   "[rsilu] rswiglu eager": {
+    "median": 7.918,
+    "min": 7.448,
+    "max": 8.669,
+    "vs_exact_eager": 11.841
+   },
+   "[exact] F.silu gate, torch.compile": {
+    "median": 0.478,
+    "min": 0.44,
+    "max": 0.532,
+    "vs_exact_eager": 0.715
+   },
+   "qswiglu eager, torch.compile": {
+    "median": 0.291,
+    "min": 0.271,
+    "max": 0.371,
+    "vs_exact_eager": 0.436
+   },
+   "qswiglu naive, torch.compile": {
+    "median": 0.287,
+    "min": 0.26,
+    "max": 0.386,
+    "vs_exact_eager": 0.43
+   },
+   "[rsilu] rswiglu eager, torch.compile": {
+    "median": 0.334,
+    "min": 0.312,
+    "max": 0.515,
+    "vs_exact_eager": 0.5
+   }
+  },
+  "fwd_bwd": {
+   "[exact] F.silu(a)*b": {
+    "median": 2.434,
+    "min": 2.239,
+    "max": 2.626,
+    "vs_exact_eager": 1.0
+   },
+   "qswiglu eager": {
+    "median": 12.927,
+    "min": 12.263,
+    "max": 13.608,
+    "vs_exact_eager": 5.312
+   },
+   "qswiglu naive": {
+    "median": 11.284,
+    "min": 10.32,
+    "max": 11.631,
+    "vs_exact_eager": 4.637
+   },
+   "[rsilu] rswiglu eager": {
+    "median": 22.981,
+    "min": 21.816,
+    "max": 24.43,
+    "vs_exact_eager": 9.443
+   },
+   "[exact] F.silu gate, torch.compile": {
+    "median": 0.949,
+    "min": 0.885,
+    "max": 1.111,
+    "vs_exact_eager": 0.39
+   },
+   "qswiglu eager, torch.compile": {
+    "median": 0.695,
+    "min": 0.64,
+    "max": 0.749,
+    "vs_exact_eager": 0.286
+   },
+   "qswiglu naive, torch.compile": {
+    "median": 0.706,
+    "min": 0.658,
+    "max": 0.795,
+    "vs_exact_eager": 0.29
+   },
+   "[rsilu] rswiglu eager, torch.compile": {
+    "median": 0.802,
+    "min": 0.712,
+    "max": 0.997,
+    "vs_exact_eager": 0.329
+   }
+  }
+ },
+ "wall_seconds": 5.4
+}

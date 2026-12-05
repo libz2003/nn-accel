@@ -1,0 +1,606 @@
+{
+ "json_internally_consistent": true,
+ "json_eq_record_rounded": true,
+ "json_record_sha256": true,
+ "json_fit_E_eq_record": true,
+ "c_define_C": true,
+ "c_define_P0": true,
+ "c_define_P1": true,
+ "c_define_P2": true,
+ "c_define_P3": true,
+ "c_define_P4": true,
+ "c_define_P5": true,
+ "c_define_P6": true,
+ "c_define_P7": true,
+ "c_define_P8": true,
+ "c_define_P9": true,
+ "c_define_Q0": true,
+ "c_define_Q1": true,
+ "c_define_Q2": true,
+ "c_define_Q3": true,
+ "c_define_Q4": true,
+ "c_define_Q5": true,
+ "c_define_Q6": true,
+ "c_define_Q7": true,
+ "c_define_Q8": true,
+ "c_define_Q9": true,
+ "c_define_Q10": true,
+ "c_other_literals_seen": [
+  "0.0",
+  "1.0"
+ ],
+ "c_no_other_float_literals": true,
+ "c_compiled_values": true,
+ "js_rtanh.js_C": true,
+ "js_rtanh.js_P0": true,
+ "js_rtanh.js_P1": true,
+ "js_rtanh.js_P2": true,
+ "js_rtanh.js_P3": true,
+ "js_rtanh.js_P4": true,
+ "js_rtanh.js_P5": true,
+ "js_rtanh.js_P6": true,
+ "js_rtanh.js_P7": true,
+ "js_rtanh.js_P8": true,
+ "js_rtanh.js_P9": true,
+ "js_rtanh.js_Q0": true,
+ "js_rtanh.js_Q1": true,
+ "js_rtanh.js_Q2": true,
+ "js_rtanh.js_Q3": true,
+ "js_rtanh.js_Q4": true,
+ "js_rtanh.js_Q5": true,
+ "js_rtanh.js_Q6": true,
+ "js_rtanh.js_Q7": true,
+ "js_rtanh.js_Q8": true,
+ "js_rtanh.js_Q9": true,
+ "js_rtanh.js_Q10": true,
+ "js_rtanh.mjs_C": true,
+ "js_rtanh.mjs_P0": true,
+ "js_rtanh.mjs_P1": true,
+ "js_rtanh.mjs_P2": true,
+ "js_rtanh.mjs_P3": true,
+ "js_rtanh.mjs_P4": true,
+ "js_rtanh.mjs_P5": true,
+ "js_rtanh.mjs_P6": true,
+ "js_rtanh.mjs_P7": true,
+ "js_rtanh.mjs_P8": true,
+ "js_rtanh.mjs_P9": true,
+ "js_rtanh.mjs_Q0": true,
+ "js_rtanh.mjs_Q1": true,
+ "js_rtanh.mjs_Q2": true,
+ "js_rtanh.mjs_Q3": true,
+ "js_rtanh.mjs_Q4": true,
+ "js_rtanh.mjs_Q5": true,
+ "js_rtanh.mjs_Q6": true,
+ "js_rtanh.mjs_Q7": true,
+ "js_rtanh.mjs_Q8": true,
+ "js_rtanh.mjs_Q9": true,
+ "js_rtanh.mjs_Q10": true,
+ "js_runtime_COEFFS_cjs": true,
+ "js_runtime_COEFFS_esm": true,
+ "js_runtime_COEFFS_esm_named": true,
+ "py_module_imports": true,
+ "py_values": true,
+ "py_repr_hex": true,
+ "make_rtanh_check_problems": [],
+ "make_rtanh_check": true,
+ "py_check_consts_passes": true,
+ "py_check_consts_refuses": {
+  "p9 +1ulp": true,
+  "q0 -1ulp": true,
+  "c +1ulp": true,
+  "p as float32": true,
+  "p too short": true,
+  "rtanh.json q10 +1ulp": true
+ },
+ "json_eq_prototype_b1": "not run (set RTANH_PROTO)",
+ "mutants": {
+  "n_cases": 125,
+  "cases": {
+   "C +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C -1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C -1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C -1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C -1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "C -1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P0 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P0 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P0 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P0 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P0 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P1 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P1 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P1 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P1 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P1 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P2 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P2 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P2 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P2 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P2 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P3 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P3 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P3 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P3 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P3 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P4 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P4 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P4 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P4 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P4 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P5 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P5 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P5 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P5 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P5 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P6 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P6 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P6 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P6 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P6 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P7 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P7 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P7 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P7 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P7 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P8 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P8 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P8 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P8 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P8 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 -1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 -1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 -1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 -1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "P9 -1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q0 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q0 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q0 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q0 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q0 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q1 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q1 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q1 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q1 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q1 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q2 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q2 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q2 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q2 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q2 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q3 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q3 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q3 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q3 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q3 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q4 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q4 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q4 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q4 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q4 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q5 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q5 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q5 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q5 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q5 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q6 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q6 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q6 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q6 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q6 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q7 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q7 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q7 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q7 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q7 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q8 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q8 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q8 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q8 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q8 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q9 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q9 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q9 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q9 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q9 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 +1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 +1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 +1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 +1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 +1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 -1ulp in c": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 -1ulp in js": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 -1ulp in mjs": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 -1ulp in py": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   },
+   "Q10 -1ulp in json": {
+    "literal_check": true,
+    "make_rtanh_check": true
+   }
+  },
+  "caught_by_literal_check": 125,
+  "caught_by_make_rtanh_check": 125,
+  "all_caught": true
+ },
+ "problems": [],
+ "passed": true
+}

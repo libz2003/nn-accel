@@ -1,0 +1,17 @@
+**/tmp/
+**/tests/build/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+*.node
+*.o
+*.dSYM/
+**/review/
+/common/tests/out/*.log
+# results of the development-only MPS / Metal tests (t15_metal_fwd, t15_rule, t15_tuner, t16_*, t17_*; no runner runs them)
+/common/tests/out/t15_metal_fwd*
+/common/tests/out/t15_rule*
+/common/tests/out/t15_tuner*
+/common/tests/out/t16_*
+/common/tests/out/t17_*

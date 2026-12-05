@@ -1,0 +1,12 @@
+{
+ "in_sync": true,
+ "differs": [],
+ "E_ABS": 1.6543612251060553e-23,
+ "fast_bound_log2": {
+  "fma": -75.73480507633951,
+  "nofma": -75.76379141252552
+ },
+ "poly_error_log2": -77.18895629677806,
+ "E_covers_bounds": true,
+ "passed": true
+}

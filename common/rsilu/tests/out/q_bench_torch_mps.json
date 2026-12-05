@@ -1,0 +1,181 @@
+{
+ "date": "2026-11-04 18:53 EST",
+ "device": "mps",
+ "shape_u": [
+  1024,
+  23,
+  170
+ ],
+ "dtype": "float32 (bf16 rows: bfloat16)",
+ "rounds": 9,
+ "iters_per_round": 15,
+ "torch": "2.13.0",
+ "cpu_threads": null,
+ "load1_before_after": [
+  2.43,
+  2.39
+ ],
+ "ms_per_call": {
+  "fwd": {
+   "[exact] F.silu(a)*b": {
+    "median": 0.215,
+    "min": 0.214,
+    "max": 0.394,
+    "vs_exact_eager": 1.0
+   },
+   "qswiglu metal": {
+    "median": 0.069,
+    "min": 0.067,
+    "max": 0.078,
+    "vs_exact_eager": 0.322
+   },
+   "qswiglu eager": {
+    "median": 0.973,
+    "min": 0.971,
+    "max": 1.002,
+    "vs_exact_eager": 4.518
+   },
+   "qswiglu naive": {
+    "median": 0.971,
+    "min": 0.967,
+    "max": 0.991,
+    "vs_exact_eager": 4.51
+   },
+   "[rsilu] rswiglu metal": {
+    "median": 0.07,
+    "min": 0.068,
+    "max": 0.074,
+    "vs_exact_eager": 0.326
+   },
+   "[rsilu] rswiglu eager": {
+    "median": 1.47,
+    "min": 1.465,
+    "max": 1.516,
+    "vs_exact_eager": 6.824
+   },
+   "[exact] F.silu gate, torch.compile": {
+    "median": 0.075,
+    "min": 0.069,
+    "max": 0.087,
+    "vs_exact_eager": 0.35
+   },
+   "qswiglu eager, torch.compile": {
+    "median": 0.073,
+    "min": 0.069,
+    "max": 0.079,
+    "vs_exact_eager": 0.341
+   },
+   "qswiglu naive, torch.compile": {
+    "median": 0.072,
+    "min": 0.07,
+    "max": 0.078,
+    "vs_exact_eager": 0.334
+   },
+   "[rsilu] rswiglu eager, torch.compile": {
+    "median": 0.074,
+    "min": 0.072,
+    "max": 0.081,
+    "vs_exact_eager": 0.345
+   },
+   "bf16 qswiglu metal": {
+    "median": 0.052,
+    "min": 0.05,
+    "max": 0.055,
+    "vs_exact_eager": 0.243
+   },
+   "bf16 [rsilu] rswiglu metal": {
+    "median": 0.052,
+    "min": 0.052,
+    "max": 0.054,
+    "vs_exact_eager": 0.243
+   },
+   "bf16 [exact] F.silu(a)*b": {
+    "median": 0.215,
+    "min": 0.214,
+    "max": 0.221,
+    "vs_exact_eager": 0.998
+   }
+  },
+  "fwd_bwd": {
+   "[exact] F.silu(a)*b": {
+    "median": 0.676,
+    "min": 0.672,
+    "max": 0.752,
+    "vs_exact_eager": 1.0
+   },
+   "qswiglu metal": {
+    "median": 0.274,
+    "min": 0.272,
+    "max": 0.289,
+    "vs_exact_eager": 0.406
+   },
+   "qswiglu eager": {
+    "median": 2.717,
+    "min": 2.711,
+    "max": 2.782,
+    "vs_exact_eager": 4.017
+   },
+   "qswiglu naive": {
+    "median": 2.488,
+    "min": 2.479,
+    "max": 2.614,
+    "vs_exact_eager": 3.679
+   },
+   "[rsilu] rswiglu metal": {
+    "median": 0.274,
+    "min": 0.269,
+    "max": 0.303,
+    "vs_exact_eager": 0.405
+   },
+   "[rsilu] rswiglu eager": {
+    "median": 4.331,
+    "min": 4.305,
+    "max": 4.486,
+    "vs_exact_eager": 6.403
+   },
+   "[exact] F.silu gate, torch.compile": {
+    "median": 0.276,
+    "min": 0.268,
+    "max": 0.289,
+    "vs_exact_eager": 0.408
+   },
+   "qswiglu eager, torch.compile": {
+    "median": 0.273,
+    "min": 0.269,
+    "max": 0.336,
+    "vs_exact_eager": 0.404
+   },
+   "qswiglu naive, torch.compile": {
+    "median": 0.401,
+    "min": 0.392,
+    "max": 0.417,
+    "vs_exact_eager": 0.593
+   },
+   "[rsilu] rswiglu eager, torch.compile": {
+    "median": 0.284,
+    "min": 0.278,
+    "max": 0.3,
+    "vs_exact_eager": 0.42
+   },
+   "bf16 qswiglu metal": {
+    "median": 0.125,
+    "min": 0.124,
+    "max": 0.131,
+    "vs_exact_eager": 0.185
+   },
+   "bf16 [rsilu] rswiglu metal": {
+    "median": 0.136,
+    "min": 0.132,
+    "max": 0.141,
+    "vs_exact_eager": 0.201
+   },
+   "bf16 [exact] F.silu(a)*b": {
+    "median": 0.616,
+    "min": 0.613,
+    "max": 0.626,
+    "vs_exact_eager": 0.911
+   }
+  }
+ },
+ "wall_seconds": 3.3
+}

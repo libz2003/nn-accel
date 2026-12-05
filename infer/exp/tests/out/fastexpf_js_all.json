@@ -1,0 +1,18 @@
+{
+ "chunks": 256,
+ "inputs": 4294967296,
+ "chunk_hash_mismatches": 0,
+ "mismatch_chunks": [],
+ "not_float32": 0,
+ "nan_in_out_differ": 0,
+ "ties": 299,
+ "ties_equal_constants_json": true,
+ "half_up_differs": 20,
+ "half_up_differs_equal_constants_json": true,
+ "c_selftest_bad": 0,
+ "js_selftest_bad": 0,
+ "threads": 8,
+ "seconds": 39.143,
+ "node": "v26.7.0",
+ "passed": true
+}

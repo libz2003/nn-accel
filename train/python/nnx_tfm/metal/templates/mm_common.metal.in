@@ -1,0 +1,202 @@
+// Shared helpers of the row kernels (DESIGN-metal.md §3.3, §4.2): bias tiles, W^T tiles loaded straight from device memory, and
+// W^T blocks staged in threadgroup memory. W is an nn.Linear weight [nout, klen] (row-major); its transpose is the B operand.
+// Padding (§3.6): columns >= nout are 0; reduction indices >= klen are 0 (padv under the pad_nonzero mutation).
+
+// An 8x8 tile whose every row is bias[n0 .. n0 + 8) (columns >= nout: 0); interior tiles by a stride-0 load (§3.3).
+static inline simdgroup_float8x8 nnx_bias_tile(device const float* bias, uint n0, uint nout, threadgroup float* scr, uint lane) {
+  simdgroup_float8x8 b0;
+  if (n0 + NNX_MMA <= nout) {
+    simdgroup_load(b0, bias + n0, 0);
+  } else {
+    for (uint e = lane; e < NNX_MMA_E; e += NNX_SIMD) {
+      const uint c = e - (e / NNX_MMA) * NNX_MMA;
+      scr[e] = (n0 + c < nout) ? bias[n0 + c] : 0.0f;
+    }
+    simdgroup_barrier(mem_flags::mem_threadgroup);
+    simdgroup_load(b0, scr, NNX_MMA);
+    simdgroup_barrier(mem_flags::mem_threadgroup);
+  }
+  return b0;
+}
+
+// B[k][n] = W[n0 + n][gk + k] straight from device memory; edge tiles through the simdgroup's scratch tile.
+static inline simdgroup_float8x8 nnx_load_wt(device const float* w, uint n0, uint gk, uint nout, uint klen, threadgroup float* scr,
+                                             uint lane, float padv) {
+  simdgroup_float8x8 b;
+  if (n0 + NNX_MMA <= nout && gk + NNX_MMA <= klen) {
+    simdgroup_load(b, w + ulong(n0) * klen + gk, klen, ulong2(0, 0), true);
+  } else {
+    for (uint e = lane; e < NNX_MMA_E; e += NNX_SIMD) {
+      const uint r = e / NNX_MMA, c = e - r * NNX_MMA;
+      scr[e] = (n0 + c < nout && gk + r < klen) ? w[ulong(n0 + c) * klen + gk + r] : ((gk + r < klen) ? 0.0f : padv);
+    }
+    simdgroup_barrier(mem_flags::mem_threadgroup);
+    simdgroup_load(b, scr, NNX_MMA);
+    simdgroup_barrier(mem_flags::mem_threadgroup);
+  }
+  return b;
+}
+
+// ws[n][k] = W[n_base + n][k0 + k] for n < nt, k < kc (all threads of the group cooperate; the caller places the barriers).
+static inline void nnx_stage_w(threadgroup float* ws, device const float* w, uint n_base, uint nt, uint k0, uint kc, uint nout,
+                               uint klen, float padv, uint tid, uint nthr) {
+  for (uint e = tid; e < nt * kc; e += nthr) {
+    const uint n = e / kc, k = e - n * kc;
+    const uint gn = n_base + n, gk = k0 + k;
+    ws[e] = (gn < nout && gk < klen) ? w[ulong(gn) * klen + gk] : ((gk < klen) ? 0.0f : padv);
+  }
+}
+
+// ---- register fragments (step 1b, the register F3 / F1 forms). A simdgroup_float8x8 holds two elements per lane:
+// (nnx_frag_row, nnx_frag_col) and (nnx_frag_row, nnx_frag_col + 1); the lanes of one row differ in lane bits 0 and 3 (the
+// shuffle masks 1 and NNX_MMA below). Layout measured on the development GPU (runs/metal-tfm/step1b/perf/probe_frag.py); the
+// T15b grid checks every kernel that uses it.
+static inline uint nnx_frag_row(uint lane) {
+  const uint q = lane / (NNX_MMA / 2);
+  return (q & (NNX_MMA / 2)) + ((lane / 2) & (NNX_MMA / 2 - 1));
+}
+static inline uint nnx_frag_col(uint lane) {
+  const uint q = lane / (NNX_MMA / 2);
+  return ((q & 2) + (lane & 1)) * 2;
+}
+// the sum of v over the four lanes that hold the same fragment row (fixed butterfly: deterministic)
+static inline float nnx_frag_rowsum(float v) {
+  v += simd_shuffle_xor(v, 1);
+  v += simd_shuffle_xor(v, NNX_MMA);
+  return v;
+}
+// A tile: A[r][k] = X[r0 + r][k0 + k] of a row-major X [nrows, ld] (k < ncols); rows >= nrows: 0, columns >= ncols: padv
+static inline simdgroup_float8x8 nnx_frag_a(device const float* X, long r0, long nrows, uint ld, uint k0, uint ncols, uint fr,
+                                            uint fc, float padv) {
+  simdgroup_float8x8 m;
+  if (r0 + NNX_MMA <= nrows && k0 + NNX_MMA <= ncols) {
+    simdgroup_load(m, X + r0 * ld + k0, ld);
+  } else {
+    const long r = r0 + fr;
+    const uint c = k0 + fc;
+    float v0 = (c < ncols) ? 0.0f : padv;
+    float v1 = (c + 1 < ncols) ? 0.0f : padv;
+    if (r < nrows) {
+      if (c < ncols) { v0 = X[r * ld + c]; }
+      if (c + 1 < ncols) { v1 = X[r * ld + c + 1]; }
+    }
+    m.thread_elements()[0] = v0;
+    m.thread_elements()[1] = v1;
+  }
+  return m;
+}
+// W^T tile: B[k][n] = W[n0 + n][k0 + k] of an nn.Linear weight W [nout, klen]; n >= nout: 0, k >= klen: padv
+static inline simdgroup_float8x8 nnx_frag_wt(device const float* w, uint n0, uint k0, uint nout, uint klen, uint fr, uint fc,
+                                             float padv) {
+  simdgroup_float8x8 m;
+  if (n0 + NNX_MMA <= nout && k0 + NNX_MMA <= klen) {
+    simdgroup_load(m, w + ulong(n0) * klen + k0, klen, ulong2(0, 0), true);
+  } else {
+    const uint k = k0 + fr, n = n0 + fc;
+    float v0 = (k < klen) ? 0.0f : padv;
+    float v1 = v0;
+    if (k < klen) {
+      if (n < nout) { v0 = w[ulong(n) * klen + k]; }
+      if (n + 1 < nout) { v1 = w[ulong(n + 1) * klen + k]; }
+    }
+    m.thread_elements()[0] = v0;
+    m.thread_elements()[1] = v1;
+  }
+  return m;
+}
+// a tile whose every row is bias[n0 .. n0 + 8) (columns >= nout: 0)
+static inline simdgroup_float8x8 nnx_frag_bias(device const float* bias, uint n0, uint nout, uint fc) {
+  simdgroup_float8x8 m;
+  m.thread_elements()[0] = (n0 + fc < nout) ? bias[n0 + fc] : 0.0f;
+  m.thread_elements()[1] = (n0 + fc + 1 < nout) ? bias[n0 + fc + 1] : 0.0f;
+  return m;
+}
+// store a tile to Y[r0 + r][n0 + c] of a row-major Y [nrows, ld], only r < nrows, n0 + c < ncols. Interior tiles: simdgroup_store
+// (simd, tuning.frag_store = "simd") or each lane's two elements as one packed_float2 ("pk2")
+static inline void nnx_frag_store(simdgroup_float8x8 m, device float* Y, long r0, long nrows, uint ld, uint n0, uint ncols, uint fr,
+                                  uint fc, bool simd) {
+  if (r0 + NNX_MMA <= nrows && n0 + NNX_MMA <= ncols) {
+    if (simd) {
+      simdgroup_store(m, Y + r0 * ld + n0, ld);
+    } else {
+      *((device packed_float2*)(Y + (r0 + fr) * ld + n0 + fc)) = packed_float2(m.thread_elements()[0], m.thread_elements()[1]);
+    }
+  } else {
+    const long r = r0 + fr;
+    const uint c = n0 + fc;
+    if (r < nrows) {
+      if (c < ncols) { Y[r * ld + c] = m.thread_elements()[0]; }
+      if (c + 1 < ncols) { Y[r * ld + c + 1] = m.thread_elements()[1]; }
+    }
+  }
+}
+// pairwise (tree) sum of p[0 .. N): strides 1, 2, 4, ...; a constant row of 2^k elements sums exactly (as the threadgroup forms'
+// simd_sum does), and the rounding error grows with log N, not N
+template <uint N>
+static inline float nnx_tree_sum(thread float* p) {
+  _Pragma("clang loop unroll(full)")
+  for (uint st = 1; st < N; st *= 2) {
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c + st < N; c += 2 * st) { p[c] += p[c + st]; }
+  }
+  return p[0];
+}
+// this lane's two elements of tile m that lie in columns < ncols (m's first column n0), summed (the others count 0)
+static inline float nnx_frag_pair(simdgroup_float8x8 m, uint n0, uint ncols, uint fc) {
+  const float a = (n0 + fc < ncols) ? m.thread_elements()[0] : 0.0f;
+  const float b = (n0 + fc + 1 < ncols) ? m.thread_elements()[1] : 0.0f;
+  return a + b;
+}
+// ---- step 2 (backward, register forms): W tiles WITHOUT transpose, fragment column sums, partial-sum stores.
+// B tile: B[k][n] = W[k0 + k][n0 + n] of a row-major W [klen, nout] (dhid = dy W2, dx~2 = du W1, do = dx_mid Wproj,
+// dx~1 = dqkv Wqkv); k >= klen or n >= nout: 0
+static inline simdgroup_float8x8 nnx_frag_w(device const float* w, uint k0, uint n0, uint klen, uint nout, uint fr, uint fc) {
+  simdgroup_float8x8 m;
+  if (k0 + NNX_MMA <= klen && n0 + NNX_MMA <= nout) {
+    simdgroup_load(m, w + ulong(k0) * nout + n0, nout);
+  } else {
+    const uint k = k0 + fr, n = n0 + fc;
+    float v0 = 0.0f, v1 = 0.0f;
+    if (k < klen) {
+      if (n < nout) { v0 = w[ulong(k) * nout + n]; }
+      if (n + 1 < nout) { v1 = w[ulong(k) * nout + n + 1]; }
+    }
+    m.thread_elements()[0] = v0;
+    m.thread_elements()[1] = v1;
+  }
+  return m;
+}
+// the sum of v over the 8 lanes that hold the same fragment column (the row bits of the lane: masks 2, 4, 16; a fixed butterfly:
+// every lane of the column gets the same, deterministic value)
+static inline float nnx_frag_colsum(float v) {
+  v += simd_shuffle_xor(v, 2);
+  v += simd_shuffle_xor(v, NNX_MMA / 2);
+  v += simd_shuffle_xor(v, NNX_MMA * 2);
+  return v;
+}
+// one fragment row's lanes (fr == 0) write the column pair (n0 + fc, n0 + fc + 1) of a partial-sum row (columns < ncols)
+template <typename PTR>
+static inline void nnx_put_colpair(PTR dst, uint n0, uint ncols, uint fr, uint fc, float v0, float v1) {
+  if (fr == 0) {
+    if (n0 + fc < ncols) { dst[n0 + fc] = v0; }
+    if (n0 + fc + 1 < ncols) { dst[n0 + fc + 1] = v1; }
+  }
+}
+// pairwise sum of n values v(i) = p[i * stride] (i < n) in the fixed shape of a binary counter (the shape depends only on n);
+// stack depth NNX_SUM_STACK covers n < 2^NNX_SUM_STACK. skip_last: the colsum_drop_last mutation (the last value is left out)
+template <typename PTR>
+static inline float nnx_pairwise(PTR p, ulong n, ulong stride, bool skip_last) {
+  float stk[NNX_SUM_STACK];
+  uint top = 0;
+  const ulong m = skip_last && n > 0 ? n - 1 : n;
+  for (ulong i = 0; i < m; ++i) {
+    float v = p[i * stride];
+    ulong c = i + 1;
+    while ((c & 1) == 0) { v = stk[--top] + v; c >>= 1; }
+    stk[top++] = v;
+  }
+  if (top == 0) { return 0.0f; }
+  float s = stk[--top];
+  while (top > 0) { s = stk[--top] + s; }
+  return s;
+}

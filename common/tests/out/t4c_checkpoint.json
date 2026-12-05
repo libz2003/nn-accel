@@ -1,0 +1,37 @@
+{
+ "pairs": [
+  {
+   "checkpoint": "runs/v5-tfm-full/swiglu/SG-play/tfm-best.pt",
+   "export": "runs/v5-tfm-full/swiglu/nets/tfm-optB-SG-play.json",
+   "ok": true,
+   "reason": null,
+   "sameBinary": true,
+   "sameModelId": true
+  },
+  {
+   "checkpoint": "runs/v5-tfm-full/swiglu/SG-bid/best.pt",
+   "export": "runs/v5-tfm-full/swiglu/nets/tfm-bid4-SG-bid.json",
+   "ok": true,
+   "reason": null,
+   "sameBinary": true,
+   "sameModelId": true
+  },
+  {
+   "checkpoint": "runs/v5-tfm-full/nextplay/N-C1F/tfm-best.pt",
+   "export": "runs/v5-tfm-full/nextjs/nets/N-C1F.js",
+   "ok": true,
+   "reason": null,
+   "sameBinary": true,
+   "sameModelId": true
+  },
+  {
+   "checkpoint": "runs/v5-tfm-full/nextplay/N-A6/tfm-best.pt",
+   "export": "runs/v5-tfm-full/nextjs/nets/N-A6.js",
+   "ok": true,
+   "reason": null,
+   "sameBinary": true,
+   "sameModelId": true
+  }
+ ],
+ "pass": true
+}

@@ -1,0 +1,89 @@
+{
+ "date": "2026-11-04T23:53:48.562Z",
+ "node": "v26.7.0",
+ "v8": "14.6.202.34-node.28",
+ "rounds": 15,
+ "reps_per_round": 500,
+ "load1_before_after": [
+  2.43,
+  2.43
+ ],
+ "ns_per_element": {
+  "qsilu (double, loop)": {
+   "median": 0.838,
+   "min": 0.736,
+   "max": 0.967
+  },
+  "qsiluArray": {
+   "median": 1.114,
+   "min": 1.104,
+   "max": 1.776
+  },
+  "qsiluStoreF32": {
+   "median": 3.539,
+   "min": 2.33,
+   "max": 3.711
+  },
+  "qsiluF32 (loop, fround per op)": {
+   "median": 1.489,
+   "min": 1.353,
+   "max": 1.998
+  },
+  "qsiluF32Array": {
+   "median": 1.299,
+   "min": 1.264,
+   "max": 1.449
+  },
+  "qswigluGate": {
+   "median": 1.229,
+   "min": 1.213,
+   "max": 1.585
+  },
+  "qswigluGateF32": {
+   "median": 1.578,
+   "min": 1.564,
+   "max": 1.776
+  },
+  "qsiluDeriv (loop)": {
+   "median": 0.972,
+   "min": 0.897,
+   "max": 1.119
+  },
+  "[rsilu] rsilu (double, loop)": {
+   "median": 1.384,
+   "min": 1.343,
+   "max": 2.266
+  },
+  "[rsilu] rsiluArray": {
+   "median": 1.248,
+   "min": 1.24,
+   "max": 1.493
+  },
+  "[rsilu] rsiluF32 (loop)": {
+   "median": 4.372,
+   "min": 4.274,
+   "max": 5.105
+  },
+  "[rsilu] rswigluGate": {
+   "median": 3.919,
+   "min": 2.919,
+   "max": 4.001
+  },
+  "[rsilu] rswigluGateF32": {
+   "median": 4.163,
+   "min": 4.13,
+   "max": 5.51
+  },
+  "[exact] silu x / (1 + Math.exp(-x)) (loop)": {
+   "median": 2.508,
+   "min": 2.433,
+   "max": 2.957
+  },
+  "[exact] swiglu gate fround(silu(a) * b)": {
+   "median": 2.692,
+   "min": 2.63,
+   "max": 3.375
+  }
+ },
+ "note": "4096 elements, x uniform in [-6, 6]; interleaved rounds, starting function rotates; not niced"
+}

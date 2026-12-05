@@ -1,0 +1,21 @@
+{
+ "format": "nnx-tfm",
+ "version": 1,
+ "kind": "mlp",
+ "name": "mlp-empty",
+ "inputs": {"x": 3},
+ "hidden": [],
+ "act": "rsilu",
+ "bias": false,
+ "outputs": {"n": 1},
+ "weights": {
+  "dtype": "f32",
+  "endian": "little",
+  "align": 64,
+  "base64": "GT2hOi31mD7MW4y+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+  "bytes": 64,
+  "sha256": "13bc01151354bfefcb3c0405f94cc5b131fe5a05af89a40c39d8335c62d62c72",
+  "tensors": [{"name": "mlp.0.weight", "shape": [1, 3], "offset": 0}]
+ },
+ "meta": {"producer": "nnx-tfm 1.7.0"}
+}

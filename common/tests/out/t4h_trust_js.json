@@ -1,0 +1,103 @@
+{
+ "node": "v26.7.0",
+ "routes": {
+  "convert_files-default": {
+   "okAsExpected": true,
+   "refusedFlagged": true,
+   "reasonNamesOptIn": true,
+   "onlyConvertedWritten": true,
+   "marker": []
+  },
+  "cli-default": {
+   "okAsExpected": true,
+   "refusedFlagged": true,
+   "reasonNamesOptIn": true,
+   "onlyConvertedWritten": true,
+   "exit": 2,
+   "exitAsExpected": true,
+   "refusedLines": 7,
+   "marker": [],
+   "refusedLinesAsExpected": true
+  },
+  "tool-default": {
+   "exit": 0,
+   "lines": 8,
+   "specAsExpected": true,
+   "refusedFlagged": true,
+   "marker": [],
+   "ok": true
+  },
+  "convert_files-trusted": {
+   "okAsExpected": true,
+   "refusedFlagged": true,
+   "reasonNamesOptIn": true,
+   "onlyConvertedWritten": true,
+   "marker": [
+    "evil.js top",
+    "evil.js call"
+   ]
+  },
+  "cli-trusted": {
+   "okAsExpected": true,
+   "refusedFlagged": true,
+   "reasonNamesOptIn": true,
+   "onlyConvertedWritten": true,
+   "exit": 2,
+   "exitAsExpected": true,
+   "refusedLines": 6,
+   "marker": [
+    "evil.js top",
+    "evil.js call"
+   ],
+   "refusedLinesAsExpected": true
+  },
+  "tool-trusted": {
+   "exit": 0,
+   "lines": 8,
+   "specAsExpected": true,
+   "refusedFlagged": true,
+   "marker": [
+    "evil.js top",
+    "evil.js call"
+   ],
+   "ok": true
+  },
+  "convert_checkpoint-default": {
+   "ok": false,
+   "refused": true,
+   "reasonNamesOptIn": true,
+   "marker": []
+  }
+ },
+ "checks": {
+  "convert_files-default": {
+   "marker": true,
+   "report": true
+  },
+  "cli-default": {
+   "marker": true,
+   "report": true
+  },
+  "tool-default": {
+   "marker": true,
+   "report": true
+  },
+  "convert_files-trusted": {
+   "marker": true,
+   "report": true
+  },
+  "cli-trusted": {
+   "marker": true,
+   "report": true
+  },
+  "tool-trusted": {
+   "marker": true,
+   "report": true
+  },
+  "convert_checkpoint-default": {
+   "marker": true,
+   "report": true
+  }
+ },
+ "pass": true
+}

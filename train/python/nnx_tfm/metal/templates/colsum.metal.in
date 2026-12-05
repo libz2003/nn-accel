@@ -1,0 +1,54 @@
+// colsum (DESIGN-metal.md §5.3; step 2): the two-level, fixed-shape column sums of the 1-D gradients. Up to two segments per
+// dispatch: segment s = a row-major partial-sum buffer p_s [R_s, W_s] (R_s, W_s, Q_s = ceil(R_s / @P@_CH) are runtime
+// parameters). No floating-point atomics; every sum is nnx_pairwise (a fixed binary-counter tree that depends only on the count).
+//   L1 (this kernel without L2): one thread per (segment, chunk q, column c): l1_s[q][c] = pairwise sum of rows
+//       q CH .. min(R_s, (q + 1) CH) - 1 of column c
+//   L2: one thread per output column: out[c] = pairwise sum over q of l1_s[q][c]; out = [segment 0 columns | segment 1 columns]
+kernel void @K@(
+//@if L2
+    device const float* l1 [[buffer(@B@)]],
+    device float* out [[buffer(@B@)]],
+//@else
+    device const float* p0 [[buffer(@B@)]],
+//@if SEG2
+    device const float* p1 [[buffer(@B@)]],
+//@endif
+    device float* l1 [[buffer(@B@)]],
+//@endif
+    constant long* rp [[buffer(@B@)]],
+    uint gid [[thread_position_in_grid]])
+{
+  const ulong w0 = ulong(rp[NNX_RP_W0]), q0 = ulong(rp[NNX_RP_Q0]);
+  const ulong w1 = ulong(rp[NNX_RP_W1]), q1 = ulong(rp[NNX_RP_Q1]);
+  const ulong n0 = w0 * q0;
+  ulong g = gid;
+//@if L2
+  if (g < w0) {
+    out[g] = nnx_pairwise(l1 + g, q0, w0, false);
+  } else if (g < w0 + w1) {
+    g -= w0;
+    out[w0 + g] = nnx_pairwise(l1 + n0 + g, q1, w1, false);
+  }
+//@else
+//@if MUT_COLSUM_DROP_LAST
+  const bool mut = true;
+//@else
+  const bool mut = false;
+//@endif
+  if (g < n0) {
+    const ulong q = g / w0, c = g - q * w0;
+    const ulong r0 = q * @P@_CH, rows = ulong(rp[NNX_RP_R0]);
+    const ulong n = min(ulong(@P@_CH), rows - r0);
+    l1[g] = nnx_pairwise(p0 + r0 * w0 + c, n, w0, mut && q + 1 == q0);
+  }
+//@if SEG2
+  else if (g < n0 + w1 * q1) {
+    g -= n0;
+    const ulong q = g / w1, c = g - q * w1;
+    const ulong r0 = q * @P@_CH, rows = ulong(rp[NNX_RP_R1]);
+    const ulong n = min(ulong(@P@_CH), rows - r0);
+    l1[n0 + g] = nnx_pairwise(p1 + r0 * w1 + c, n, w1, mut && q + 1 == q1);
+  }
+//@endif
+//@endif
+}

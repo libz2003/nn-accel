@@ -1,0 +1,1278 @@
+{
+ "version": "1.7.0",
+ "ref": "1.3.0",
+ "rosetta": true,
+ "act": {
+  "inputs": 1056860,
+  "js": {
+   "mlpCallsQsiluJs": true,
+   "ownVsQsiluJs": {
+    "values": 1056860,
+    "diff": 0
+   }
+  },
+  "c": {
+   "neon_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "neon_h64": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "neon_h13": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "port_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "port_h13": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "neon_O0_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "contract_fast_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "port_contract_fast_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "trace_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "x86_64_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "x86_64_fma_fast_h85": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   }
+  },
+  "cOtherActs": {
+   "neon_relu": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "neon_rsilu": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "port_relu": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   },
+   "port_rsilu": {
+    "y": {
+     "values": 1056860,
+     "diff": 0
+    },
+    "z": {
+     "values": 1056860,
+     "diff": 0
+    }
+   }
+  },
+  "torch": {
+   "auto": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "eager": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "naive": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "ref": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "emuZ": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "f32eagerVsQsiluF32": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "f32naiveVsQsiluF32": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "f32refVsQsiluF32": {
+    "values": 1056860,
+    "diff": 0
+   },
+   "f32TrainingZDiffersFromSpec": 184188,
+   "info": {
+    "n": 1056860,
+    "torch": "2.13.0",
+    "autoBackendF64Cpu": "eager"
+   }
+  },
+  "coverage": {
+   "yNaN": 2,
+   "yInf": 2,
+   "ySubnormal": 6690,
+   "yNegZero": 2,
+   "tAbove1e6": 194881,
+   "zSubnormal": 2960,
+   "zOverflow": 55673
+  },
+  "pass": true,
+  "seconds": 1.535
+ },
+ "models": {
+  "models": 66,
+  "byGroup": {
+   "random": 40,
+   "wizardSize": 8,
+   "stress": 18
+  },
+  "js": {
+   "rows": 2574,
+   "refDiff": 0,
+   "listDiff": 0,
+   "batchCalls": 48312,
+   "batchRowDiff": 0,
+   "batchListDiff": 0,
+   "emptyListWrote": 0,
+   "traceBatchDiff": 0,
+   "paths": {
+    "sparse": 161786,
+    "dense": 369082,
+    "fix0": 289497,
+    "union": 60528,
+    "rows": 125724
+   },
+   "pass": true
+  },
+  "c": {
+   "items": 132,
+   "jsNoTrace": {
+    "values": 2909868,
+    "diff": 0
+   },
+   "variants": {
+    "neon": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "port": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "neon_O0": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "port_O0": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "neon_O2_generic": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "contract_on": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "contract_fast": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "port_contract_fast": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_port": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_O0": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_assoc": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_recip": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_afn_nsz": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_port_assoc": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_unsafe_assoc": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_unsafe_recip": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_union": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_rows": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_union_port": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_rows_port": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_union_trace": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_rows_trace": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "asan": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "asan_port": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "asan_trace": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_trace": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_fma_fast": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_O0": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_fpfast": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_fpfast_trace": {
+     "values": 2909868,
+     "diff": 0,
+     "traces": 66924,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    }
+   },
+   "negative": {
+    "break16": {
+     "traceDiff": 45708,
+     "diff": 822816,
+     "errors": 0,
+     "caught": true
+    },
+    "gate_nobarrier_fast": {
+     "traceDiff": 0,
+     "diff": 0,
+     "errors": 0,
+     "caught": false
+    },
+    "gate_nobarrier_fast_port": {
+     "traceDiff": 0,
+     "diff": 0,
+     "errors": 0,
+     "caught": false
+    }
+   },
+   "pass": true
+  },
+  "addon": {
+   "models": 66,
+   "rows": 10296,
+   "diff": 0,
+   "traceDiff": 0,
+   "infoAct": [
+    "qsilu"
+   ],
+   "pass": true
+  },
+  "torch": {
+   "py": {
+    "models": 66,
+    "actQsilu": 66,
+    "roundTripSame": 66,
+    "errors": []
+   },
+   "ordDiff": 0,
+   "emuBitDiff": 4877,
+   "emuGateFail": 0,
+   "f32GateFail": 0,
+   "f32Compared": 150018,
+   "values": 215046,
+   "train": {
+    "loss0": 1.0292332172393799,
+    "loss40": 0.4139139950275421,
+    "gradsFinite": true,
+    "eagerVsNaiveGradMax": 2.220446049250313e-16,
+    "gradAtZero": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "mps": {
+     "forwardMaxDiff": 0,
+     "afterStepParamMaxDiff": 1.4901161193847656e-8
+    },
+    "compile": {
+     "maxDiff": 0
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "pass": true,
+  "seconds": 26.628
+ },
+ "before130": {
+  "refSha256": {
+   "tfm/js/tfm.js": "7e4cf013fd6d5e20c5f2e8ba4e65be0ee538d55e469b7f3facd12ce3486c1c17",
+   "tfm/spec/golden/golden.json": "3d6b35797178c654502033a5297ffae2133c1ebdaad0511899f9ad4683207a47"
+  },
+  "oldVersions": {
+   "js": "1.3.0",
+   "c": "1.3.0"
+  },
+  "js": {
+   "models": 66,
+   "byAct": {
+    "relu": 41,
+    "rsilu": 25
+   },
+   "rows": 2574,
+   "outDiff": 0,
+   "listDiff": 0,
+   "batchDiff": 0,
+   "traceDiff": 0,
+   "pass": true
+  },
+  "c": {
+   "now": {
+    "values": 4413903,
+    "diff": 0,
+    "traces": 66924,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "old": {
+    "values": 4413903,
+    "diff": 0,
+    "traces": 66924,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "oldNeon": {
+    "values": 4413903,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "pass": true
+  },
+  "golden": {
+   "old": 6,
+   "now": 10,
+   "prefixSame": true,
+   "selfTest": 0,
+   "added": [
+    "golden-mlp-qsilu",
+    "golden-kv-rmsnorm",
+    "golden-ctx-rmsnorm-bias",
+    "golden-mlp-tanh"
+   ],
+   "pass": true
+  },
+  "oldReaders": {
+   "js": {
+    "code": "E_VALUE",
+    "path": "act"
+   },
+   "python": {
+    "code": "E_VALUE",
+    "path": "act",
+    "version": "1.3.0"
+   },
+   "c": {
+    "code": "E_VALUE",
+    "path": "act"
+   },
+   "pass": true
+  },
+  "pass": true,
+  "seconds": 8.802
+ },
+ "negativeControls": {
+  "c": {
+   "gate_nobarrier_fast": {
+    "selftest": 285,
+    "kprobe": 282,
+    "kprobeGroups": 10048,
+    "qsiludGroup": true
+   },
+   "gate_nobarrier_fast_port": {
+    "selftest": 212,
+    "kprobe": 209,
+    "kprobeGroups": 10048,
+    "qsiludGroup": true
+   },
+   "break16": {
+    "selftest": 96,
+    "kprobe": 95,
+    "kprobeGroups": 1024,
+    "qsiludGroup": true
+   },
+   "gate_nobarrier_off": {
+    "selftest": 0,
+    "kprobe": 0,
+    "kprobeGroups": 0,
+    "qsiludGroup": false
+   },
+   "neon": {
+    "selftest": 0,
+    "kprobe": 0,
+    "kprobeGroups": 0,
+    "qsiludGroup": false
+   },
+   "port": {
+    "selftest": 0,
+    "kprobe": 0,
+    "kprobeGroups": 0,
+    "qsiludGroup": false
+   }
+  },
+  "js": {
+   "qsiluRoundedF32": {
+    "qsiluMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "qsiluMissing": {
+    "qsiluMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "qsiluAChanged": {
+    "qsiluMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qswigluLoad": "E_UNSUPPORTED",
+    "selfTestFailures": 3
+   },
+   "mutants": {
+    "referenceInputs": 1000012,
+    "probeInputs": 8242,
+    "variants": 15,
+    "missed": 0,
+    "equivalentNames": [
+     "canonical (control)",
+     "-(t / D) (control)"
+    ],
+    "minProbeHitsOfDiffering": 1,
+    "byVariant": {
+     "canonical (control)": {
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "qsiluMlpLoad": "loaded",
+      "ok": true
+     },
+     "-(t / D) (control)": {
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "qsiluMlpLoad": "loaded",
+      "ok": true
+     },
+     "a +1 ulp": {
+      "refInputsDiffer": 211325,
+      "probeInputsDiffer": 1819,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "a -1 ulp": {
+      "refInputsDiffer": 211627,
+      "probeInputsDiffer": 1846,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "a in float32": {
+      "refInputsDiffer": 565678,
+      "probeInputsDiffer": 7114,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "2 +1 ulp": {
+      "refInputsDiffer": 508462,
+      "probeInputsDiffer": 3258,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "2 -1 ulp": {
+      "refInputsDiffer": 364072,
+      "probeInputsDiffer": 1708,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "D * t + 2 fused": {
+      "refInputsDiffer": 15027,
+      "probeInputsDiffer": 208,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "a * (t * t)": {
+      "refInputsDiffer": 38337,
+      "probeInputsDiffer": 695,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "reciprocal": {
+      "refInputsDiffer": 78089,
+      "probeInputsDiffer": 1254,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "no guard": {
+      "refInputsDiffer": 152957,
+      "probeInputsDiffer": 214,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "guard 1e7": {
+      "refInputsDiffer": 152956,
+      "probeInputsDiffer": 213,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "max instead of select": {
+      "refInputsDiffer": 1,
+      "probeInputsDiffer": 1,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "float32 QSiLU": {
+      "refInputsDiffer": 999841,
+      "probeInputsDiffer": 8203,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "RSiLU": {
+      "refInputsDiffer": 743997,
+      "probeInputsDiffer": 8230,
+      "qsiluMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     }
+    }
+   },
+   "withoutQsiluJs": {
+    "threw": true,
+    "message": "nnx-tfm: needs crexp.js, rsilu.js, qsilu.js, rtanh.js and sha256.js loaded first",
+    "withAll": true
+   }
+  },
+  "cPatched": {
+   "fma": {
+    "selftest": 31,
+    "kprobeGroups": 1024,
+    "qsiludGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded"
+    }
+   },
+   "fma_port": {
+    "selftest": 23,
+    "kprobeGroups": 1024,
+    "qsiludGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded"
+    }
+   },
+   "aPlus1ulp": {
+    "selftest": 48,
+    "kprobeGroups": 1024,
+    "qsiludGroup": true,
+    "load": {
+     "m40.json": "E_UNSUPPORTED",
+     "m41.json": "E_UNSUPPORTED",
+     "relu": "loaded",
+     "rsilu": "loaded"
+    }
+   },
+   "aPlus1ulp_port": {
+    "selftest": 37,
+    "kprobeGroups": 1024,
+    "qsiludGroup": true,
+    "load": {
+     "m40.json": "E_UNSUPPORTED",
+     "m41.json": "E_UNSUPPORTED",
+     "relu": "loaded",
+     "rsilu": "loaded"
+    }
+   }
+  },
+  "python": {
+   "constAPlus": "E_UNSUPPORTED",
+   "constAMinus": "E_UNSUPPORTED",
+   "constAF32": "E_UNSUPPORTED",
+   "constGuard": "E_UNSUPPORTED",
+   "constOk": "ok",
+   "readQsiluBadJson": "E_UNSUPPORTED",
+   "readReluBadJson": "ok",
+   "readQsiluGood": "ok",
+   "qsiluModuleBad": {
+    "code": "E_UNSUPPORTED",
+    "msg": "E_UNSUPPORTED: qsilu constant differs from the qswiglu definition (DESIGN.md §2.7)"
+   },
+   "pass": true
+  },
+  "pass": true,
+  "seconds": 9.02
+ },
+ "format": {
+  "schema": {
+   "enum": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "default": "relu"
+  },
+  "jsEmbedded": {
+   "enum": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "default": "relu"
+  },
+  "cCompiled": {
+   "neon": {
+    "ffnKind": "qswiglu",
+    "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+    "mlpAct": "relu",
+    "mlpActs": [
+     "relu",
+     "rsilu",
+     "qsilu",
+     "tanh"
+    ],
+    "normKinds": [
+     "layernorm",
+     "rmsnorm"
+    ],
+    "normBiasDefault": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    },
+    "normBiasOffRefused": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    }
+   },
+   "port": {
+    "ffnKind": "qswiglu",
+    "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+    "mlpAct": "relu",
+    "mlpActs": [
+     "relu",
+     "rsilu",
+     "qsilu",
+     "tanh"
+    ],
+    "normKinds": [
+     "layernorm",
+     "rmsnorm"
+    ],
+    "normBiasDefault": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    },
+    "normBiasOffRefused": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    }
+   }
+  },
+  "genRandom": [
+   "relu",
+   "rsilu",
+   "qsilu",
+   "tanh"
+  ],
+  "python": {
+   "specActs": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "specDefault": "relu",
+   "pkgActs": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "pkgDefault": "relu",
+   "version": "1.7.0",
+   "writeNoAct": {
+    "act": "relu",
+    "producer": "nnx-tfm 1.7.0"
+   },
+   "writeQsilu": {
+    "act": "qsilu",
+    "producer": "nnx-tfm 1.7.0"
+   }
+  },
+  "upToDate": {
+   "schemaJs": true,
+   "schemaC": true,
+   "golden": true,
+   "goldenC": true,
+   "probe": true,
+   "bundle": true
+  },
+  "versions": {
+   "js": "1.7.0",
+   "python": "1.7.0",
+   "c": "1.7.0",
+   "addon": "1.7.0"
+  },
+  "jsBuildModelNoAct": "relu",
+  "inspect": {
+   "exit": 0,
+   "act": "qsilu"
+  },
+  "t1Cases": [
+   [
+    "q10",
+    "ok"
+   ],
+   [
+    "q11",
+    "E_VALUE"
+   ],
+   [
+    "q12",
+    "E_VALUE"
+   ],
+   [
+    "v-mq",
+    "ok"
+   ]
+  ],
+  "pass": true,
+  "seconds": 0.841
+ },
+ "seconds": 47,
+ "pass": true
+}

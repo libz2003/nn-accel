@@ -1,0 +1,33 @@
+{
+ "forward_1M_eq_ref": true,
+ "forward_2d_eq_ref": true,
+ "forward_noncontiguous_eq_ref": true,
+ "forward_0d_minus0": true,
+ "forward_empty": true,
+ "backward_eq_g*(1-t*t)_1M_bitwise": true,
+ "backward_never_negative_for_g>0": true,
+ "gradcheck": true,
+ "gradgradcheck": true,
+ "grad_vs_sech2_max_abs": 1.5142952816310435e-15,
+ "grad_vs_sech2_max_abs_at_x": -12.562759374999999,
+ "grad_vs_sech2_max_rel_|x|<=4": 6.829219649136106e-13,
+ "grad_vs_sech2_ok (abs <= 1e-13)": true,
+ "grad_zero_beyond_c_and_inf": true,
+ "clamp_active_points_of_800k_in_17<=|x|<=c": 99574,
+ "grad_zero_where_clamp_acts": true,
+ "grad_nonzero_where_clamp_inactive_and_|x|<=17.5": true,
+ "grad_never_nan_for_non_nan_x": true,
+ "torch_func_grad_eq_autograd": true,
+ "nan_value": true,
+ "nan_input_grad_is_nan": true,
+ "typeerror_for_non_float64": {
+  "float32": true,
+  "float16": true,
+  "bfloat16": true,
+  "int64": true,
+  "numpy array": true,
+  "python float": true
+ },
+ "passed": true,
+ "torch": "2.13.0"
+}

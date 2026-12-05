@@ -1,0 +1,28 @@
+{
+ "format": "nnx-tfm",
+ "version": 1,
+ "kind": "mlp",
+ "name": "mlp11",
+ "inputs": {"x": 7},
+ "hidden": [1, 1],
+ "act": "rsilu",
+ "bias": true,
+ "outputs": {"n": 2},
+ "weights": {
+  "dtype": "f32",
+  "endian": "little",
+  "align": 64,
+  "file": "v-x5.bin",
+  "bytes": 384,
+  "sha256": "40e4d25c708b999a5a7cb2a416b0e3f97800913a5aa8f66faac7379ba215f1dd",
+  "tensors": [
+   {"name": "mlp.0.weight", "shape": [1, 7], "offset": 0},
+   {"name": "mlp.0.bias", "shape": [1], "offset": 64},
+   {"name": "mlp.1.weight", "shape": [1, 1], "offset": 128},
+   {"name": "mlp.1.bias", "shape": [1], "offset": 192},
+   {"name": "mlp.2.weight", "shape": [2, 1], "offset": 256},
+   {"name": "mlp.2.bias", "shape": [2], "offset": 320}
+  ]
+ },
+ "meta": {"producer": "nnx-tfm 1.7.0"}
+}

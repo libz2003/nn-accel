@@ -1,0 +1,47 @@
+{
+ "rounds": 7,
+ "A": {
+  "N-C1F": {
+   "usCtxAi": 1548.1032877604166,
+   "usCtxNew": 1483.962003580729,
+   "usCandAi": 74.78076512140679,
+   "usCandNew": 71.43160319577527,
+   "ratioCtx": 0.9577324009573297,
+   "ratioCand": 0.9582378578663803
+  },
+  "bid4-kv-L3": {
+   "usCtxAi": 731.8840576171875,
+   "usCtxNew": 661.4222412109375,
+   "usCandAi": 64.785010119452,
+   "usCandNew": 62.13710831351902,
+   "ratioCtx": 0.904263477344422,
+   "ratioCand": 0.9594892401931112
+  },
+  "playnetMLP": {
+   "usAi": 116.49644422364983,
+   "usNew": 31.719003497931183,
+   "ratio": 0.27163366841802483,
+   "sink": true
+  }
+ },
+ "B": {
+  "N-C1F": {
+   "hooksCostCtx": 0.9824157021357606,
+   "hooksCostCand": 1.0091805880747664,
+   "crsqrtCostCtx": 0.985983650885925,
+   "crsqrtCostCand": 0.9827509187046949,
+   "crexpCostCtx": 1.0193113963283227,
+   "crexpCostCand": 1.0293931896005797
+  },
+  "bid4-kv-L3": {
+   "hooksCostCtx": 0.9844371997512991,
+   "hooksCostCand": 1.0179305929254698,
+   "crsqrtCostCtx": 1.00391373331319,
+   "crsqrtCostCand": 1.0148328376071385,
+   "crexpCostCtx": 1.0149121706593063,
+   "crexpCostCand": 1.0346241484760732
+  }
+ },
+ "gate": 1.1,
+ "passGate": true
+}

@@ -1,0 +1,23 @@
+{
+ "note": "Speed cost of the integer fast-path entry test (review 2026-11-03, F2): the current crexp.h decides |x| <= 708 on the bit\npattern (scalar crexp__fast_range, NEON vcleq_u64); before, it was fabs(x) <= 708 / vcaleq_f64. Builds one program with\nboth: the current header, and a copy with the old floating-point entry test whose symbols are renamed (crexp -> oldx),\nso both run in the same process, alternating, 31 rounds, thread CPU time, softmax inputs in [-50, 0]. Flags as the native\naddon (-O3 -mcpu=native -ffp-contract=off). Writes tests/out/bench_gate.json (medians, ns per element).",
+ "ns_per_element_median_of_31": {
+  "scalar, old fp entry test": 2.663,
+  "scalar, integer entry test": 2.592,
+  "NEON, old fp entry test": 1.618,
+  "NEON, integer entry test": 1.649
+ },
+ "load_average_before": [
+  16.52880859375,
+  17.89404296875,
+  18.42041015625
+ ],
+ "load_average_after": [
+  16.52880859375,
+  17.89404296875,
+  18.42041015625
+ ],
+ "ratio_integer_over_fp": {
+  "scalar": 0.9733383402177995,
+  "NEON": 1.019159456118665
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "checked": 31186,
+ "head": 95,
+ "ties": 299,
+ "edge_centres": 13,
+ "edge_window": 64,
+ "explicit_missing_from_dump": 0,
+ "stride": 700,
+ "mismatches": 0,
+ "examples": [],
+ "passed": true
+}

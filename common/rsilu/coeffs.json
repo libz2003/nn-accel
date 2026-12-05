@@ -1,0 +1,144 @@
+{
+ "name": "RSiLU",
+ "definition": "RSiLU(x) = max(x, 0) + R(|x|),  R(t) = -t * N(t) / D(t),  N(t) = 1 + n1 t + n2 t^2,  D(t) = 2 + d1 t + ... + d5 t^5",
+ "properties": "R(0) = 0, R'(0) = -1/2: RSiLU is C^1 on R with RSiLU(0) = 0, RSiLU'(0) = 1/2 (like SiLU); D has no real root t >= 0",
+ "n_repr": [
+  "1.0",
+  "-0.16012941218618046",
+  "0.006209027452172914"
+ ],
+ "d_repr": [
+  "2.0",
+  "0.6900671524446602",
+  "0.31241229911831614",
+  "0.14417665035299349",
+  "-0.009610808819943344",
+  "0.008789452745718808"
+ ],
+ "n": [
+  1.0,
+  -0.16012941218618046,
+  0.006209027452172914
+ ],
+ "d": [
+  2.0,
+  0.6900671524446602,
+  0.31241229911831614,
+  0.14417665035299349,
+  -0.009610808819943344,
+  0.008789452745718808
+ ],
+ "n_hex": [
+  "3ff0000000000000",
+  "bfc47f1ede3bd217",
+  "3f796ea31d8d831e"
+ ],
+ "d_hex": [
+  "4000000000000000",
+  "3fe61507b57965ae",
+  "3fd3fe9027e534a2",
+  "3fc27461670e749e",
+  "bf83aed4ec8ee0f6",
+  "3f82003460bda4e7"
+ ],
+ "n_f32": [
+  1.0,
+  -0.16012941300868988,
+  0.006209027487784624
+ ],
+ "d_f32": [
+  2.0,
+  0.6900671720504761,
+  0.312412291765213,
+  0.14417664706707,
+  -0.009610808454453945,
+  0.008789452724158764
+ ],
+ "n_f32_repr": [
+  "1.0",
+  "-0.16012941300868988",
+  "0.006209027487784624"
+ ],
+ "d_f32_repr": [
+  "2.0",
+  "0.6900671720504761",
+  "0.312412291765213",
+  "0.14417664706707",
+  "-0.009610808454453945",
+  "0.008789452724158764"
+ ],
+ "n_f32_hex": [
+  "3f800000",
+  "be23f8f7",
+  "3bcb7519"
+ ],
+ "d_f32_hex": [
+  "40000000",
+  "3f30a83e",
+  "3e9ff481",
+  "3e13a30b",
+  "bc1d76a7",
+  "3c1001a3"
+ ],
+ "deriv_coeffs": {
+  "note": "N'(t) = dn[0] + dn[1] t, D'(t) = dd[0] + ... + dd[4] t^4; each = k * coefficient, rounded once in double",
+  "dn_repr": [
+   "-0.16012941218618046",
+   "0.012418054904345829"
+  ],
+  "dd_repr": [
+   "0.6900671524446602",
+   "0.6248245982366323",
+   "0.43252995105898046",
+   "-0.03844323527977338",
+   "0.04394726372859404"
+  ]
+ },
+ "guard_tmax": 1000000.0,
+ "error_bounds": {
+  "max_abs_value_err_vs_silu": 0.0002618179459650547,
+  "max_abs_deriv_err_vs_silu": 0.00022945815156092842,
+  "c1_norm_sum": 0.0004912760975259831,
+  "active_t": [
+   5.980748674623548,
+   10.587306106233326,
+   26.62874817584431,
+   0.10362892679032404,
+   0.4997727636606352,
+   1.1206285600673913,
+   1.9782209764471868,
+   4.717323306449639
+  ],
+  "active_channel": [
+   "value",
+   "value",
+   "value",
+   "derivative",
+   "derivative",
+   "derivative",
+   "derivative",
+   "derivative"
+  ],
+  "kkt_residual": 1.3869561141938158e-10,
+  "multipliers_all_positive": true,
+  "note": "minimizes ||e||_inf + ||e'||_inf over rationals of this form (first-order/KKT optimal); levels from c1fit.json (mpmath/Newton), re-measured in tests/out/accuracy.json"
+ },
+ "canonical_op_order_double": [
+  "t = |x|; if (t > 1e6) t = 1e6",
+  "N = n2; N = N*t + n1; N = N*t + 1      (separate mul and add, never fma)",
+  "D = d5; D = D*t + d4; D = D*t + d3; D = D*t + d2; D = D*t + d1; D = D*t + 2",
+  "R = (-t * N) / D                        (one IEEE division)",
+  "y = (x < 0 ? 0 : x) + R                 (not fmax: keeps RSiLU(-0) = -0)"
+ ],
+ "canonical_op_order_float32": "same ops, every op in float32 (coefficients rounded to float32); in JS: Math.fround after every op",
+ "canonical_deriv_order_double": [
+  "t, N, D as above; Np = dn1*t + dn0; Dp = dd4; Dp = Dp*t + dd3; ...; Dp = Dp*t + dd0",
+  "q = N / D; Rp = -q - t * (Np - q * Dp) / D",
+  "y' = x > 0 ? 1 + Rp : -Rp   (gives 1/2 at x = 0)"
+ ],
+ "provenance": {
+  "source": "provenance/c1fit.json, key \"sum\" (copy of Wizard runs/swiglu-approx/c1fit/c1fit.json; fit: provenance/c1fit_sum.py on provenance/c1fit.py; plots: provenance/c1fit-plots.png)",
+  "date": "2026-11-03",
+  "objective": "standard C^1 norm ||RSiLU - SiLU||_inf + ||RSiLU' - SiLU'||_inf, constraints f(0) = 0, f'(0) = 1/2 built in"
+ }
+}

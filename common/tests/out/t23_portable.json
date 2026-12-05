@@ -1,0 +1,24 @@
+{
+ "test": "t23_portable",
+ "pass": true,
+ "mode": "git",
+ "files": 1622,
+ "binary": 35,
+ "unreadable": 0,
+ "gone": 0,
+ "login": "checked as a path part",
+ "homeRelative": "checked in UTF-8 result files (REQUIRE_COMPLETE=1)",
+ "hits": 0,
+ "byPattern": {
+  "users": 0,
+  "home": 0,
+  "var-folders": 0,
+  "login": 0,
+  "torchinductor": 0,
+  "email": 0,
+  "token": 0,
+  "home-relative": 0
+ },
+ "places": [],
+ "morePlaces": 0
+}

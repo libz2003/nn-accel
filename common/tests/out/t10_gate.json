@@ -1,0 +1,612 @@
+{
+ "version": "1.7.0",
+ "gate": {
+  "pairs": 1052672,
+  "specialPairs": 2500,
+  "midpointPairs": 400005,
+  "jsMs": 12,
+  "js": {
+   "vsRsiluLibGateF32": {
+    "diff": 0,
+    "first": -1
+   }
+  },
+  "c": {
+   "neon_h85": {
+    "aPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "cPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "hid": {
+     "diff": 0,
+     "first": -1
+    }
+   },
+   "neon_h13": {
+    "aPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "cPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "hid": {
+     "diff": 0,
+     "first": -1
+    }
+   },
+   "port_h85": {
+    "aPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "cPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "hid": {
+     "diff": 0,
+     "first": -1
+    }
+   }
+  },
+  "torch": {
+   "aPrime": {
+    "diff": 0,
+    "first": -1
+   },
+   "cPrime": {
+    "diff": 0,
+    "first": -1
+   },
+   "hid": {
+    "diff": 0,
+    "first": -1
+   },
+   "trainEagerCpu": {
+    "diff": 0,
+    "first": -1
+   }
+  },
+  "oldDoubleGate": {
+   "differ": 531533,
+   "fraction": 0.5049369604207199,
+   "byKind": {
+    "special": {
+     "pairs": 2500,
+     "differ": 830
+    },
+    "midpoint": {
+     "pairs": 400005,
+     "differ": 195101
+    },
+    "random": {
+     "pairs": 650167,
+     "differ": 335602
+    }
+   }
+  },
+  "coverage": {
+   "hidNaN": 160,
+   "hidInf": 7505,
+   "hidSubnormal": 17290,
+   "hidNegZero": 8431,
+   "aBeyondFltMax": 747,
+   "tAbove1e6": 133282
+  },
+  "pass": true
+ },
+ "beforeAfter": {
+  "models": 553,
+  "jsSeconds": 13.092,
+  "byKind": {
+   "relu": {
+    "models": 157,
+    "same": 157,
+    "differ": 0,
+    "outputsSame": 157,
+    "outputsDiffer": 0
+   },
+   "swiglu": {
+    "models": 141,
+    "same": 141,
+    "differ": 0,
+    "outputsSame": 141,
+    "outputsDiffer": 0
+   },
+   "rswiglu": {
+    "models": 129,
+    "same": 0,
+    "differ": 129,
+    "outputsSame": 13,
+    "outputsDiffer": 116
+   },
+   "mlp-rsilu": {
+    "models": 64,
+    "same": 64,
+    "differ": 0,
+    "outputsSame": 64,
+    "outputsDiffer": 0
+   },
+   "mlp-relu": {
+    "models": 62,
+    "same": 62,
+    "differ": 0,
+    "outputsSame": 62,
+    "outputsDiffer": 0
+   }
+  },
+  "manifest": {
+   "made": "2026-11-04",
+   "madeWith": {
+    "version": "1.0.0",
+    "tfmJsSha256": "a9eec156f2ab35bb4fc18782888df808fdc2e6fb1f5ff9ef921fd125c433f9d4",
+    "runJsSegSha256": "e2ada43192276995f289963dbaa763b7fa097cda06afd693c0401c239822ec51"
+   },
+   "rswigluAt1_0_0VsNow": {
+    "models": 129,
+    "modelsWithOutputDiff": 116,
+    "values": 8606038,
+    "valuesDiffer": 2504492,
+    "traces": 29970,
+    "tracesDiffer": 29866
+   },
+   "entries": 553,
+   "structureMismatch": 0
+  },
+  "c": {
+   "neon": {
+    "values": 22327228,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "port": {
+    "values": 22327228,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "pass": true
+ },
+ "negativeControls": {
+  "gate_nobarrier_fast": {
+   "selftest": 285,
+   "kprobe": 282,
+   "kprobeGroups": 10048,
+   "ffnGroup": true,
+   "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_NO_BARRIER"
+  },
+  "gate_nobarrier_fast_port": {
+   "selftest": 212,
+   "kprobe": 209,
+   "kprobeGroups": 10048,
+   "ffnGroup": true,
+   "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_NO_BARRIER -DNNX_NO_NEON"
+  },
+  "break10": {
+   "selftest": 38,
+   "kprobe": 37,
+   "kprobeGroups": 64,
+   "ffnGroup": true,
+   "flags": "-O3 -mcpu=native -ffp-contract=off -DNNX_TRACE -DNNX_TEST_BREAK=10"
+  },
+  "gate_nobarrier_off": {
+   "selftest": 0,
+   "kprobe": 0,
+   "kprobeGroups": 0,
+   "ffnGroup": false,
+   "flags": "-O3 -mcpu=native -ffp-contract=off -DRSILU_NO_BARRIER"
+  },
+  "float32FmaInstructions": {
+   "production": 0,
+   "noBarrierContractFast": 52,
+   "contractFastWithBarriers": 0
+  },
+  "jsRsiluF32Rounded": {
+   "rswigluLoad": "E_UNSUPPORTED",
+   "reluLoad": "loaded",
+   "selfTestFailures": 2
+  },
+  "jsRsiluF32Missing": {
+   "rswigluLoad": "E_UNSUPPORTED",
+   "reluLoad": "loaded",
+   "selfTestFailures": 2
+  },
+  "jsRsiluF32Variants": {
+   "referenceInputs": 1000011,
+   "probeInputs": 4118,
+   "variants": 47,
+   "caughtOrEquivalentOk": 47,
+   "missed": 0,
+   "equivalent": 2,
+   "equivalentNames": [
+    "canonical (control)",
+    "rounding x left out"
+   ],
+   "minProbeHitsOfDiffering": 1,
+   "byVariant": {
+    "canonical (control)": {
+     "refInputsDiffer": 0,
+     "probeInputsDiffer": 0,
+     "rswigluLoad": "loaded",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n0 +1 ulp": {
+     "refInputsDiffer": 512397,
+     "probeInputsDiffer": 2408,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n0 -1 ulp": {
+     "refInputsDiffer": 457513,
+     "probeInputsDiffer": 1826,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n1 +1 ulp": {
+     "refInputsDiffer": 23237,
+     "probeInputsDiffer": 676,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n1 -1 ulp": {
+     "refInputsDiffer": 23826,
+     "probeInputsDiffer": 654,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n1 in double": {
+     "refInputsDiffer": 2996,
+     "probeInputsDiffer": 70,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n2 +1 ulp": {
+     "refInputsDiffer": 220466,
+     "probeInputsDiffer": 579,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n2 -1 ulp": {
+     "refInputsDiffer": 220139,
+     "probeInputsDiffer": 602,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "n2 in double": {
+     "refInputsDiffer": 3818,
+     "probeInputsDiffer": 37,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d0 +1 ulp": {
+     "refInputsDiffer": 491216,
+     "probeInputsDiffer": 1646,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d0 -1 ulp": {
+     "refInputsDiffer": 395044,
+     "probeInputsDiffer": 890,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d1 +1 ulp": {
+     "refInputsDiffer": 4097,
+     "probeInputsDiffer": 168,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d1 -1 ulp": {
+     "refInputsDiffer": 4306,
+     "probeInputsDiffer": 161,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d1 in double": {
+     "refInputsDiffer": 1856,
+     "probeInputsDiffer": 79,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d2 +1 ulp": {
+     "refInputsDiffer": 2477,
+     "probeInputsDiffer": 84,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d2 -1 ulp": {
+     "refInputsDiffer": 2864,
+     "probeInputsDiffer": 100,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d2 in double": {
+     "refInputsDiffer": 770,
+     "probeInputsDiffer": 25,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d3 +1 ulp": {
+     "refInputsDiffer": 3871,
+     "probeInputsDiffer": 181,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d3 -1 ulp": {
+     "refInputsDiffer": 3518,
+     "probeInputsDiffer": 146,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d3 in double": {
+     "refInputsDiffer": 988,
+     "probeInputsDiffer": 35,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d4 +1 ulp": {
+     "refInputsDiffer": 1381,
+     "probeInputsDiffer": 29,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d4 -1 ulp": {
+     "refInputsDiffer": 956,
+     "probeInputsDiffer": 35,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d4 in double": {
+     "refInputsDiffer": 115,
+     "probeInputsDiffer": 5,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d5 +1 ulp": {
+     "refInputsDiffer": 226884,
+     "probeInputsDiffer": 714,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d5 -1 ulp": {
+     "refInputsDiffer": 227327,
+     "probeInputsDiffer": 710,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "d5 in double": {
+     "refInputsDiffer": 1440,
+     "probeInputsDiffer": 16,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding x left out": {
+     "refInputsDiffer": 0,
+     "probeInputsDiffer": 0,
+     "rswigluLoad": "loaded",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding N1.mul left out": {
+     "refInputsDiffer": 15772,
+     "probeInputsDiffer": 169,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding N1.add left out": {
+     "refInputsDiffer": 13853,
+     "probeInputsDiffer": 205,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding N0.mul left out": {
+     "refInputsDiffer": 11997,
+     "probeInputsDiffer": 388,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding N0.add left out": {
+     "refInputsDiffer": 39007,
+     "probeInputsDiffer": 361,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D4.mul left out": {
+     "refInputsDiffer": 14818,
+     "probeInputsDiffer": 165,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D4.add left out": {
+     "refInputsDiffer": 15704,
+     "probeInputsDiffer": 154,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D3.mul left out": {
+     "refInputsDiffer": 10704,
+     "probeInputsDiffer": 132,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D3.add left out": {
+     "refInputsDiffer": 12106,
+     "probeInputsDiffer": 174,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D2.mul left out": {
+     "refInputsDiffer": 5473,
+     "probeInputsDiffer": 76,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D2.add left out": {
+     "refInputsDiffer": 6344,
+     "probeInputsDiffer": 98,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D1.mul left out": {
+     "refInputsDiffer": 6559,
+     "probeInputsDiffer": 132,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D1.add left out": {
+     "refInputsDiffer": 7619,
+     "probeInputsDiffer": 171,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D0.mul left out": {
+     "refInputsDiffer": 3725,
+     "probeInputsDiffer": 122,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D0.add left out": {
+     "refInputsDiffer": 73054,
+     "probeInputsDiffer": 551,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding R.mul left out": {
+     "refInputsDiffer": 63123,
+     "probeInputsDiffer": 666,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding R.div left out": {
+     "refInputsDiffer": 3724,
+     "probeInputsDiffer": 122,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "rounding y left out": {
+     "refInputsDiffer": 74436,
+     "probeInputsDiffer": 1139,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "no guard": {
+     "refInputsDiffer": 251575,
+     "probeInputsDiffer": 68,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "max instead of select": {
+     "refInputsDiffer": 1,
+     "probeInputsDiffer": 1,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    },
+    "double RSiLU rounded once": {
+     "refInputsDiffer": 144389,
+     "probeInputsDiffer": 1513,
+     "rswigluLoad": "E_UNSUPPORTED",
+     "reluLoad": "loaded",
+     "ok": true
+    }
+   }
+  },
+  "pass": true
+ },
+ "guard": {
+  "python": {
+   "oldRefused": "E_UNSUPPORTED",
+   "oldPath": "meta.producer",
+   "oldMessage": "E_UNSUPPORTED at meta.producer: rswiglu became the float32 gate in nnx-tfm 1.1.0; this file was written by nnx-tfm 1.0.0 (double gate): re-export it with nnx-tfm >= 1.1.0 (DESIGN.md §2.7)",
+   "newProducer": "nnx-tfm 1.7.0",
+   "metaKept": true,
+   "sameModelId": true,
+   "sameTensors": true,
+   "torchLoads": "TfmModel",
+   "pass": true
+  },
+  "js": {
+   "old": "E_UNSUPPORTED",
+   "new": "loaded"
+  },
+  "addon": {
+   "old": "E_UNSUPPORTED",
+   "new": "loaded"
+  },
+  "c": {
+   "old": "E_UNSUPPORTED",
+   "new": "loaded"
+  },
+  "pass": true
+ },
+ "seconds": 39,
+ "pass": true
+}

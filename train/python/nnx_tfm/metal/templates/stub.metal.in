@@ -1,0 +1,8 @@
+// The stub-block arm (DESIGN-metal.md §9.3): one thread writes one float of the dispatch's output. The ops dispatch it in place
+// of every forward kernel (debug.stub), with the same allocations and the same number of dispatches; nothing is computed.
+kernel void @K@(
+    device float* y [[buffer(@B@)]],
+    uint tid [[thread_position_in_grid]])
+{
+  if (tid == 0) { y[0] = 0.0f; }
+}

@@ -1,0 +1,23 @@
+{
+ "ms_per_fwd_plus_bwd_kernel_pair": {
+  "contract_off (library)": {
+   "median": 0.3314,
+   "min": 0.2686,
+   "max": 0.5211
+  },
+  "contract_allowed (before fix)": {
+   "median": 0.3725,
+   "min": 0.2673,
+   "max": 0.4524
+  }
+ },
+ "shape_u": [
+  1024,
+  23,
+  170
+ ],
+ "rounds": 10,
+ "iters": 30,
+ "wall_seconds": 0.2,
+ "note": "kernels only (no autograd); MPS shared with running trainings"
+}

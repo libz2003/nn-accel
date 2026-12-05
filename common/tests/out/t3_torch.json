@@ -1,0 +1,138 @@
+{
+ "structures": 200,
+ "tfm": 187,
+ "mlp": 13,
+ "qswigluStructures": 40,
+ "rmsStructures": 40,
+ "rmsBias": {
+  "off": 19,
+  "on": 21
+ },
+ "outputs": 122975,
+ "maxErr": {
+  "emu": 0.0,
+  "f64": 1.2425837021379903e-06,
+  "f32": 5.874076581175542e-06
+ },
+ "gates": {
+  "emu": 1e-06,
+  "f64": 0.0001,
+  "f32": 0.001,
+  "mps": 0.002
+ },
+ "identityMismatch": 0,
+ "emuOutputsNotBitIdentical": 0,
+ "failures": [],
+ "negativeControls": {
+  "swap_ln12": {
+   "cases": 6,
+   "caught": 6,
+   "byOutputs": 6,
+   "byIdentity": 0,
+   "minErr": 0.27519893110173194
+  },
+  "eps_f32": {
+   "cases": 6,
+   "caught": 6,
+   "byOutputs": 0,
+   "byIdentity": 6,
+   "minErr": 0.0
+  },
+  "eps_div10": {
+   "cases": 6,
+   "caught": 6,
+   "byOutputs": 6,
+   "byIdentity": 6,
+   "minErr": 0.00018209138349599424
+  },
+  "swap_heads": {
+   "cases": 6,
+   "caught": 6,
+   "byOutputs": 6,
+   "byIdentity": 0,
+   "minErr": 0.8657138820807007
+  },
+  "shuffle_type": {
+   "cases": 6,
+   "caught": 6,
+   "byOutputs": 6,
+   "byIdentity": 0,
+   "minErr": 0.14222188326573795
+  }
+ },
+ "rmsNegativeControls": {
+  "ln_as_rms": {
+   "cases": 3,
+   "byOutputs": 3,
+   "jsErrors": 0,
+   "byOutputsByBias": {
+    "true": 3
+   },
+   "minErr": 0.22644618623411897
+  },
+  "rms_as_ln": {
+   "cases": 6,
+   "byOutputs": 6,
+   "jsErrors": 0,
+   "byOutputsByBias": {
+    "true": 3,
+    "false": 3
+   },
+   "minErr": 0.3605127691319541
+  }
+ },
+ "pytorch": {
+  "exportTwiceSameBin": true,
+  "exportTwiceSameJson": true,
+  "exportLoadBitwise": true,
+  "cacheVsMaskedFullMaxErr": 3.4969927958921014e-15,
+  "cacheVsMaskedFullOk": true,
+  "adamwLossDown": true,
+  "compile": {
+   "relu": {
+    "maxErr": 3.725290298461914e-07,
+    "gradMaxErr": 9.691575542092323e-08
+   },
+   "swiglu": {
+    "maxErr": 2.384185791015625e-07,
+    "gradMaxErr": 7.450580596923828e-08
+   },
+   "rswiglu": {
+    "maxErr": 5.960464477539062e-07,
+    "gradMaxErr": 8.940696716308594e-08
+   },
+   "qswiglu": {
+    "maxErr": 4.172325134277344e-07,
+    "gradMaxErr": 7.450580596923828e-08
+   }
+  },
+  "compileOk": true
+ },
+ "mps": {
+  "structures": 5,
+  "maxErr": 5.175902439428363e-07,
+  "ok": true,
+  "rmsStructures": 4,
+  "rmsMaxErr": 8.979256928776264e-07,
+  "rswigluTrainStepGradRelErr": 4.4898590090269863e-07,
+  "qswigluTrainStepGradRelErr": 5.252849746284483e-07
+ },
+ "epsBound": {
+  "cpuFloat32Finite": true,
+  "mpsFloat32Finite": true,
+  "below2pow126Rejected": true
+ },
+ "rsiluNoBytecode": {
+  "pycacheWritten": false,
+  "flagRestored": true,
+  "controlPycacheWritten": true
+ },
+ "qsiluNoBytecode": {
+  "pycacheWritten": false,
+  "flagRestored": true,
+  "controlPycacheWritten": true
+ },
+ "seconds": 42.2,
+ "skippedParts": [],
+ "pass": true
+}

@@ -1,0 +1,65 @@
+{
+ "generated": true,
+ "parity": true,
+ "js_global": true,
+ "nan_controls": true,
+ "hard_cases": true,
+ "fast_error": true,
+ "fast_error_search": true,
+ "fastexpf_generated": true,
+ "fastexpf_sweep": true,
+ "fastexpf_fma": true,
+ "fastexpf_js": true,
+ "fastexpf_js_all": true,
+ "fastexpf_pyref": true,
+ "fastexpf_parity": true,
+ "only_fastexpf": false,
+ "all_passed": true,
+ "exit_status": {},
+ "skipped": {
+  "bench_c": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  },
+  "accurate_rate": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  },
+  "other_exp": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  },
+  "bench_gate": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  },
+  "bench_js": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  },
+  "fastexpf_bench_c": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  },
+  "fastexpf_bench_js": {
+   "skipped": "SKIP_BENCH",
+   "needs": [],
+   "pass": null
+  }
+ },
+ "skippedParts": [
+  "bench_c",
+  "accurate_rate",
+  "other_exp",
+  "bench_gate",
+  "bench_js",
+  "fastexpf_bench_c",
+  "fastexpf_bench_js"
+ ]
+}

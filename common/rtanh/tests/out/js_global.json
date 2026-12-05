@@ -1,0 +1,12 @@
+{
+ "global_script": true,
+ "esm_default": true,
+ "esm_named": true,
+ "mjs_up_to_date": true,
+ "esm_type_module_project": true,
+ "rtanh_minus0": true,
+ "rtanh_nan": true,
+ "rtanh_inf": true,
+ "rtanh_min_subnormal": true,
+ "passed": true
+}

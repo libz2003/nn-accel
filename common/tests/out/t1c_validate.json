@@ -1,0 +1,31 @@
+{
+ "cases": 1130,
+ "mismatches": 0,
+ "pathsDifferCvsJs": 0,
+ "pathsDifferCvsPy": 0,
+ "valid": 80,
+ "dumpsEqual": 80,
+ "modelIdsEqual": 80,
+ "localeSame": 1130,
+ "bad": [],
+ "byExpected": {
+  "ok": 80,
+  "E_SCHEMA": 747,
+  "E_UNSUPPORTED": 69,
+  "E_VALUE": 186,
+  "E_FORMAT": 32,
+  "E_VERSION": 2,
+  "E_SHAPE": 10,
+  "E_CHECKSUM": 1,
+  "E_NONFINITE": 3
+ },
+ "python": "ok",
+ "cSchemaUpToDate": true,
+ "cGoldenUpToDate": true,
+ "cProbeUpToDate": true,
+ "localeProbe": {
+  "default": "1.5",
+  "de_DE": "1,5"
+ },
+ "pass": true
+}

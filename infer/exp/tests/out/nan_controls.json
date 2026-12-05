@@ -1,0 +1,131 @@
+{
+ "note": "NaN under -fno-honor-nans (review 2026-11-03, F2), with negative controls. No predefined macro reveals\n-fno-honor-nans, so crexp.h cannot reject it; instead NaN is recognised by its bit pattern (slow path) and the fast-path\nentry test |x| <= 708 is an integer comparison. This test builds a small program (crexp, crexp_array, crexp_d2 on NaNs\nwith sign / payload, read through volatile so nothing is folded at compile time; plus crexp_selftest()) in several\nconfigurations, from the current header and from two patched copies that restore the earlier code:\n  old_slow_nan_test: `if (x != x) return x + x;` in crexp__slow (reported by the review: NaN -> +0 on arm64)\n  old_fp_entry_test: `fabs(x) <= CREXP__FAST_LIM` as the fast-path entry (found while fixing: on x86_64 NaN with a payload\n                     entered the fast path and came out as an ordinary number)\nExpected: the current header gives quiet NaN with the same sign and payload everywhere and crexp_selftest() == 0; each\npatched copy fails somewhere, and wherever it fails crexp_selftest() reports it. Writes tests/out/nan_controls.json.\nExit status: 0 only if passed, 1 otherwise.",
+ "results": {
+  "current": {
+   "arm64 -O3 -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "arm64 -O0 -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "arm64 -O3 -fno-honor-nans no fma": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 0,
+    "fma": 0
+   },
+   "arm64 -O3 (default)": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "x86_64 -O3 -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 0,
+    "fma": 0
+   },
+   "x86_64 -O3 -mfma -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 0,
+    "fma": 1
+   }
+  },
+  "old_slow_nan_test": {
+   "arm64 -O3 -fno-honor-nans": {
+    "wrong_nan_results": 20,
+    "selftest": 8,
+    "neon": 1,
+    "fma": 1
+   },
+   "arm64 -O0 -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "arm64 -O3 -fno-honor-nans no fma": {
+    "wrong_nan_results": 10,
+    "selftest": 4,
+    "neon": 0,
+    "fma": 0
+   },
+   "arm64 -O3 (default)": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "x86_64 -O3 -fno-honor-nans": {
+    "wrong_nan_results": 10,
+    "selftest": 4,
+    "neon": 0,
+    "fma": 0
+   },
+   "x86_64 -O3 -mfma -fno-honor-nans": {
+    "wrong_nan_results": 10,
+    "selftest": 4,
+    "neon": 0,
+    "fma": 1
+   }
+  },
+  "old_fp_entry_test": {
+   "arm64 -O3 -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "arm64 -O0 -fno-honor-nans": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "arm64 -O3 -fno-honor-nans no fma": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 0,
+    "fma": 0
+   },
+   "arm64 -O3 (default)": {
+    "wrong_nan_results": 0,
+    "selftest": 0,
+    "neon": 1,
+    "fma": 1
+   },
+   "x86_64 -O3 -fno-honor-nans": {
+    "wrong_nan_results": 4,
+    "selftest": 2,
+    "neon": 0,
+    "fma": 0
+   },
+   "x86_64 -O3 -mfma -fno-honor-nans": {
+    "wrong_nan_results": 4,
+    "selftest": 2,
+    "neon": 0,
+    "fma": 1
+   }
+  }
+ },
+ "current_all_correct": true,
+ "negative_controls": {
+  "old_slow_nan_test": {
+   "configs_with_wrong_nans": 4,
+   "selftest_catches_every_failure": true
+  },
+  "old_fp_entry_test": {
+   "configs_with_wrong_nans": 2,
+   "selftest_catches_every_failure": true
+  }
+ },
+ "passed": true
+}

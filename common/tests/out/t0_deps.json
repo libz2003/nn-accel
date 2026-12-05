@@ -1,0 +1,62 @@
+{
+ "crexpSelfTest": 0,
+ "rsiluCoeffs": true,
+ "rsiluF32Coeffs": {
+  "float32Hex": true,
+  "rsiluF32VsOwn": {
+   "inputs": 200000,
+   "differ": 0
+  }
+ },
+ "qsiluConst": {
+  "aHex": "3ffb4dd0800ddac2",
+  "aF32Hex": "3fda6e84",
+  "tmax": 1000000,
+  "qsiluF32VsOwn": {
+   "inputs": 200000,
+   "differ": 0
+  },
+  "ok": true,
+  "qsiluVsOwn": {
+   "inputs": 200000,
+   "differ": 0
+  }
+ },
+ "rtanhConst": {
+  "cHex": "4033100000000000",
+  "constsHex": true,
+  "tfmConstsOk": true,
+  "rtanhVsOwn": {
+   "inputs": 200000,
+   "differ": 0
+  },
+  "probe": {
+   "inputs": 4160,
+   "differ": 0
+  },
+  "ok": true
+ },
+ "nnxSelfTest": 0,
+ "embeddedSchema": true,
+ "goldenUpToDate": true,
+ "crsqrtVsMathSqrt": {
+  "inputs": 499834,
+  "differ": 0
+ },
+ "crsqrtWithFaultyMathSqrt": {
+  "inputs": 499834,
+  "wrong": 0,
+  "stats": {
+   "sqrtFix": 200074,
+   "sqrtExact": 0,
+   "mlp": {
+    "sparse": 13,
+    "dense": 27,
+    "fix0": 0,
+    "union": 0,
+    "rows": 0
+   }
+  }
+ },
+ "pass": true
+}

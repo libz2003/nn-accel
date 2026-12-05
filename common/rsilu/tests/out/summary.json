@@ -1,0 +1,23 @@
+{
+ "literals": true,
+ "parity": true,
+ "js_global": true,
+ "accuracy": true,
+ "torch_cpu": true,
+ "torch_mps": true,
+ "compile": true,
+ "q_literals": true,
+ "q_parity": true,
+ "q_js_global": true,
+ "q_accuracy": true,
+ "q_torch_cpu": true,
+ "q_torch_mps": true,
+ "q_compile": true,
+ "all_passed": true,
+ "this_run": "all",
+ "this_run_passed": true,
+ "exit_status": {},
+ "skipped": {
+  "benchmarks": "SKIP_BENCH"
+ }
+}

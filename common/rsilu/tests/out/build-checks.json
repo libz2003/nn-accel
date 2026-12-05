@@ -1,0 +1,54 @@
+{
+ "o3_off": {
+  "flags": "-O3 -mcpu=native -ffp-contract=off",
+  "fused_fp_instructions": 0
+ },
+ "o3_fast": {
+  "flags": "-O3 -mcpu=native -ffp-contract=fast",
+  "fused_fp_instructions": 0
+ },
+ "o3_on": {
+  "flags": "-O3 -mcpu=native -ffp-contract=on",
+  "fused_fp_instructions": 0
+ },
+ "o3_off_nobarrier": {
+  "flags": "-O3 -mcpu=native -ffp-contract=off -DRSILU_NO_BARRIER",
+  "fused_fp_instructions": 0
+ },
+ "o3_on_nobarrier": {
+  "flags": "-O3 -mcpu=native -ffp-contract=on -DRSILU_NO_BARRIER",
+  "fused_fp_instructions": 0
+ },
+ "o3_portable": {
+  "flags": "-O3 -mcpu=native -ffp-contract=off -DRSILU_NO_NEON",
+  "fused_fp_instructions": 0
+ },
+ "o3_portable_fast": {
+  "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_NO_NEON",
+  "fused_fp_instructions": 0
+ },
+ "o3_fast_generic_barrier": {
+  "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_GENERIC_BARRIER",
+  "fused_fp_instructions": 0
+ },
+ "o3_fpmodel_fast": {
+  "flags": "-O3 -mcpu=native -ffp-model=fast",
+  "fused_fp_instructions": 0
+ },
+ "o0": {
+  "flags": "-O0 -ffp-contract=off",
+  "fused_fp_instructions": 0
+ },
+ "o2_cxx": {
+  "flags": "-O2 -ffp-contract=fast",
+  "fused_fp_instructions": 0
+ },
+ "o3_fast_nobarrier_EXPECTED_FAIL": {
+  "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_NO_BARRIER",
+  "fused_fp_instructions": 343
+ },
+ "fast_math_rejected": true,
+ "finite_math_only_rejected": true,
+ "disassembler": "otool -tv",
+ "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+}

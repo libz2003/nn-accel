@@ -1,0 +1,53 @@
+{
+ "note": "v = e^x / 2^q in [0.997, 2); err = s + yl - v; bound = proven |err| bound (tools/gen_constants.py)",
+ "E": 1.6543612251060553e-23,
+ "fma_main": {
+  "records": 2563252,
+  "max_abs_err": 1.3892151736861766e-23,
+  "log2_max_abs_err": -75.93007610867124,
+  "argmax_x": -414.51555200571744,
+  "max_err_ulps": 6.256468938550504e-08,
+  "max_rel_err": 7.578943732476367e-24,
+  "proven_bound_abs": 1.5905669578556578e-23,
+  "log2_proven_bound": -75.73480507633951,
+  "within_bound": true,
+  "rn_of_s_plus_yl_wrong_without_test": 0
+ },
+ "fma_hard": {
+  "records": 1047343,
+  "max_abs_err": 1.2407747842702512e-23,
+  "log2_max_abs_err": -76.09310490989265,
+  "argmax_x": -0.002707996417452485,
+  "max_err_ulps": 5.960449198166271e-08,
+  "max_rel_err": 6.959540211720568e-24,
+  "proven_bound_abs": 1.5905669578556578e-23,
+  "log2_proven_bound": -75.73480507633951,
+  "within_bound": true,
+  "rn_of_s_plus_yl_wrong_without_test": 186032
+ },
+ "nofma_main": {
+  "records": 2563252,
+  "max_abs_err": 1.3781278306573635e-23,
+  "log2_max_abs_err": -75.94163646845853,
+  "argmax_x": -578.0928714055163,
+  "max_err_ulps": 6.206535984617412e-08,
+  "max_rel_err": 7.515953480675293e-24,
+  "proven_bound_abs": 1.5589285100516627e-23,
+  "log2_proven_bound": -75.76379141252552,
+  "within_bound": true,
+  "rn_of_s_plus_yl_wrong_without_test": 0
+ },
+ "nofma_hard": {
+  "records": 1047343,
+  "max_abs_err": 1.2407747238912103e-23,
+  "log2_max_abs_err": -76.0931049800976,
+  "argmax_x": -0.002711402604974536,
+  "max_err_ulps": 5.960449198166271e-08,
+  "max_rel_err": 6.635365286283784e-24,
+  "proven_bound_abs": 1.5589285100516627e-23,
+  "log2_proven_bound": -75.76379141252552,
+  "within_bound": true,
+  "rn_of_s_plus_yl_wrong_without_test": 185988
+ },
+ "passed": true
+}

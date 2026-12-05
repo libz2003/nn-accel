@@ -1,0 +1,77 @@
+{
+ "date": "2026-11-04T23:54:00.777Z",
+ "node": "v26.7.0",
+ "v8": "14.6.202.34-node.28",
+ "rounds": 15,
+ "reps_per_round": 50,
+ "load1_before": 2.36,
+ "ns_per_element": {
+  "softmax [-20, 0]": {
+   "fastexpf (loop)": {
+    "median": 30.92,
+    "best": 30.7,
+    "worst": 32.82
+   },
+   "fastexpfArray": {
+    "median": 32.84,
+    "best": 30.62,
+    "worst": 36.92
+   },
+   "Math.fround(Math.exp) (loop)": {
+    "median": 2.48,
+    "best": 2.45,
+    "worst": 2.52
+   },
+   "Math.fround(crexp) (loop)": {
+    "median": 6.72,
+    "best": 6.59,
+    "worst": 6.83
+   }
+  },
+  "[-87, 88]": {
+   "fastexpf (loop)": {
+    "median": 31,
+    "best": 30.51,
+    "worst": 31.74
+   },
+   "fastexpfArray": {
+    "median": 31.05,
+    "best": 30.59,
+    "worst": 31.37
+   },
+   "Math.fround(Math.exp) (loop)": {
+    "median": 2.3,
+    "best": 2.29,
+    "worst": 2.37
+   },
+   "Math.fround(crexp) (loop)": {
+    "median": 6.64,
+    "best": 6.58,
+    "worst": 6.79
+   }
+  },
+  "[-1, 1]": {
+   "fastexpf (loop)": {
+    "median": 32.62,
+    "best": 31.7,
+    "worst": 33.2
+   },
+   "fastexpfArray": {
+    "median": 32.74,
+    "best": 32.09,
+    "worst": 33.29
+   },
+   "Math.fround(Math.exp) (loop)": {
+    "median": 2.37,
+    "best": 2.26,
+    "worst": 2.53
+   },
+   "Math.fround(crexp) (loop)": {
+    "median": 6.61,
+    "best": 6.56,
+    "worst": 7.04
+   }
+  }
+ },
+ "load1_after": 2.49
+}

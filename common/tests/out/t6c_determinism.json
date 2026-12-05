@@ -1,0 +1,98 @@
+{
+ "models": 27,
+ "realNets": [
+  "runs__v5-tfm-full__nextjs__nets__N-C1F.json",
+  "runs__v5-tfm-full__nextjs__nets__bid4-kv-L3.json",
+  "runs__tfm-online__run2__lanes__3p__snapshots__v42__play.json"
+ ],
+ "addon": "cf4fd845100703adf8876f0413b3f75f99f44475cb5a6b0ced546bbe19cf479a",
+ "nativeEqualsJs": true,
+ "secondPass": true,
+ "reversedOrder": true,
+ "singleVsBatch": true,
+ "contextReuse": true,
+ "traceBuildSameOutputs": true,
+ "interleaved": true,
+ "afterGcReload": true,
+ "workerThreads": true,
+ "trace": {
+  "calls": 408,
+  "equal": 408
+ },
+ "apiEdges": {
+  "checks": 124,
+  "failed": 0,
+  "mlpModels": 8,
+  "candModels": 8,
+  "bad": []
+ },
+ "cThreads": [
+  {
+   "model": "runs__v5-tfm-full__nextjs__nets__N-C1F.json",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "926fd4e954e2df3e850f282c63d382188e850611ab49901443245ae258eeebd2"
+  },
+  {
+   "model": "runs__v5-tfm-full__nextjs__nets__bid4-kv-L3.json",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "32fe8bef6e5cdbfb3e8ab39d597b784bf1934c3fd752732d2b4507bab587e372"
+  },
+  {
+   "model": "runs__tfm-online__run2__lanes__3p__snapshots__v42__play.json",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "17a229d3dabf7858132b2e636d8a508f1e15bf90999649c7beca7fe7dd27b6b0"
+  },
+  {
+   "model": "random0",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "b2700b5bab91ed6073a3bf3d5b52c7b95a39f2167c6fb3f95c0bf847e0285ca8"
+  },
+  {
+   "model": "random1",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "d1deb17cb6d1466618bd24fdef923caabf6a1c54791c17aa60d4cd1618f5f3e6"
+  },
+  {
+   "model": "random2",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "772cf49c0d11a4f2ac4f2e637407685f6fa430bb02246e4871152e883df68219"
+  },
+  {
+   "model": "randommlp0",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "4986da206a5a8e0ad1ecc4eab4b20fd254b641baddae35cd19994d50cb03c211"
+  },
+  {
+   "model": "randommlp1",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "4176f6af12abb6b62fddfed14a6621954e1b0523399528b7a8f8384cb73dd26b"
+  },
+  {
+   "model": "nets__3pcg2-bid-gap-d20.json",
+   "threads": 4,
+   "same": true,
+   "fails": 0,
+   "sha256": "2fb1c833458fe1fa43791e7de40ceb0c65bdb67b4f8dd5c33a53304f38180001"
+  }
+ ],
+ "cThreadsMlp": 3,
+ "seconds": 2,
+ "pass": true,
+ "skippedParts": []
+}

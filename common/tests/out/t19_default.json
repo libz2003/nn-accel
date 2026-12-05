@@ -1,0 +1,1383 @@
+{
+ "parts": {
+  "b1": {
+   "ok": true,
+   "rows": [
+    {
+     "norm": "layernorm",
+     "shape": "pooled",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 0,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "layernorm",
+     "shape": "pooled",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 0,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "layernorm",
+     "shape": "kv",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 0,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "layernorm",
+     "shape": "kv",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 0,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "layernorm",
+     "shape": "ctx",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 0,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "layernorm",
+     "shape": "ctx",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 0,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "shape": "pooled",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "shape": "pooled",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "shape": "kv",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "shape": "kv",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "shape": "ctx",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "shape": "ctx",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm_bias",
+     "shape": "pooled",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm_bias",
+     "shape": "pooled",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm_bias",
+     "shape": "kv",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm_bias",
+     "shape": "kv",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm_bias",
+     "shape": "ctx",
+     "dtype": "torch.float32",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "export_load": {
+      "mfc_token_none": true,
+      "load_default": true,
+      "load_outputs_equal": true
+     },
+     "export_load_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm_bias",
+     "shape": "ctx",
+     "dtype": "torch.float64",
+     "state_equal": true,
+     "extra_state_keys": 5,
+     "outputs_equal": true,
+     "grads_equal": true,
+     "info_default": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_torch": {
+      "requested": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "prepare_none": true,
+     "copies": {
+      "deepcopy": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "whole_save_load": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      },
+      "deepcopy_to_cpu": {
+       "token_none": true,
+       "block_backend_none": true,
+       "outputs_equal": true
+      }
+     },
+     "copies_ok": true,
+     "ok": true
+    }
+   ],
+   "cases": 18,
+   "failed": [],
+   "warnings": [],
+   "metal_modules": [],
+   "rng_same_as_torch": {
+    "layernorm": true,
+    "rmsnorm": true,
+    "rmsnorm_bias": true
+   },
+   "seconds": 0.9,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "b1t": {
+   "ok": true,
+   "rows": [
+    {
+     "norm": "layernorm",
+     "info": {
+      "requested": "default",
+      "default": "torch",
+      "used": "torch",
+      "reason": null
+     },
+     "info_ok": true,
+     "outputs_equal": true,
+     "token_none": true,
+     "copy_info_ok": true,
+     "ok": true
+    },
+    {
+     "norm": "rmsnorm",
+     "info": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "info_ok": true,
+     "outputs_equal": true,
+     "token_none": true,
+     "copy_info_ok": true,
+     "ok": true
+    }
+   ],
+   "warnings": [],
+   "metal_modules": [],
+   "table": {
+    "layernorm": "torch",
+    "rmsnorm": "auto"
+   },
+   "seconds": 0.6,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "named": {
+   "auto": {
+    "first_forward_warnings": [
+     "nnx_tfm: block_backend 'auto' uses the PyTorch block (metal unavailable)"
+    ],
+    "second_forward_warnings": [],
+    "outputs_equal_torch": true,
+    "info": {
+     "requested": "auto",
+     "used": "torch",
+     "reason": "metal unavailable"
+    },
+    "ok": true
+   },
+   "metal": {
+    "error": {
+     "code": "E_UNSUPPORTED",
+     "path": "block_backend"
+    },
+    "ok": true
+   },
+   "default": {
+    "token_none": true,
+    "warnings": [],
+    "info": {
+     "requested": "default",
+     "default": "auto",
+     "used": "torch",
+     "reason": "device: cpu"
+    },
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 1.0,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "plan": {
+   "tokens": {
+    "default": "mf89144e7793dc9c7",
+    "auto": "maebb9cff32873792",
+    "metal": "m091494a222da2a2c"
+   },
+   "default": {
+    "key": [
+     "",
+     ""
+    ],
+    "error": [
+     null,
+     null
+    ],
+    "warnings": [
+     [],
+     []
+    ],
+    "info": {
+     "requested": "default",
+     "used": "torch",
+     "reason": "metal unavailable"
+    },
+    "ok": true
+   },
+   "auto": {
+    "key": [
+     "",
+     ""
+    ],
+    "error": [
+     null,
+     null
+    ],
+    "warnings": [
+     [
+      "nnx_tfm: block_backend 'auto' uses the PyTorch block (metal unavailable)"
+     ],
+     []
+    ],
+    "info": {
+     "requested": "auto",
+     "used": "torch",
+     "reason": "metal unavailable"
+    },
+    "ok": true
+   },
+   "metal": {
+    "key": [
+     null,
+     null
+    ],
+    "error": [
+     {
+      "code": "E_UNSUPPORTED",
+      "path": "block_backend"
+     },
+     {
+      "code": "E_UNSUPPORTED",
+      "path": "block_backend"
+     }
+    ],
+    "warnings": [
+     [],
+     []
+    ],
+    "info": {
+     "requested": "metal",
+     "used": "torch",
+     "reason": "metal unavailable"
+    },
+    "ok": true
+   },
+   "tokens_distinct": true,
+   "ok": true,
+   "seconds": 1.0,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "fit": {
+   "f1": {
+    "diff": {
+     "block_backend_used": [
+      "torch",
+      "metal"
+     ],
+     "tuning_sha256": [
+      null,
+      "abababababababababababababababababababababababababababababababab"
+     ]
+    },
+    "ok": true
+   },
+   "f2": {
+    "diff": {},
+    "settings_backend": [
+     "torch",
+     null
+    ],
+    "ok": true
+   },
+   "f3": {
+    "error": "SettingsMismatch: resume across block backends: the checkpoint ran ('torch', None), this run runs ('metal', 'abababababababababababababababababababababababababababababababab'): refused (the trajectory would change)",
+    "error_again": "SettingsMismatch: resume across block backends: the checkpoint ran ('torch', None), this run runs ('metal', 'abababababababababababababababababababababababababababababababab'): refused (the trajectory would change)",
+    "t_after": 2,
+    "init_ok": true,
+    "params_equal_ckpt": true,
+    "opt_steps_equal_ckpt": true,
+    "phase_idle": true,
+    "ok": true
+   },
+   "f3_same": {
+    "steps": 3,
+    "status": "done",
+    "backend": [
+     "torch",
+     null
+    ],
+    "ok": true
+   },
+   "f4": {
+    "error": "SettingsMismatch: resume with different settings {'block_backend_used': ('torch', 'metal'), 'tuning_sha256': (None, 'abababababababababababababababababababababababababababababababab')}: refused (the trajectory would ch",
+    "prepared": [
+     [
+      64,
+      5,
+      5,
+      true
+     ]
+    ],
+    "ok": true
+   },
+   "f5": {
+    "error": "FitError: metal_shape (5, 5): metal_prepare gave ('metal', 'abababababababababababababababababababababababababababababababab'), the first training forward ran ('torch', None) (the training batches have another ",
+    "error_again": "FitError: metal_shape (5, 5): metal_prepare gave ('metal', 'abababababababababababababababababababababababababababababababab'), the first training forward ran ('torch', None) (the training batches have another ",
+    "record_at_init": [
+     "metal",
+     "abababababababababababababababababababababababababababababababab"
+    ],
+    "t_after": 0,
+    "ok": true
+   },
+   "f6": {
+    "backend": [
+     "n/a",
+     null
+    ],
+    "ok": true
+   },
+   "f7": {
+    "backend": [
+     "torch",
+     null
+    ],
+    "metal_modules": [],
+    "metal_rec": null,
+    "ok": true
+   },
+   "f8": {
+    "i": {
+     "cache": true,
+     "source": "run dir",
+     "no_file": true,
+     "ok": true
+    },
+    "ii": {
+     "cache": true,
+     "budget_s": 7,
+     "source": "caller's tune.configure",
+     "results_metal": {
+      "tune_cache": "train/tmp/t19/fit/caller.json",
+      "source": "caller's tune.configure"
+     },
+     "ok": true
+    },
+    "iii": {
+     "cache": true,
+     "source": "run dir",
+     "ok": true
+    },
+    "ok": true
+   },
+   "f9": {
+    "fit_version": "1.3.0",
+    "compared_tail": [
+     "block_backend_used",
+     "tuning_sha256"
+    ],
+    "from_dict": [
+     22,
+     1
+    ],
+    "bad_refused": "FitError: metal_shape must be None or (C, K) with ints C >= 1, K >= 0, got (0, 1)",
+    "run_only": true,
+    "ok": true
+   },
+   "f10": {
+    "records": {
+     "results": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ],
+     "ckpt": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ],
+     "best": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ]
+    },
+    "validations": 3,
+    "val_which": "ema",
+    "eval_forwards": 9,
+    "status": "done",
+    "ok": true
+   },
+   "f11": {
+    "adds": {
+     "status": "done",
+     "steps": 3,
+     "prepared": [
+      [
+       64,
+       5,
+       5,
+       true
+      ]
+     ],
+     "backend": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ],
+     "ok": true
+    },
+    "drops": {
+     "status": "done",
+     "steps": 3,
+     "prepared": [
+      [
+       64,
+       5,
+       5,
+       true
+      ]
+     ],
+     "backend": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ],
+     "ok": true
+    },
+    "ok": true
+   },
+   "f12": {
+    "backend": [
+     "n/a",
+     null
+    ],
+    "status": "done",
+    "ok": true
+   },
+   "f13": {
+    "with_metal_shape": {
+     "status": "done",
+     "steps": 3,
+     "prepared": [
+      [
+       64,
+       5,
+       5,
+       true
+      ]
+     ],
+     "backend": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ],
+     "ok": true,
+     "ckpt_record": [
+      null,
+      null
+     ]
+    },
+    "without": {
+     "status": "done",
+     "steps": 3,
+     "prepared": [],
+     "backend": [
+      "metal",
+      "abababababababababababababababababababababababababababababababab"
+     ],
+     "ok": true,
+     "ckpt_record": [
+      null,
+      null
+     ]
+    },
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 1.3,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "mech": {
+   "ok": true,
+   "cases": {
+    "construct_cpu": {
+     "token_none": true,
+     "reg": 0,
+     "frag": 0,
+     "sync": 1,
+     "ok": true
+    },
+    "no_apply": {
+     "token_none": true,
+     "reason": "not registered: every parameter is on MPS but the model was not moved as a whole; move it once with model.to(\"mps\")",
+     "ok": true
+    },
+    "register": {
+     "token_set": true,
+     "reg": [
+      "default"
+     ],
+     "probes": 1,
+     "info": {
+      "requested": "default",
+      "default": "auto",
+      "used": null,
+      "reason": "not planned yet"
+     },
+     "plan_requested": "default",
+     "ok": true
+    },
+    "second_apply": {
+     "same_token": true,
+     "ok": true
+    },
+    "copies": {
+     "same_token": {
+      "deepcopy": true,
+      "copy": true,
+      "whole_save_load": true
+     },
+     "registrations": 0,
+     "ok": true
+    },
+    "forward": {
+     "calls_during": {
+      "reg": 0,
+      "frag": 0,
+      "sync": 0
+     },
+     "compile": {
+      "ok": true,
+      "equal_eager": true
+     },
+     "info": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "ok": true
+    },
+    "off": {
+     "token_none": true,
+     "info": {
+      "requested": "default",
+      "default": "auto",
+      "used": "torch",
+      "reason": "device: cpu"
+     },
+     "ok": true
+    },
+    "back": {
+     "same_token": true,
+     "ok": true
+    },
+    "disable": {
+     "token_set": true,
+     "env_disable": true,
+     "registrations": 1,
+     "probes": 0,
+     "ok": true
+    },
+    "unavailable": {
+     "token_set": true,
+     "registrations": 1,
+     "probes": 0,
+     "ok": true
+    },
+    "bad_env": {
+     "raised": "JSONDecodeError",
+     "token_none": true,
+     "reason": "not registered: the registration raised JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) (NNX_METAL_TUNING / NNX_METAL_DISABLE are read at registration); fix it, then move the model once with model.to(\"mps\")",
+     "reason_copy_off": "not registered: every parameter is on MPS but the model was not moved as a whole; move it once with model.to(\"mps\")",
+     "reason_src_after_copy": "not registered: the registration raised JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1) (NNX_METAL_TUNING / NNX_METAL_DISABLE are read at registration); fix it, then move the model once with model.to(\"mps\")",
+     "reason_off_after_raise": "device: cpu",
+     "reason_mps_after_raise": "not registered: every parameter is on MPS but the model was not moved as a whole; move it once with model.to(\"mps\")",
+     "registrations_before_fix": 0,
+     "token_after_fix": true,
+     "reason_after_fix": "device: cpu",
+     "registrations_after_fix": 1,
+     "reason_off": "device: cpu",
+     "reason_mps_again": "not registered: every parameter is on MPS but the model was not moved as a whole; move it once with model.to(\"mps\")",
+     "ok": true
+    },
+    "fresh_load": {
+     "reg": [
+      "default"
+     ],
+     "token_set": true,
+     "registered_here": true,
+     "probes": 1,
+     "info_requested": "default",
+     "ok": true,
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    }
+   },
+   "nnx_warnings": [],
+   "other_warnings": 0,
+   "seconds": 2.9,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "extra": {
+   "rmsnorm": {
+    "want": [
+     1,
+     0
+    ],
+    "taken": {
+     "int64": null,
+     "float32": null,
+     "float64": null
+    },
+    "refused": {
+     "other_bias_int64": "RuntimeError: RMSNorm.load_state_dict: state tensor([1, 1]) is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused",
+     "other_bias_float32": "RuntimeError: RMSNorm.load_state_dict: state tensor([1., 1.]) is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused",
+     "other_kind": "RuntimeError: RMSNorm.load_state_dict: state tensor([0, 0]) is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused",
+     "wrong_shape": "RuntimeError: RMSNorm.load_state_dict: state tensor([1, 0, 1]) is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused",
+     "complex": "RuntimeError: RMSNorm.load_state_dict: state tensor([1.+0.j, 0.+0.j]) is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused",
+     "non_tensor": "RuntimeError: RMSNorm.load_state_dict: state [1, 0] is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused"
+    },
+    "extra_keys": 5,
+    "whole": {
+     "as_is": null,
+     "float64": null,
+     "other_bias": "RuntimeError: RMSNorm.load_state_dict: state tensor([1, 1]) is not this module's [1, 0] ([rmsnorm, bias off]); a state of another norm kind or bias setting is refused"
+    },
+    "ok": true
+   },
+   "rmsnorm_bias": {
+    "want": [
+     1,
+     1
+    ],
+    "taken": {
+     "int64": null,
+     "float32": null,
+     "float64": null
+    },
+    "refused": {
+     "other_bias_int64": "RuntimeError: RMSNorm.load_state_dict: state tensor([1, 0]) is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused",
+     "other_bias_float32": "RuntimeError: RMSNorm.load_state_dict: state tensor([1., 0.]) is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused",
+     "other_kind": "RuntimeError: RMSNorm.load_state_dict: state tensor([0, 1]) is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused",
+     "wrong_shape": "RuntimeError: RMSNorm.load_state_dict: state tensor([1, 1, 1]) is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused",
+     "complex": "RuntimeError: RMSNorm.load_state_dict: state tensor([1.+0.j, 1.+0.j]) is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused",
+     "non_tensor": "RuntimeError: RMSNorm.load_state_dict: state [1, 1] is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused"
+    },
+    "extra_keys": 5,
+    "whole": {
+     "as_is": null,
+     "float64": null,
+     "other_bias": "RuntimeError: RMSNorm.load_state_dict: state tensor([1, 0]) is not this module's [1, 1] ([rmsnorm, bias on]); a state of another norm kind or bias setting is refused"
+    },
+    "ok": true
+   },
+   "ok": true,
+   "seconds": 0.5,
+   "torch": "2.13.0",
+   "rc": 0
+  }
+ },
+ "torch": "2.13.0",
+ "pass": true,
+ "seconds": 10.0
+}

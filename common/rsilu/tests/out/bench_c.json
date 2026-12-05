@@ -1,0 +1,35 @@
+{
+ "flags": "-std=c11 -O3 -mcpu=native -ffp-contract=off -fno-fast-math -Wall -Wextra -Werror",
+ "machine": "Apple M5 Pro",
+ "default_barriers": {
+  "neon": 1,
+  "barrier": 1,
+  "ns_per_element_best_of_rounds": {
+   "rsilu_d scalar": 1.708,
+   "rsilu_d_array (rsilu_d2, NEON 2 lanes)": 0.923,
+   "rsilu_d_store_f": 0.96,
+   "rsilu_f scalar": 1.714,
+   "rsilu_f_array (rsilu_f4, NEON 4 lanes)": 0.413,
+   "rswiglu_d_gate": 1.017,
+   "rswiglu_f_gate": 0.567,
+   "rswiglu_ff_gate": 0.496,
+   "rsilu_d_deriv scalar": 3.133
+  }
+ },
+ "no_barrier": {
+  "neon": 1,
+  "barrier": 0,
+  "ns_per_element_best_of_rounds": {
+   "rsilu_d scalar": 0.872,
+   "rsilu_d_array (rsilu_d2, NEON 2 lanes)": 0.889,
+   "rsilu_d_store_f": 0.903,
+   "rsilu_f scalar": 0.423,
+   "rsilu_f_array (rsilu_f4, NEON 4 lanes)": 0.443,
+   "rswiglu_d_gate": 0.978,
+   "rswiglu_f_gate": 0.557,
+   "rswiglu_ff_gate": 0.441,
+   "rsilu_d_deriv scalar": 1.574
+  }
+ },
+ "note": "best of 9 rounds x 2000 reps over 4096 L1-resident elements, x uniform in [-6, 6]; other jobs were running (nice 10)"
+}

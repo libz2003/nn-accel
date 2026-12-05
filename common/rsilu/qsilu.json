@@ -1,0 +1,57 @@
+{
+ "name": "QSiLU",
+ "definition": "QSiLU(x) = max(x, 0) + R(|x|),  R(t) = -t / (2 + a t^2);  equivalently x / (2 + a x^2) for x < 0 and x - x / (2 + a x^2) for x >= 0, i.e. x * (1/2 + a x|x| / (2 (2 + a x^2)))",
+ "family": "rational SiLU family of this library: R(t) = -t N(t) / D(t) with N = 1 (degree 0) and D = 2 + 0 t + a t^2 (degree 2): the '0/2' form (RSiLU is the '2/5' form, coeffs.json)",
+ "properties": "R(0) = 0, R'(0) = -1/2: QSiLU is C^1 on R with QSiLU(0) = 0, QSiLU'(0) = 1/2 (like SiLU); QSiLU''(0) = 0 (SiLU: 1/2); D >= 2 > 0 for all t; the tail decays like -1/(a |x|) for x -> -inf (SiLU decays exponentially)",
+ "a_repr": "1.7064976694215805",
+ "a": 1.7064976694215805,
+ "a_hex": "3ffb4dd0800ddac2",
+ "a_hexfloat": "0x1.b4dd0800ddac2p+0",
+ "a_f32": 1.7064976692199707,
+ "a_f32_repr": "1.7064976692199707",
+ "a_f32_hex": "3fda6e84",
+ "a_f32_hexfloat": "0x1.b4dd080000000p+0",
+ "n": [
+  1.0
+ ],
+ "d": [
+  2.0,
+  0.0,
+  1.7064976694215805
+ ],
+ "guard_tmax": 1000000.0,
+ "error_bounds": {
+  "max_abs_value_err_vs_silu": 0.0802420882442086,
+  "value_err_at_abs_x": 5.62035,
+  "max_abs_deriv_err_vs_silu": 0.05120704164351833,
+  "deriv_err_at_abs_x": 0.9673,
+  "c1_norm_sum": 0.13144912988772695,
+  "min_value_x<0": -0.2706463389588607,
+  "min_at_x": -1.0825899999999997,
+  "value_at_-3_-6_-20": [
+   -0.1728262018645129,
+   -0.09458662445842365,
+   -0.029214179425028405
+  ],
+  "note": "from fit02.json (numpy grid of t in [0, 4000], step 5e-5 on [0, 40]); re-measured in tests/out/q_accuracy.json"
+ },
+ "canonical_op_order_double": [
+  "t = |x|; if (t > 1e6) t = 1e6",
+  "D = a*t; D = D*t; D = D + 2          (a*t first, then *t; separate mul and add, never fma)",
+  "R = (-t) / D                         (one IEEE division; the numerator -t is exact)",
+  "y = (x < 0 ? 0 : x) + R              (not fmax: keeps QSiLU(-0) = -0)"
+ ],
+ "canonical_op_order_float32": "x' = f32(x), a' = f32(a); the same ops, every op in float32; in JS: Math.fround after every op",
+ "canonical_deriv_order_double": [
+  "t as above; u = a*t; u = u*t          (the same product as in D)",
+  "D = u + 2; q = D*D; Rp = -((2 - u) / q)      (R'(t) = -(2 - a t^2) / D^2; one division)",
+  "y' = x > 0 ? 1 + Rp : -Rp            (gives 1/2 at x = 0)"
+ ],
+ "training_equivalence": "the RT02 training code (Wizard runs/v5-tfm-full/ratglu02/lib/rq_gate.py) computes D = t*a + 0.0; D = D*t + 2 and R = (-t) / D with t = where(x < 0, -x, x) + 0.0 clamped at 1e6: t*a = a*t, and + 0.0 is exact because t*a >= +0 (NaN stays NaN), so it is the canonical double / float32 order above bit for bit",
+ "provenance": {
+  "source": "provenance/fit02.json, key \"x/(2+a x²)：C¹ 和范数最优\" (copy of Wizard runs/swiglu-approx/fit02/fit02.json; fit: provenance/fit02.py; plot: provenance/fit02.png)",
+  "date": "2026-11-04",
+  "objective": "C^1 norm ||QSiLU - SiLU||_inf + ||QSiLU' - SiLU'||_inf over the single parameter a (D = 2 + a t^2, N = 1); coarse scan of a in [0.005, 20] (8000 values, coarse t grid), then 80 golden-section steps on the fine t grid",
+  "local_check": "Wizard runs/v5-tfm-full/ratglu02/tests/test_gate.out: the C^1 norm at a +- 1e-3 and a +- 1e-4 is larger than at a; re-checked in tests/out/q_accuracy.json"
+ }
+}

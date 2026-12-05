@@ -1,0 +1,203 @@
+{
+ "py": {
+  "files": [
+   "__init__.py",
+   "attn_bwd.py",
+   "config.py",
+   "gen.py",
+   "interim.py",
+   "ops.py",
+   "plan.py",
+   "reference.py",
+   "rms_defaults.py",
+   "tune.py"
+  ],
+  "violations": []
+ },
+ "templates": {
+  "files": [
+   "templates/attn_fwd.metal.in",
+   "templates/attn_stream_bwd.metal.in",
+   "templates/attn_stream_fwd.metal.in",
+   "templates/bwd_attn.metal.in",
+   "templates/bwd_ffn.metal.in",
+   "templates/bwd_mm.metal.in",
+   "templates/bwd_qkv.metal.in",
+   "templates/colsum.metal.in",
+   "templates/ff2_reg.metal.in",
+   "templates/ffn.metal.in",
+   "templates/ffn_reg.metal.in",
+   "templates/frag_probe.metal.in",
+   "templates/gates.metal.in",
+   "templates/ln_bwd_rows.metal.in",
+   "templates/ln_mm.metal.in",
+   "templates/ln_mm_reg.metal.in",
+   "templates/mm_common.metal.in",
+   "templates/mm_rows.metal.in",
+   "templates/row_stats.metal.in",
+   "templates/stub.metal.in",
+   "templates/wgrad.metal.in"
+  ],
+  "violations": []
+ },
+ "candidates": {
+  "fields": 50,
+  "missing": [],
+  "default_not_a_candidate": [],
+  "unknown_keys": [],
+  "ok": true
+ },
+ "judging_env": {},
+ "judging_env_checked": [
+  "NNX_WIDEN_K",
+  "NNX_SHADOW_MODE",
+  "NNX_WIDEN_SURVEY",
+  "NNX_F14_PAIRED",
+  "NNX_F14_LAZY",
+  "NNX_G2CONF_JUDGED",
+  "NNX_G2CONF_TAU",
+  "NNX_METAL_TUNING",
+  "NNX_METAL_DISABLE"
+ ],
+ "runtime": {
+  "fields": {
+   "wgrad.rows": [
+    "P B64: 512 -> 1",
+    "P B1024: 512 -> 1",
+    "P B8192: 512 -> 1024",
+    "X B512: 512 -> 1"
+   ],
+   "wgrad.segs": [
+    "P B64: 16 -> 1",
+    "P B1024: 16 -> 1",
+    "P B8192: 16 -> 1",
+    "X B512: 16 -> 1"
+   ],
+   "wgrad.part_mb": [
+    "P B64: 256 -> 1",
+    "P B1024: 256 -> 1",
+    "P B8192: 256 -> 1",
+    "X B512: 256 -> 1"
+   ]
+  },
+  "never_acting": [],
+  "ok": true
+ },
+ "gate_excerpt_sha256": {
+  "qswiglu": "9e531ce706c17542757ae1b1d346502fb446346ff234837a434edd4ab4e6b51d",
+  "rswiglu": "0f4a96259720b4dce88e039fff1f7361df89a01a3159c30fac3274043ff93404"
+ },
+ "gate_excerpt_literals_skipped": true,
+ "generated": {
+  "cases": 200,
+  "generated": 200,
+  "rejected_by_validate": 427,
+  "gen_errors": [],
+  "literal_violations": [],
+  "float_literals": [],
+  "binding_violations": [],
+  "const_violations": [],
+  "gate_violations": [],
+  "max_bindings": 24,
+  "kernels_seen": [
+   "attn_fwd_inf",
+   "attn_fwd_tr",
+   "attn_stream_bwd_a",
+   "attn_stream_bwd_b",
+   "attn_stream_fwd_inf",
+   "attn_stream_fwd_tr",
+   "bwd_attn",
+   "bwd_ffn",
+   "bwd_mm_dhid",
+   "bwd_mm_do",
+   "bwd_mm_dxt1",
+   "bwd_mm_dxt2",
+   "bwd_qkv",
+   "colsum1",
+   "colsum2",
+   "ff2_res",
+   "ffn_inf",
+   "ffn_tr",
+   "ln_bwd_1",
+   "ln_bwd_2",
+   "ln_mm_inf",
+   "ln_mm_tr",
+   "mm_rows_ff1_inf",
+   "mm_rows_ff1_tr",
+   "mm_rows_ff2",
+   "mm_rows_proj",
+   "mm_rows_qkv_inf",
+   "mm_rows_qkv_tr",
+   "row_stats",
+   "wgrad",
+   "wgrad_red"
+  ],
+  "redrawn": 132,
+  "fell_back_to_default": 2,
+  "ok": true
+ },
+ "sensitivity": {
+  "bases": 18,
+  "constants": 400,
+  "constants_unexplained": [],
+  "run_param_slot_constants (exempt: indices into the NNX_RP array, \u00a73.7)": [
+   "NNX_RP_B",
+   "NNX_RP_C",
+   "NNX_RP_GA",
+   "NNX_RP_K",
+   "NNX_RP_KV",
+   "NNX_RP_N",
+   "NNX_RP_NQB",
+   "NNX_RP_Q0",
+   "NNX_RP_Q1",
+   "NNX_RP_R0",
+   "NNX_RP_R1",
+   "NNX_RP_ROFF",
+   "NNX_RP_SEGA",
+   "NNX_RP_W0",
+   "NNX_RP_W1"
+  ],
+  "tuning_fields": 94,
+  "tuning_fields_unused_forward": [],
+  "tuning_fields_unused_backward_only (step 2, reported)": [
+   "save.attn"
+  ],
+  "tuning_fields_runtime_only (step 2-wgrad, reported: wi runtime parameters)": [
+   "wgrad.part_mb",
+   "wgrad.rows",
+   "wgrad.segs"
+  ],
+  "hw_constants": {
+   "MMA": 8,
+   "MMA_ELEMS": 64,
+   "SIMD": 32,
+   "TG_MEM_BYTES": 32768,
+   "FLOAT_BYTES": 4,
+   "TG_ARRAY_ALIGN": 16,
+   "MAX_THREADS": 1024,
+   "MAX_SG": 32,
+   "MAX_BINDINGS": 31,
+   "MAX_BUFFER_BYTES": 41747087360,
+   "N_QKV": 3,
+   "INT_BYTES": 8
+  },
+  "limits_constants": {
+   "ACC_MAX_HARD": 20,
+   "ACC_MAX_TUNER": 24,
+   "ATTN_LANES_MAX": 32,
+   "ROW_TILE_MAX": 1024,
+   "KEY_HASH_CHARS": 16,
+   "SRC_HASH_CHARS": 64,
+   "SUM_STACK": 40,
+   "LN_BWD_ROWS_MAX": 64,
+   "MM_BLOCK_THR_DEFAULT": 3072,
+   "MM_BLOCK_AUTO_DEFAULT": 64
+  },
+  "errors": [],
+  "error_count": 0,
+  "ok": true
+ },
+ "pass": true,
+ "needs_impl": [],
+ "seconds": 39.0
+}

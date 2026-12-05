@@ -1,0 +1,107 @@
+{
+ "date": "2026-11-26 13:32 EST",
+ "flags": "-std=c11 -O3 -mcpu=native -ffp-contract=off -fno-fast-math -Wall -Wextra -Werror",
+ "machine": "Apple M5 Pro",
+ "load1_before_between_after": [
+  4.74,
+  4.6,
+  4.6
+ ],
+ "neon": {
+  "neon": 1,
+  "barrier": 1,
+  "rounds": 21,
+  "reps_per_round": 1000,
+  "ns_per_element": {
+   "MLP step rtanh (act + Y + float z)": {
+    "median": 1.604,
+    "min": 1.6,
+    "max": 1.834
+   },
+   "MLP step relu": {
+    "median": 0.128,
+    "min": 0.121,
+    "max": 0.156
+   },
+   "MLP step rsilu": {
+    "median": 0.732,
+    "min": 0.73,
+    "max": 0.74
+   },
+   "MLP step qsilu": {
+    "median": 0.337,
+    "min": 0.336,
+    "max": 0.341
+   },
+   "rtanh_d scalar loop": {
+    "median": 3.618,
+    "min": 3.603,
+    "max": 3.715
+   },
+   "rtanh_d_array": {
+    "median": 1.588,
+    "min": 1.584,
+    "max": 1.592
+   },
+   "rtanh_d_store_f": {
+    "median": 1.622,
+    "min": 1.617,
+    "max": 1.654
+   },
+   "[reference] libm tanh scalar loop": {
+    "median": 2.24,
+    "min": 2.236,
+    "max": 2.265
+   }
+  }
+ },
+ "portable": {
+  "neon": 0,
+  "barrier": 1,
+  "rounds": 21,
+  "reps_per_round": 1000,
+  "ns_per_element": {
+   "MLP step rtanh (act + Y + float z)": {
+    "median": 3.666,
+    "min": 3.647,
+    "max": 3.724
+   },
+   "MLP step relu": {
+    "median": 0.096,
+    "min": 0.091,
+    "max": 0.117
+   },
+   "MLP step rsilu": {
+    "median": 1.366,
+    "min": 1.36,
+    "max": 1.381
+   },
+   "MLP step qsilu": {
+    "median": 0.626,
+    "min": 0.621,
+    "max": 0.848
+   },
+   "rtanh_d scalar loop": {
+    "median": 3.624,
+    "min": 3.604,
+    "max": 3.7
+   },
+   "rtanh_d_array": {
+    "median": 3.62,
+    "min": 3.606,
+    "max": 3.717
+   },
+   "rtanh_d_store_f": {
+    "median": 3.625,
+    "min": 3.615,
+    "max": 3.693
+   },
+   "[reference] libm tanh scalar loop": {
+    "median": 2.254,
+    "min": 2.235,
+    "max": 2.29
+   }
+  }
+ },
+ "note": "median / min / max over interleaved rounds (starting kernel rotates); each round 1000 reps over 4096 L1-resident elements, x uniform in [-6, 6]; MLP step = act in double + Y store + float z store (as nnx_fwd.c mlp_act); not niced; preliminary unless the load was low"
+}

@@ -1,0 +1,14 @@
+{
+ "node": "v26.7.0",
+ "ns_per_element_best_of_9": {
+  "rsilu (double)": 1.787,
+  "rsiluArray": 1.992,
+  "rsiluStoreF32": 1.776,
+  "rsiluF32 (fround per op)": 5.505,
+  "rswigluGate": 2.407,
+  "rswigluGateF32": 5.464,
+  "rsiluDeriv": 2.839,
+  "silu exact (x / (1 + Math.exp(-x)))": 3.258
+ },
+ "note": "4096 elements, x uniform in [-6, 6]; other jobs were running"
+}

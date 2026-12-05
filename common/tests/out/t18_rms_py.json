@@ -1,0 +1,519 @@
+{
+ "version": "1.7.0",
+ "a7": {
+  "rms": {
+   "bias_False": {
+    "builtRms": true,
+    "writtenNorm": {
+     "kind": "rmsnorm",
+     "eps": 1e-05
+    },
+    "writtenCanonical": true,
+    "loadedRms": true,
+    "stateEqual": true,
+    "outputsEqual": true,
+    "kwContradict": {
+     "norm_layernorm": true,
+     "norm_bias_other": true,
+     "mfc_norm_layernorm": true
+    },
+    "kwAgree": true,
+    "loadKw": {
+     "norm_layernorm": true,
+     "norm_bias_other": true,
+     "agree": true
+    },
+    "legacy": {
+     "absent": {
+      "configNorm": {
+       "kind": "rmsnorm",
+       "eps": 1e-05,
+       "bias": false
+      },
+      "identityAsIsEqualsFile": false,
+      "identityViaValidateEqualsFile": true,
+      "ok": true
+     },
+     "layernorm": {
+      "configNorm": {
+       "kind": "rmsnorm",
+       "eps": 1e-05,
+       "bias": false
+      },
+      "identityAsIsEqualsFile": false,
+      "identityViaValidateEqualsFile": true,
+      "ok": true
+     },
+     "layernorm_eps": {
+      "configNorm": {
+       "kind": "rmsnorm",
+       "eps": 1e-05,
+       "bias": false
+      },
+      "identityAsIsEqualsFile": false,
+      "identityViaValidateEqualsFile": true,
+      "ok": true
+     }
+    },
+    "ok": true
+   },
+   "bias_True": {
+    "builtRms": true,
+    "writtenNorm": {
+     "kind": "rmsnorm",
+     "eps": 1e-05,
+     "bias": true
+    },
+    "writtenCanonical": true,
+    "loadedRms": true,
+    "stateEqual": true,
+    "outputsEqual": true,
+    "kwContradict": {
+     "norm_layernorm": true,
+     "norm_bias_other": true,
+     "mfc_norm_layernorm": true
+    },
+    "kwAgree": true,
+    "loadKw": {
+     "norm_layernorm": true,
+     "norm_bias_other": true,
+     "agree": true
+    },
+    "legacy": {
+     "absent": {
+      "configNorm": {
+       "kind": "rmsnorm",
+       "eps": 1e-05,
+       "bias": true
+      },
+      "identityAsIsEqualsFile": true,
+      "identityViaValidateEqualsFile": true,
+      "ok": true
+     },
+     "layernorm": {
+      "configNorm": {
+       "kind": "rmsnorm",
+       "eps": 1e-05,
+       "bias": true
+      },
+      "identityAsIsEqualsFile": true,
+      "identityViaValidateEqualsFile": true,
+      "ok": true
+     },
+     "layernorm_eps": {
+      "configNorm": {
+       "kind": "rmsnorm",
+       "eps": 1e-05,
+       "bias": true
+      },
+      "identityAsIsEqualsFile": true,
+      "identityViaValidateEqualsFile": true,
+      "ok": true
+     }
+    },
+    "ok": true
+   }
+  },
+  "layernorm": {
+   "configNorm": {
+    "kind": "layernorm",
+    "eps": 1e-05
+   },
+   "loadedConfigNorm": {
+    "kind": "layernorm",
+    "eps": 1e-05
+   },
+   "writtenNorm": {
+    "kind": "layernorm",
+    "eps": 1e-05
+   },
+   "ok": true
+  },
+  "table": {
+   "absent_norm_bias_false": true,
+   "ln_bias_true_norm_rmsnorm": true,
+   "bias_true_no_kind_norm_rmsnorm": true,
+   "rms_norm_bias_true": true,
+   "rmsb_norm_bias_false": true,
+   "rms_norm_layernorm": true,
+   "groupnorm": true,
+   "norm_unknown": true,
+   "norm_bias_not_bool": true,
+   "ln_file_load_norm_rmsnorm": true,
+   "ln_file_load_norm_bias_false": true
+  },
+  "pass": true
+ },
+ "fit": {
+  "bias_False": {
+   "steps": 2,
+   "export": {
+    "weights": "last",
+    "modelId": "c1c2e914dd617bd27d006c122c5b5bb04703aafc8e943ae1bc027198d3ad0ef3"
+   },
+   "loadedRms": true,
+   "stateEqual": true,
+   "ok": true
+  },
+  "bias_True": {
+   "steps": 2,
+   "export": {
+    "weights": "last",
+    "modelId": "6c9cc69a21344f6ae163a513fa934e4bcf9a7d441ac66d6655f98740291dc6d6"
+   },
+   "loadedRms": true,
+   "stateEqual": true,
+   "ok": true
+  },
+  "pass": true
+ },
+ "canon": {
+  "rows": [
+   {
+    "written": null,
+    "want": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {},
+    "want": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "eps": 0.001
+    },
+    "want": {
+     "kind": "layernorm",
+     "eps": 0.001
+    },
+    "got": {
+     "kind": "layernorm",
+     "eps": 0.001
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "layernorm"
+    },
+    "want": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "layernorm",
+     "bias": true
+    },
+    "want": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "bias": true
+    },
+    "want": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "layernorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "layernorm",
+     "bias": false
+    },
+    "want": [
+     "E_UNSUPPORTED",
+     "norm.bias"
+    ],
+    "got": [
+     "E_UNSUPPORTED",
+     "norm.bias"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "bias": false
+    },
+    "want": [
+     "E_UNSUPPORTED",
+     "norm.bias"
+    ],
+    "got": [
+     "E_UNSUPPORTED",
+     "norm.bias"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm"
+    },
+    "want": {
+     "kind": "rmsnorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "rmsnorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "bias": false
+    },
+    "want": {
+     "kind": "rmsnorm",
+     "eps": 1e-05
+    },
+    "got": {
+     "kind": "rmsnorm",
+     "eps": 1e-05
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "bias": true
+    },
+    "want": {
+     "kind": "rmsnorm",
+     "eps": 1e-05,
+     "bias": true
+    },
+    "got": {
+     "kind": "rmsnorm",
+     "eps": 1e-05,
+     "bias": true
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "eps": 0.001,
+     "bias": true
+    },
+    "want": {
+     "kind": "rmsnorm",
+     "eps": 0.001,
+     "bias": true
+    },
+    "got": {
+     "kind": "rmsnorm",
+     "eps": 0.001,
+     "bias": true
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "eps": 1.1754943508222875e-38
+    },
+    "want": {
+     "kind": "rmsnorm",
+     "eps": 1.1754943508222875e-38
+    },
+    "got": {
+     "kind": "rmsnorm",
+     "eps": 1.1754943508222875e-38
+    },
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "groupnorm"
+    },
+    "want": [
+     "E_VALUE",
+     "norm.kind"
+    ],
+    "got": [
+     "E_VALUE",
+     "norm.kind"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "RMSNorm"
+    },
+    "want": [
+     "E_VALUE",
+     "norm.kind"
+    ],
+    "got": [
+     "E_VALUE",
+     "norm.kind"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": 1
+    },
+    "want": [
+     "E_SCHEMA",
+     "norm.kind"
+    ],
+    "got": [
+     "E_SCHEMA",
+     "norm.kind"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "bias": "true"
+    },
+    "want": [
+     "E_SCHEMA",
+     "norm.bias"
+    ],
+    "got": [
+     "E_SCHEMA",
+     "norm.bias"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "bias": null
+    },
+    "want": [
+     "E_SCHEMA",
+     "norm.bias"
+    ],
+    "got": [
+     "E_SCHEMA",
+     "norm.bias"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "bias": 1
+    },
+    "want": [
+     "E_SCHEMA",
+     "norm.bias"
+    ],
+    "got": [
+     "E_SCHEMA",
+     "norm.bias"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "gain": 1
+    },
+    "want": [
+     "E_SCHEMA",
+     "norm.gain"
+    ],
+    "got": [
+     "E_SCHEMA",
+     "norm.gain"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "eps": 0,
+     "bias": "x"
+    },
+    "want": [
+     "E_VALUE",
+     "norm.eps"
+    ],
+    "got": [
+     "E_VALUE",
+     "norm.eps"
+    ],
+    "ok": true
+   },
+   {
+    "written": {
+     "kind": "rmsnorm",
+     "eps": 5.877471754111438e-39
+    },
+    "want": [
+     "E_VALUE",
+     "norm.eps"
+    ],
+    "got": [
+     "E_VALUE",
+     "norm.eps"
+    ],
+    "ok": true
+   },
+   {
+    "written": 5,
+    "want": [
+     "E_SCHEMA",
+     "norm"
+    ],
+    "got": [
+     "E_SCHEMA",
+     "norm"
+    ],
+    "ok": true
+   }
+  ],
+  "bad": 0,
+  "identity": {
+   "layernormBiasTrueSameIdentity": true,
+   "rmsBiasFalseSameIdentity": true,
+   "kindSeparates": true,
+   "layernormNoBias": true,
+   "rmsBiasOnText": true,
+   "rmsBiasOffText": true
+  },
+  "pass": true
+ },
+ "pass": true
+}

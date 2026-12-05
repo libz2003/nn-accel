@@ -1,0 +1,86 @@
+# tests/t19_sites.tsv: the construction-site list of B5 (runs/metal-tfm/step4/decisions.md S4-3 B5, S4-9 (6); step 4 part 4b
+# design item 3.3). Written whole at stage 0, before any edit of part 4b; its sha256 is recorded in
+# runs/metal-tfm/step4/b/impl/sites_list_stage0.sha256 and the final file is byte-equal to it.
+# 2026-11-25 (the split): file keys rewritten from tfm-relative to repository-relative paths; the byte-equal stage-0 file is in the 1.5.1 release (private history, not published).
+# 2026-12-04 (public version): the commit ids in the comments and reasons replaced by version labels (1.4.0-metal = the last
+# 1.4.0 state of the Metal development line, 2026-11-19; common/tests/ref/1.4.0-metal); keys, classes and lines unchanged.
+# One row per construction site (TfmModel / model_from_config / nnx_tfm's load) under the tests/, tests/lib/ and tools/ folders of infer/, train/ and common/ that does
+# NOT name block_backend. Key: file (relative to the repository), scope (the dotted names of the enclosing classes / functions, or
+# <module>), callee, ordinal (1-based among the sites of that callee in that scope, in source order). line = the line when the
+# row was written (information only; part 4a's tree). class: cpu (the model never reaches MPS), mlp (an MlpModel: no block
+# backend), wrapper (forwards its own **kwargs: every call of it is a site), oldmodel (the pinned model.py of 1.4.0-metal, whose
+# default is 'torch'), default (a test of the default itself). The two rows with scope, callee, ordinal and line "*" are
+# file-level rows, allowed for train/tests/t19_default.py and train/tests/t19_default_mps.py only (S4-9 (6)). Line references inside a
+# reason are those of 1.4.0-metal unless stated.
+file	scope	callee	ordinal	line	class	reason
+common/tests/lib/t10_gate_torch.py	reexport	load	1	71	cpu	T10 helper: CPU only (no MPS in the file); re-export path
+common/tests/lib/t11_torch.py	default	load	1	145	cpu	T11 helper: CPU only (no MPS in the file)
+common/tests/lib/t14_torch.py	cmd_models	load	1	112	mlp	MLP model files only (cmd_models reads c['act']); MlpModel has no block_backend
+common/tests/lib/t14_torch.py	cmd_models	load	2	117	mlp	MLP model files only; MlpModel has no block_backend
+common/tests/lib/t21_torch.py	cmd_models	load	1	140	mlp	T21 (1.6.0): tanh MLP model files only (cmd_models reads c['act']); MlpModel has no block_backend
+common/tests/lib/t21_torch.py	cmd_models	load	2	145	mlp	T21 (1.6.0): tanh MLP model files only; MlpModel has no block_backend
+train/tests/t15_api.py	model	TfmModel	1	254	wrapper	model(cfg, **kw) forwards its **kw; no caller in tests/ at 1.4.0-metal; every call of it is a site
+train/tests/t15_metal_fwd.py	part_torchdefault	TfmModel	1	112	oldmodel	H.TfmModel: model.py of 1.4.0-metal executed as a module (its default is 'torch'); re-based part torchdefault
+train/tests/t15_metal_fwd.py	part_torchdefault	TfmModel	2	115	default	the variant 'default' of part torchdefault: tests the default on CPU and MPS (re-based)
+train/tests/t15_reference.py	model_case	TfmModel	1	68	cpu	CPU-only test (header: CPU only, no GPU); the model is never moved
+train/tests/t15_tuner.py	part_model	TfmModel	4	483	cpu	oc: the torch_cpu baseline, built and run on the CPU (inputs .cpu())
+train/tests/t15_tuner.py	part_model	TfmModel	5	486	cpu	m64: float64 reference on the CPU (R.model_forward)
+train/tests/t16_metal_bwd.py	part_compile	TfmModel	1	1092	cpu	m64: float64 reference, CPU only (never moved)
+train/tests/t16_metal_bwd.py	part_compile	TfmModel	3	1098	cpu	mt_cpu: torch CPU float32 baseline (never moved)
+train/tests/t18_rms_py.py	part_a7	TfmModel	1	142	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	2	143	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	3	146	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	4	147	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	5	159	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	6	161	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	7	167	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	8	185	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	9	186	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	10	188	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	11	190	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	12	191	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	13	193	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	14	194	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	15	195	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	TfmModel	16	196	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	1	114	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	2	136	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	3	149	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	4	150	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	5	151	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	6	197	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	load	7	198	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	model_from_config	1	110	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	model_from_config	2	127	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_a7	model_from_config	3	144	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part a7: built / loaded on the CPU (or a refused construction)
+train/tests/t18_rms_py.py	part_fit	TfmModel	1	210	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part fit: Trainer(device='cpu')
+train/tests/t18_rms_py.py	part_fit	load	1	219	cpu	t18_rms_py.py: CPU only (its header; no MPS device in the file); part fit: nt.load of the export on the CPU
+train/tests/t2b_rms_bwd.py	model_compile_row	TfmModel	1	484	cpu	m64: float64 reference on the CPU (never moved; me / mc are the Metal arms)
+train/tests/t2b_rms_bwd.py	model_compile_row	TfmModel	3	490	cpu	mt_cpu: torch CPU float32 baseline (never moved)
+train/tests/t2b_rms_cpu.py	model_case_rms	TfmModel	1	144	cpu	t2b_rms_cpu.py refuses to run without SKIP_MPS=1 (:1095-1096); CPU only
+train/tests/t2b_rms_cpu.py	part_export	TfmModel	1	649	cpu	t2b_rms_cpu.py: CPU only (SKIP_MPS=1 enforced); part export (re-based by 4a)
+train/tests/t2b_rms_cpu.py	part_export	TfmModel	2	705	cpu	t2b_rms_cpu.py refuses to run without SKIP_MPS=1 (ap.error in main); CPU only; part export (4): mln, the LayerNorm export; ordinal moved by 4a (3 at 1.4.0-metal)
+train/tests/t2b_rms_cpu.py	part_export	load	1	709	cpu	t2b_rms_cpu.py: CPU only; nt.load(device='cpu' by default)
+train/tests/t2b_rms_cpu.py	part_export	model_from_config	1	720	mlp	an MLP config (refusal check of the norm keyword); MlpModel has no block_backend
+train/tests/t2b_rms_cpu.py	part_export	model_from_config	2	721	mlp	an MLP config (refusal check); MlpModel has no block_backend
+train/tests/t2b_rms_cpu.py	part_export	model_from_config	3	722	mlp	an MLP config; MlpModel has no block_backend
+train/tests/t2b_rms_cpu.py	part_export.load_default	load	1	713	cpu	t2b_rms_cpu.py: CPU only; nt.load on the CPU
+train/tests/t2b_rms_cpu.py	part_export.rebuild	TfmModel	1	696	cpu	t2b_rms_cpu.py refuses to run without SKIP_MPS=1 (ap.error in main); CPU only; part export (3): TfmModel(rms.config) without the keyword; 1.4.0-metal's part_export TfmModel 2, moved by 4a into the nested function rebuild
+train/tests/t2b_rms_cpu.py	part_export.trainer_export	load	1	677	cpu	t2b_rms_cpu.py refuses to run without SKIP_MPS=1 (ap.error in main); CPU only; part export (2): nt.load of the Trainer's export (4a's new site)
+common/tests/t3_torch.py	main	TfmModel	2	433	cpu	a refusal check (2^-127 eps): construction only, no device
+common/tests/t3_torch.py	main	load	1	328	cpu	exportLoadBitwise: load on the CPU, compared on the CPU
+common/tests/t3_torch.py	main	model_from_config	2	347	cpu	AdamW smoke on the CPU
+common/tests/t3_torch.py	main	model_from_config	3	367	cpu	torch.compile(fullgraph) smoke on the CPU
+common/tests/t4f_swiglu.py	main	load	1	46	cpu	CPU-only test (no MPS in the file); nt.load on the CPU
+common/tests/t4g_ratglu.py	part_c	load	1	340	cpu	CPU-only test (no MPS in the file); nt.load on the CPU
+common/tests/t9_fit_cpu.py	b1_exported	load	1	642	mlp	2026-12-03 audit (B1, part export): nt.load of the export of C.small_mlp_cfg(), an MLP; MlpModel has no block_backend
+common/tests/t9_fit_cpu.py	part_e2e	load	1	491	cpu	nt.load of the e2e export on the CPU (load's device default); compared with JS on the CPU
+common/tests/t9_fit_cpu.py	part_e2e	load	2	509	mlp	nt.load of the MLP export (e2e-mlp); MlpModel has no block_backend
+common/tests/t9_fit_cpu.py	part_resume	TfmModel	1	324	cpu	resume refusal (fused=False), device='cpu'
+common/tests/t9_fit_cpu.py	part_resume	TfmModel	2	335	cpu	resume refusal (thread count), device='cpu'
+common/tests/t9_fit_cpu.py	part_s1	TfmModel	1	91	cpu	the AdamW load_state_dict trap control, CPU only
+train/tests/ts3_bwd.py	t17_shape	TfmModel	1	880	cpu	device='meta': shape only (BlockShape.from_model), no parameter value, no forward
+train/tests/ts3_cpu.py	shape_run_of_key	TfmModel	1	306	cpu	ts3_cpu.py is CPU only (SKIP_MPS=1); shape only
+train/tests/ts3_cpu.py	shape_run_of_key	TfmModel	2	310	cpu	ts3_cpu.py is CPU only (SKIP_MPS=1); shape only
+train/tests/t19_default.py	*	*	*	*	default	a 4b test of the default (file created by part 4b): its default-built models are the subject of the test (B1 on the CPU); S4-9 (6) file-level row
+train/tests/t19_default_mps.py	*	*	*	*	default	a 4b test of the default (file created by part 4b; run by the main session on MPS: B2, B3's MPS part): its default-built models are the subject of the test; S4-9 (6) file-level row

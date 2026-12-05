@@ -1,0 +1,17 @@
+// Fragment-layout probe (step 1b round 2, verify C7): the register forms assume a lane layout of
+// simdgroup_float8x8::thread_elements() (mm_common nnx_frag_row / nnx_frag_col): lane l holds row nnx_frag_row(l), columns
+// nnx_frag_col(l) and nnx_frag_col(l) + 1. One simdgroup loads the 8x8 tile m (m[r][c] = r * 8 + c, written by the host) and
+// writes per lane (row, col, element 0, element 1); plan.frag_layout_ok compares them on the host once per process.
+kernel void @K@(
+    device const float* m [[buffer(@B@)]],
+    device float* out [[buffer(@B@)]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+  simdgroup_float8x8 t;
+  simdgroup_load(t, m, NNX_MMA);
+  const uint o = lane * (NNX_MMA / 2);
+  out[o] = float(nnx_frag_row(lane));
+  out[o + 1] = float(nnx_frag_col(lane));
+  out[o + 2] = t.thread_elements()[0];
+  out[o + 2 + 1] = t.thread_elements()[1];
+}

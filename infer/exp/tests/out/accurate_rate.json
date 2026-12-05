@@ -1,0 +1,67 @@
+{
+ "fma": {
+  "fma": 1,
+  "calls_per_set": 500000000,
+  "sets": {
+   "uniform [-50, 0]": {
+    "slow": 64,
+    "accurate": 64,
+    "level2": 0,
+    "rate": 1.28e-07
+   },
+   "uniform [-1, 0]": {
+    "slow": 59,
+    "accurate": 59,
+    "level2": 0,
+    "rate": 1.18e-07
+   },
+   "uniform [-708, 708]": {
+    "slow": 73,
+    "accurate": 73,
+    "level2": 0,
+    "rate": 1.46e-07
+   },
+   "logits z - max z (sigma 4)": {
+    "slow": 74,
+    "accurate": 74,
+    "level2": 0,
+    "rate": 1.48e-07
+   }
+  }
+ },
+ "no_fma": {
+  "fma": 0,
+  "calls_per_set": 100000000,
+  "sets": {
+   "uniform [-50, 0]": {
+    "slow": 11,
+    "accurate": 11,
+    "level2": 0,
+    "rate": 1.1e-07
+   },
+   "uniform [-1, 0]": {
+    "slow": 9,
+    "accurate": 9,
+    "level2": 0,
+    "rate": 9e-08
+   },
+   "uniform [-708, 708]": {
+    "slow": 16,
+    "accurate": 16,
+    "level2": 0,
+    "rate": 1.6e-07
+   },
+   "logits z - max z (sigma 4)": {
+    "slow": 15,
+    "accurate": 15,
+    "level2": 0,
+    "rate": 1.5e-07
+   }
+  }
+ },
+ "expected_rate_upper": 1.4901161193847656e-07,
+ "note": "rate = accurate-path calls / calls; expected ~ 2E/ulp(s) for random inputs (s in [1, 2): ulp 2^-52)",
+ "cost_ns_per_accurate_call": {
+  "c": 1138.811
+ }
+}

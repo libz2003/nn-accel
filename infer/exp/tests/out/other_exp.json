@@ -1,0 +1,69 @@
+{
+ "categories": {
+  "special": {
+   "n": 6603,
+   "libm_not_rn": 2,
+   "fdlibm_port_not_rn": 177
+  },
+  "random_bits": {
+   "n": 2000000,
+   "libm_not_rn": 131,
+   "fdlibm_port_not_rn": 1343
+  },
+  "uniform_full": {
+   "n": 4000000,
+   "libm_not_rn": 6259,
+   "fdlibm_port_not_rn": 380838
+  },
+  "tiny": {
+   "n": 2000000,
+   "libm_not_rn": 169,
+   "fdlibm_port_not_rn": 63
+  },
+  "tiny_midpoint": {
+   "n": 300000,
+   "libm_not_rn": 71410,
+   "fdlibm_port_not_rn": 149996
+  },
+  "thresholds": {
+   "n": 1000010,
+   "libm_not_rn": 714,
+   "fdlibm_port_not_rn": 50169
+  },
+  "subnormal_out": {
+   "n": 1000000,
+   "libm_not_rn": 34,
+   "fdlibm_port_not_rn": 9377
+  },
+  "softmax_uniform": {
+   "n": 10000000,
+   "libm_not_rn": 16136,
+   "fdlibm_port_not_rn": 974952
+  },
+  "softmax_logits": {
+   "n": 1000000,
+   "libm_not_rn": 1587,
+   "fdlibm_port_not_rn": 95877
+  },
+  "softmax_small": {
+   "n": 1000000,
+   "libm_not_rn": 2450,
+   "fdlibm_port_not_rn": 65189
+  },
+  "reduction_edges": {
+   "n": 1000000,
+   "libm_not_rn": 1394,
+   "fdlibm_port_not_rn": 97744
+  },
+  "decimals": {
+   "n": 200000,
+   "libm_not_rn": 346,
+   "fdlibm_port_not_rn": 19416
+  }
+ },
+ "n": 23506613,
+ "libm_not_rn": 100632,
+ "fdlibm_port_not_rn": 1845141,
+ "have_fdlibm_port": 1,
+ "note": "results that differ from RN(e^x) (crexp: 0). fdlibm port = runs/native-fwd/src/fdlibm_exp.h = Node 26 Math.exp bit for bit; libm = Darwin system exp"
+}

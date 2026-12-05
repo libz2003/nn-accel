@@ -1,0 +1,226 @@
+// F1 ln_mm, register form (ln_mm.reg_form, step 1b): the same inputs, outputs and math as ln_mm.metal.in; each simdgroup owns
+// @P@_RS = 8 @P@_RA rows, keeps them in registers (8x8 fragments, nnx_frag_* in mm_common), LayerNorms them there (two-pass,
+// §4.2; nnx_frag_rowsum adds the four lanes of a fragment row), then y = x~ W^T (+ b) in passes of @P@_CT column tiles; A from
+// registers, W^T tiles straight from device memory. No threadgroup memory, no threadgroup barrier.
+// Rows: the first rp[NNX_RP_GA] groups cover rows [0, rp[NNX_RP_SEGA]), the others rows [SEGA, N) (kv_only: context rows, then
+// candidate rows; §4.6). In the first segment of a kv_only layer the q columns [0, @P@_QC) are written as 0. Grid y: column
+// split (@P@_CS); every split LayerNorms its rows again, split 0 writes the statistics and x~.
+kernel void @K@(
+    device const float* x [[buffer(@B@)]],
+    device const float* lnw [[buffer(@B@)]],
+//@if !NOLNB
+    device const float* lnb [[buffer(@B@)]],
+//@endif
+    device const float* w [[buffer(@B@)]],
+//@if BIAS
+    device const float* bias [[buffer(@B@)]],
+//@endif
+//@if STATS
+    device float* mu_out [[buffer(@B@)]],
+    device float* rs_out [[buffer(@B@)]],
+//@endif
+//@if XT
+    device float* xt_out [[buffer(@B@)]],
+//@endif
+    device float* y [[buffer(@B@)]],
+    constant long* rp [[buffer(@B@)]],
+    constant float& eps [[buffer(@B@)]],
+//@if MUT_SKIP_LAST_GROUP
+    uint2 ntg [[threadgroups_per_grid]],
+//@endif
+    uint2 tgp [[threadgroup_position_in_grid]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+//@if MUT_PAD_NONZERO
+  const float padv = 1.0f;
+//@else
+  const float padv = 0.0f;
+//@endif
+//@if MUT_SKIP_LAST_GROUP
+  if (tgp.x + 1 == ntg.x) { return; }
+//@endif
+  const long nrows = rp[NNX_RP_N];
+  const long sega = rp[NNX_RP_SEGA];
+  const long ga = rp[NNX_RP_GA];
+  const bool first = long(tgp.x) < ga;
+  const long row0 = first ? long(tgp.x) * @P@_M : sega + (long(tgp.x) - ga) * @P@_M;
+  const long rend = first ? sega : nrows;
+  const bool kvctx = first && rp[NNX_RP_KV] != 0;
+  const long rs0 = row0 + long(sgid) * @P@_RS;
+  if (rs0 >= rend) { return; }       // the whole simdgroup leaves together (no threadgroup barrier in this kernel)
+  const uint fr = nnx_frag_row(lane), fc = nnx_frag_col(lane);
+
+  // ---- load the rows, LayerNorm them in registers (padding columns: padv)
+  simdgroup_float8x8 xm[@P@_RA * @P@_DT];
+  _Pragma("clang loop unroll(full)")
+  for (uint i = 0; i < @P@_RA; ++i) {
+    const long r0i = rs0 + i * NNX_MMA;
+    float ps[@P@_DT];
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c < @P@_DT; ++c) {
+      xm[i * @P@_DT + c] = nnx_frag_a(x, r0i, rend, NNX_D, c * NNX_MMA, NNX_D, fr, fc, 0.0f);
+      ps[c] = nnx_frag_pair(xm[i * @P@_DT + c], c * NNX_MMA, NNX_D, fc);
+    }
+    // sums: per lane a pairwise tree over its tiles (nnx_tree_sum), then the four lanes of the row (nnx_frag_rowsum)
+//@if !RMS
+    float mu = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(ps)) / float(NNX_D);
+//@if MUT_NAIVE_VAR
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c < @P@_DT; ++c) {
+      simdgroup_float8x8 sq;
+      _Pragma("clang loop unroll(full)")
+      for (uint e = 0; e < 2; ++e) {
+        const float v = xm[i * @P@_DT + c].thread_elements()[e];
+        sq.thread_elements()[e] = v * v;
+      }
+      ps[c] = nnx_frag_pair(sq, c * NNX_MMA, NNX_D, fc);
+    }
+    float var = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(ps)) / float(NNX_D) - mu * mu;
+//@else
+    // corrected two-pass (Chan, Golub, LeVeque), as ln_mm.metal.in (deviation 35)
+    float pt[@P@_DT];
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c < @P@_DT; ++c) {
+      simdgroup_float8x8 tt, sq;
+      _Pragma("clang loop unroll(full)")
+      for (uint e = 0; e < 2; ++e) {
+        const float t = xm[i * @P@_DT + c].thread_elements()[e] - mu;
+        tt.thread_elements()[e] = t;
+        sq.thread_elements()[e] = t * t;
+      }
+      ps[c] = nnx_frag_pair(sq, c * NNX_MMA, NNX_D, fc);
+      pt[c] = nnx_frag_pair(tt, c * NNX_MMA, NNX_D, fc);
+    }
+    const float tsr = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(pt));
+    // corrected mean (deviation 59, verify C1): mu += sum(x - mu) / d, exact on constant rows (see ln_mm.metal.in)
+    mu = mu + tsr / float(NNX_D);
+    const float qs = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(ps));
+//@if MUT_VAR_D_MINUS_1
+    float var = (qs - tsr * tsr / float(NNX_D)) / float(NNX_D - 1);
+//@else
+    float var = (qs - tsr * tsr / float(NNX_D)) / float(NNX_D);
+//@endif
+//@endif
+    var = (var < 0.0f) ? 0.0f : var;   // not max(): Metal's max drops NaN (probe mathmode); NaN must reach rs
+//@if MUT_NO_EPS
+    const float rs = precise::rsqrt(var);
+//@else
+    const float rs = precise::rsqrt(var + eps);
+//@endif
+//@else
+    // RMSNorm (step 2b): x^2 element pairs (nnx_frag_pair), per lane a pairwise tree over its tiles, then the four lanes of the
+    // row; ms = that sum / d; r = rsqrt(ms + eps); the mu slot holds +0.0
+//@if MUT_RMS_SUB_MEAN
+    const float mu = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(ps)) / float(NNX_D);
+//@else
+    const float mu = 0.0f;
+//@endif
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c < @P@_DT; ++c) {
+      simdgroup_float8x8 sq;
+      _Pragma("clang loop unroll(full)")
+      for (uint e = 0; e < 2; ++e) {
+//@if MUT_RMS_SUB_MEAN
+        const float v = xm[i * @P@_DT + c].thread_elements()[e] - mu;
+//@else
+        const float v = xm[i * @P@_DT + c].thread_elements()[e];
+//@endif
+        sq.thread_elements()[e] = v * v;
+      }
+      ps[c] = nnx_frag_pair(sq, c * NNX_MMA, NNX_D, fc);
+    }
+//@if MUT_RMS_D_MINUS_1
+    const float ms = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(ps)) / float(NNX_D - 1);
+//@else
+    const float ms = nnx_frag_rowsum(nnx_tree_sum<@P@_DT>(ps)) / float(NNX_D);
+//@endif
+//@if MUT_RMS_NO_EPS
+    const float rs = precise::rsqrt(ms);
+//@else
+//@if MUT_RMS_EPS_OUT
+    const float rs = 1.0f / (precise::sqrt(ms) + eps);
+//@else
+    const float rs = precise::rsqrt(ms + eps);
+//@endif
+//@endif
+//@endif
+//@if STATS
+    if (tgp.y == 0 && r0i + fr < rend && fc == 0) { mu_out[r0i + fr] = mu; rs_out[r0i + fr] = rs; }   // one lane per row
+//@endif
+    _Pragma("clang loop unroll(full)")
+    for (uint c = 0; c < @P@_DT; ++c) {
+      _Pragma("clang loop unroll(full)")
+      for (uint e = 0; e < 2; ++e) {
+        const uint col = c * NNX_MMA + fc + e;
+        float v = padv;
+//@if !RMS
+        if (col < NNX_D) { v = (xm[i * @P@_DT + c].thread_elements()[e] - mu) * rs * lnw[col] + lnb[col]; }
+//@else
+        if (col < NNX_D) {
+//@if MUT_RMS_SUB_MEAN
+          v = ((xm[i * @P@_DT + c].thread_elements()[e] - mu) * rs) * lnw[col];
+//@else
+          v = (xm[i * @P@_DT + c].thread_elements()[e] * rs) * lnw[col];
+//@endif
+//@if !NOLNB && !MUT_RMS_BIAS_DROP
+          v = v + lnb[col];
+//@endif
+//@if NOLNB && MUT_RMS_BIAS_ADD
+          v = v + 1.0f;
+//@endif
+        }
+//@endif
+        xm[i * @P@_DT + c].thread_elements()[e] = v;
+      }
+//@if XT
+      if (tgp.y == 0) { nnx_frag_store(xm[i * @P@_DT + c], xt_out, r0i, rend, NNX_D, c * NNX_MMA, NNX_D, fr, fc, @P@_FSIMD); }
+//@endif
+    }
+  }
+
+  // ---- y = x~ W^T (+ b): column blocks of @P@_CT tiles; block cb of every @P@_CS-th (grid y = the split)
+  for (uint cb = tgp.y; cb < @P@_NB; cb += @P@_CS) {
+    simdgroup_float8x8 acc[@P@_RA * @P@_CT];
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+//@if BIAS
+      const simdgroup_float8x8 b0 = nnx_frag_bias(bias, (cb * @P@_CT + j) * NNX_MMA, @P@_NO, fc);
+//@else
+      const simdgroup_float8x8 b0 = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+//@endif
+      _Pragma("clang loop unroll(full)")
+      for (uint i = 0; i < @P@_RA; ++i) { acc[i * @P@_CT + j] = b0; }
+    }
+    _Pragma("clang loop unroll(full)")
+    for (uint k = 0; k < @P@_DT; ++k) {
+      _Pragma("clang loop unroll(full)")
+      for (uint j = 0; j < @P@_CT; ++j) {
+        const uint n0 = (cb * @P@_CT + j) * NNX_MMA;
+        if (n0 < @P@_NO) {
+          const simdgroup_float8x8 b = nnx_frag_wt(w, n0, k * NNX_MMA, @P@_NO, NNX_D, fr, fc, padv);
+          _Pragma("clang loop unroll(full)")
+          for (uint i = 0; i < @P@_RA; ++i) {
+            simdgroup_multiply_accumulate(acc[i * @P@_CT + j], xm[i * @P@_DT + k], b, acc[i * @P@_CT + j]);
+          }
+        }
+      }
+    }
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+      const uint n0 = (cb * @P@_CT + j) * NNX_MMA;
+      if (n0 < @P@_NO) {
+        _Pragma("clang loop unroll(full)")
+        for (uint i = 0; i < @P@_RA; ++i) {
+          if (kvctx && n0 < @P@_QC) {     // kv_only context rows: the q columns are 0 (§4.6)
+            _Pragma("clang loop unroll(full)")
+            for (uint e = 0; e < 2; ++e) {
+              if (n0 + fc + e < @P@_QC) { acc[i * @P@_CT + j].thread_elements()[e] = 0.0f; }
+            }
+          }
+          nnx_frag_store(acc[i * @P@_CT + j], y, rs0 + i * NNX_MMA, rend, @P@_NO, n0, @P@_NO, fr, fc, @P@_FSIMD);
+        }
+      }
+    }
+  }
+}

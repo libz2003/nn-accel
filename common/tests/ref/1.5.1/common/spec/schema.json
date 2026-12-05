@@ -1,0 +1,114 @@
+{
+ "about": "nnx-tfm format v1 field tables (DESIGN.md §2.2, §2.3, §2.5, §4.2). Single source for the Python, JS and C validators and of every default (ffn.kind: qswiglu since library 1.2.0); norm.kind rmsnorm and norm.bias since 1.5.0: norm.bias has no constant default (defaultByKind by norm.kind; layer 3 drops a value equal to it, DESIGN.md §2.5 step 15; unsupportedByKind = refused values, E_UNSUPPORTED): js/tfm.js embeds a copy (tools/embed-schema.js), c/nnx_schema.h is generated from it (tools/embed-schema-c.js), tests check they are equal (T0, T11). Walk order and error codes: DESIGN.md §2.5.",
+ "format": "nnx-tfm",
+ "version": 1,
+ "kinds": ["tfm", "mlp"],
+ "patterns": {
+  "name": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+  "sha256": "^[0-9a-f]{64}$",
+  "file": "^(?!.*\\.\\.)[A-Za-z0-9._+=@,~-]{1,255}$",
+  "base64": "^[A-Za-z0-9+/]*={0,2}$"
+ },
+ "limits": {
+  "jsonBytes": 536870912,
+  "jsonDepth": 64,
+  "params": 268435456,
+  "cacheBytes": 1073741824,
+  "base64Bytes": 268435456,
+  "headsTimesHeadDim": 16384
+ },
+ "defs": {
+  "projection": {"type": "object", "fields": [
+   {"key": "name", "type": "string", "required": true, "pattern": "name"},
+   {"key": "in", "type": "int", "required": true, "min": 1, "max": 16777216},
+   {"key": "bias", "type": "bool", "default": true}
+  ]},
+  "part": {"type": "object", "fields": [
+   {"key": "proj", "type": "string", "required": true, "pattern": "name"},
+   {"key": "cols", "type": "array", "required": true, "minItems": 1, "maxItems": 4096, "items": {"type": "intpair"}}
+  ]},
+  "token": {"type": "object", "fields": [
+   {"key": "name", "type": "string", "required": true, "pattern": "name"},
+   {"key": "parts", "type": "array", "required": true, "minItems": 0, "maxItems": 16, "items": {"ref": "part"}}
+  ]},
+  "tensor": {"type": "object", "fields": [
+   {"key": "name", "type": "string", "required": true},
+   {"key": "shape", "type": "array", "required": true, "items": {"type": "int"}},
+   {"key": "offset", "type": "int", "required": true}
+  ]},
+  "weights": {"type": "object", "fields": [
+   {"key": "dtype", "type": "string", "required": true, "enum": ["f32"], "otherwise": "E_UNSUPPORTED"},
+   {"key": "endian", "type": "string", "required": true, "enum": ["little"], "otherwise": "E_UNSUPPORTED"},
+   {"key": "align", "type": "int", "required": true, "enum": [64], "otherwise": "E_UNSUPPORTED"},
+   {"key": "file", "type": "string", "pattern": "file"},
+   {"key": "base64", "type": "string"},
+   {"key": "bytes", "type": "int", "required": true},
+   {"key": "sha256", "type": "string", "required": true, "pattern": "sha256"},
+   {"key": "tensors", "type": "array", "required": true, "items": {"ref": "tensor"}}
+  ]}
+ },
+ "tfm": {"type": "object", "reserved": ["positions", "cache"], "fields": [
+  {"key": "format", "type": "string", "required": true},
+  {"key": "version", "type": "int", "required": true},
+  {"key": "kind", "type": "string", "required": true},
+  {"key": "name", "type": "string"},
+  {"key": "d", "type": "int", "required": true, "min": 1, "max": 4096},
+  {"key": "layers", "type": "int", "required": true, "min": 1, "max": 256},
+  {"key": "attention", "type": "object", "required": true, "fields": [
+   {"key": "heads", "type": "int", "required": true, "min": 1, "max": 256},
+   {"key": "headDim", "type": "int", "min": 1, "max": 1024, "computedDefault": "d/heads"},
+   {"key": "bias", "type": "bool", "default": true},
+   {"key": "mask", "type": "string", "default": "ctx-full", "enum": ["ctx-full"], "unsupported": ["causal"]}
+  ]},
+  {"key": "ffn", "type": "object", "default": {}, "fields": [
+   {"key": "kind", "type": "string", "default": "qswiglu", "enum": ["relu", "swiglu", "rswiglu", "qswiglu"], "unsupported": ["reglu", "relu2", "gelu", "geglu"]},
+   {"key": "hidden", "type": "int", "min": 1, "max": 65536, "computedDefault": "ffnHidden"},
+   {"key": "bias", "type": "bool", "default": true}
+  ]},
+  {"key": "norm", "type": "object", "default": {}, "fields": [
+   {"key": "kind", "type": "string", "default": "layernorm", "enum": ["layernorm", "rmsnorm"]},
+   {"key": "eps", "type": "number", "default": 1e-05, "positive": true, "min": 1.1754943508222875e-38},
+   {"key": "bias", "type": "bool", "defaultByKind": {"layernorm": true, "rmsnorm": false}, "unsupportedByKind": {"layernorm": [false]}}
+  ]},
+  {"key": "typeEmbedding", "type": "bool", "default": true},
+  {"key": "inputs", "type": "object", "required": true, "fields": [
+   {"key": "ctx", "type": "int", "required": true, "min": 1, "max": 16777216},
+   {"key": "cand", "type": "int", "min": 1, "max": 16777216}
+  ]},
+  {"key": "projections", "type": "array", "required": true, "minItems": 1, "maxItems": 4096, "items": {"ref": "projection"}},
+  {"key": "tokens", "type": "object", "required": true, "reserved": ["step"], "fields": [
+   {"key": "ctx", "type": "array", "required": true, "minItems": 1, "maxItems": 4096, "items": {"ref": "token"}},
+   {"key": "cand", "ref": "token"}
+  ]},
+  {"key": "outputs", "type": "object", "required": true, "fields": [
+   {"key": "cand", "type": "object", "fields": [
+    {"key": "n", "type": "int", "required": true, "min": 1, "max": 1048576},
+    {"key": "pooled", "type": "bool", "default": false}
+   ]},
+   {"key": "ctx", "type": "object", "fields": [
+    {"key": "n", "type": "int", "required": true, "min": 1, "max": 1048576}
+   ]}
+  ]},
+  {"key": "weights", "ref": "weights", "required": true},
+  {"key": "meta", "type": "any"},
+  {"key": "app", "type": "object", "open": true}
+ ]},
+ "mlp": {"type": "object", "reserved": [], "fields": [
+  {"key": "format", "type": "string", "required": true},
+  {"key": "version", "type": "int", "required": true},
+  {"key": "kind", "type": "string", "required": true},
+  {"key": "name", "type": "string"},
+  {"key": "inputs", "type": "object", "required": true, "fields": [
+   {"key": "x", "type": "int", "required": true, "min": 1, "max": 16777216}
+  ]},
+  {"key": "hidden", "type": "array", "required": true, "minItems": 0, "maxItems": 64, "items": {"type": "int", "min": 1, "max": 65536}},
+  {"key": "act", "type": "string", "default": "relu", "enum": ["relu", "rsilu", "qsilu"]},
+  {"key": "bias", "type": "bool", "default": true},
+  {"key": "outputs", "type": "object", "required": true, "fields": [
+   {"key": "n", "type": "int", "required": true, "min": 1, "max": 1048576}
+  ]},
+  {"key": "weights", "ref": "weights", "required": true},
+  {"key": "meta", "type": "any"},
+  {"key": "app", "type": "object", "open": true}
+ ]}
+}

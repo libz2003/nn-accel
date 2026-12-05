@@ -1,0 +1,66 @@
+// Gate helpers of the fused FFN kernels that are not taken from qsilu.py / rsilu.py (DESIGN-metal.md §6.2, §6.3).
+// relu: hid = a < 0 ? 0 : a (NaN passes, -0 stays -0); backward g if a > 0 else 0 (threshold_backward).
+static inline float nnx_relu(float a) { return a < 0.0f ? 0.0f : a; }
+static inline float nnx_relu_der(float a) { return a > 0.0f ? 1.0f : 0.0f; }
+// swiglu: silu(a) = a / (1 + exp(-a)); silu'(a) = s (1 + a (1 - s)), s = 1 / (1 + exp(-a)) (tolerance only, §6.3)
+static inline float nnx_silu(float a) { return a / (1.0f + precise::exp(-a)); }
+static inline float nnx_silu_der(float a, thread float &v) {
+  const float s = 1.0f / (1.0f + precise::exp(-a));
+  v = a * s;
+  return s * (1.0f + a * (1.0f - s));
+}
+// nnx_gate(a, c): the block's gate (one is selected by the generator from BlockShape.ffn). qswiglu / rswiglu use the helpers taken
+// verbatim from qsilu.py / rsilu.py, in the order of their qswiglu_fwd / rswiglu_fwd kernels: hid = val(a) * c (§6.1).
+//@if GQ
+static inline float nnx_gate(float a, float c) { return qs_val(a) * c; }
+//@endif
+//@if GR
+static inline float nnx_gate(float a, float c) { return rs_val(a) * c; }
+//@endif
+//@if GSILU
+static inline float nnx_gate(float a, float c) { return nnx_silu(a) * c; }
+//@endif
+//@if GRELU
+static inline float nnx_gate(float a, float c) { return nnx_relu(a); }
+//@endif
+// Gate backward (DESIGN-metal.md §6.1, §6.2, §6.3), one element: g = dhid, a / c = the gate halves of u. da, dc = du; hv = hid
+// (recomputed). qswiglu / rswiglu in the order of the library's qswiglu_bwd / rswiglu_bwd: da = (g c) ds, dc = g s, with
+// (s, ds) from qs_der / rs_der (s equals qs_val / rs_val bit for bit, so hv = s c equals the forward hid).
+//@if GQ
+static inline void nnx_gate_bwd(float a, float c, float g, thread float &da, thread float &dc, thread float &hv) {
+  float s;
+  const float ds = qs_der(a, s);
+  da = g * c * ds;
+  dc = g * s;
+  hv = s * c;
+}
+//@endif
+//@if GR
+static inline void nnx_gate_bwd(float a, float c, float g, thread float &da, thread float &dc, thread float &hv) {
+  float s;
+  const float ds = rs_der(a, s);
+  da = g * c * ds;
+  dc = g * s;
+  hv = s * c;
+}
+//@endif
+//@if GSILU
+static inline void nnx_gate_bwd(float a, float c, float g, thread float &da, thread float &dc, thread float &hv) {
+  float v;
+  const float ds = nnx_silu_der(a, v);
+  da = g * c * ds;
+  dc = g * nnx_silu(a);
+  hv = nnx_silu(a) * c;
+}
+//@endif
+//@if GRELU
+static inline void nnx_gate_bwd(float a, float c, float g, thread float &da, thread float &dc, thread float &hv) {
+//@if MUT_RELU_DER_GE
+  da = (a >= 0.0f) ? g : 0.0f;   // contract mutation relu_der_ge (step 2 fix round 4, D1 teeth): derivative 1 at u >= 0
+//@else
+  da = (a > 0.0f) ? g : 0.0f;
+//@endif
+  dc = 0.0f;
+  hv = nnx_relu(a);
+}
+//@endif

@@ -1,0 +1,54 @@
+{
+ "refused": {
+  "emb_to_ext": {
+   "raised": true,
+   "unchanged": true,
+   "files": [
+    "demo.json"
+   ],
+   "ok": true
+  },
+  "ext_to_emb": {
+   "raised": true,
+   "unchanged": true,
+   "files": [
+    "demo.bin",
+    "demo.json"
+   ],
+   "ok": true
+  },
+  "ext_to_ext": {
+   "raised": true,
+   "unchanged": true,
+   "files": [
+    "demo.bin",
+    "demo.json"
+   ],
+   "ok": true
+  },
+  "bin_only": {
+   "raised": true,
+   "unchanged": true,
+   "files": [
+    "demo.bin",
+    "other.json"
+   ],
+   "ok": true
+  }
+ },
+ "controls": {
+  "emb_to_ext_overwrite": {
+   "ok": true
+  },
+  "ext_to_emb_overwrite": {
+   "ok": true
+  },
+  "ext_to_ext_overwrite": {
+   "ok": true
+  },
+  "emb_next_to_bin": {
+   "ok": true
+  }
+ },
+ "pass": true
+}

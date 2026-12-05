@@ -1,0 +1,2020 @@
+{
+ "n_inputs": 1622046,
+ "nan_rule": "non-NaN outputs bit for bit (incl. the sign of zero); NaN compared as a class",
+ "js_internal": {
+  "d_array_vs_d": {
+   "n": 1622046,
+   "non_nan": 1622041,
+   "nan_both": 5,
+   "mismatches": 0,
+   "examples": []
+  },
+  "f_array_vs_f": {
+   "n": 1622046,
+   "non_nan": 1622041,
+   "nan_both": 5,
+   "mismatches": 0,
+   "examples": []
+  },
+  "f_array_default_vs_f": {
+   "n": 1622046,
+   "non_nan": 1622041,
+   "nan_both": 5,
+   "mismatches": 0,
+   "examples": []
+  }
+ },
+ "c_vs_js": {
+  "o3_off": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_fast": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_on": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_off_nobarrier": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_on_nobarrier": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_portable": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_portable_fast": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_fast_generic_barrier": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_fpmodel_fast": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o0": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o2_cxx": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 0,
+    "examples": []
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 0,
+    "examples": []
+   }
+  },
+  "o3_fast_nobarrier_EXPECTED_FAIL": {
+   "d_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 331042,
+    "examples": [
+     [
+      57,
+      -6.619386138537038e-05,
+      -6.619386138537035e-05
+     ],
+     [
+      59,
+      -1.391154814404744e-06,
+      -1.3911548144047436e-06
+     ],
+     [
+      61,
+      -1.230198225995265e-06,
+      -1.2301982259952649e-06
+     ],
+     [
+      270,
+      -7.064005339540168e-13,
+      -7.064005339540167e-13
+     ],
+     [
+      272,
+      -7.064006222530013e-13,
+      -7.064006222530012e-13
+     ]
+    ]
+   },
+   "d2_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 331042,
+    "examples": [
+     [
+      57,
+      -6.619386138537038e-05,
+      -6.619386138537035e-05
+     ],
+     [
+      59,
+      -1.391154814404744e-06,
+      -1.3911548144047436e-06
+     ],
+     [
+      61,
+      -1.230198225995265e-06,
+      -1.2301982259952649e-06
+     ],
+     [
+      270,
+      -7.064005339540168e-13,
+      -7.064005339540167e-13
+     ],
+     [
+      272,
+      -7.064006222530013e-13,
+      -7.064006222530012e-13
+     ]
+    ]
+   },
+   "d2_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 331042,
+    "examples": [
+     [
+      57,
+      -6.619386138537038e-05,
+      -6.619386138537035e-05
+     ],
+     [
+      59,
+      -1.391154814404744e-06,
+      -1.3911548144047436e-06
+     ],
+     [
+      61,
+      -1.230198225995265e-06,
+      -1.2301982259952649e-06
+     ],
+     [
+      270,
+      -7.064005339540168e-13,
+      -7.064005339540167e-13
+     ],
+     [
+      272,
+      -7.064006222530013e-13,
+      -7.064006222530012e-13
+     ]
+    ]
+   },
+   "d_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 331042,
+    "examples": [
+     [
+      57,
+      -6.619386138537038e-05,
+      -6.619386138537035e-05
+     ],
+     [
+      59,
+      -1.391154814404744e-06,
+      -1.3911548144047436e-06
+     ],
+     [
+      61,
+      -1.230198225995265e-06,
+      -1.2301982259952649e-06
+     ],
+     [
+      270,
+      -7.064005339540168e-13,
+      -7.064005339540167e-13
+     ],
+     [
+      272,
+      -7.064006222530013e-13,
+      -7.064006222530012e-13
+     ]
+    ]
+   },
+   "d_store_f": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 3603,
+    "examples": [
+     [
+      1252002,
+      -0.003537337761372328,
+      -0.0035373379942029715
+     ],
+     [
+      1252006,
+      -0.1200093924999237,
+      -0.1200093999505043
+     ],
+     [
+      1252062,
+      0.12030916661024094,
+      0.12030915915966034
+     ],
+     [
+      1252089,
+      -0.007254933938384056,
+      -0.007254933472722769
+     ],
+     [
+      1252096,
+      -0.0022261596750468016,
+      -0.0022261599078774452
+     ]
+    ]
+   },
+   "deriv": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 412792,
+    "examples": [
+     [
+      48,
+      0.7397317293739138,
+      0.739731729373914
+     ],
+     [
+      49,
+      0.2602682706260861,
+      0.26026827062608604
+     ],
+     [
+      55,
+      -4.100388619379847e-06,
+      -4.10038861937985e-06
+     ],
+     [
+      57,
+      -1.2430876810341912e-06,
+      -1.2430876810341897e-06
+     ],
+     [
+      59,
+      -3.903064880712653e-09,
+      -3.903064880712651e-09
+     ]
+    ]
+   },
+   "f_scalar": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "f4_lane0": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "f4_lane1": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "f4_lane2": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "f4_lane3": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "f_array": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "gate_d": {
+    "n": 1622046,
+    "non_nan": 1621991,
+    "nan_both": 55,
+    "mismatches": 19229,
+    "examples": [
+     [
+      1412152,
+      -8.194804104277864e-05,
+      -8.194804831873626e-05
+     ],
+     [
+      1412160,
+      0.04799981787800789,
+      0.04799981415271759
+     ],
+     [
+      1412162,
+      -0.11725662648677826,
+      -0.11725661903619766
+     ],
+     [
+      1412164,
+      -0.0003568753891158849,
+      -0.00035687536001205444
+     ],
+     [
+      1412169,
+      -0.005761887412518263,
+      -0.0057618869468569756
+     ]
+    ]
+   },
+   "gate_f": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 307002,
+    "examples": [
+     [
+      55,
+      0.0007318696589209139,
+      0.0007318697753362358
+     ],
+     [
+      61,
+      -8.243539468821837e-07,
+      -8.243541174124402e-07
+     ],
+     [
+      384,
+      -2.813692204575724e-13,
+      -2.81369274667681e-13
+     ],
+     [
+      388,
+      1.135457938609974e-12,
+      1.1354580470301912e-12
+     ],
+     [
+      394,
+      -1.8436723502046615e-12,
+      -1.843672567045096e-12
+     ]
+    ]
+   },
+   "gate_ff": {
+    "n": 1622046,
+    "non_nan": 1621989,
+    "nan_both": 57,
+    "mismatches": 307002,
+    "examples": [
+     [
+      55,
+      0.0007318696589209139,
+      0.0007318697753362358
+     ],
+     [
+      61,
+      -8.243539468821837e-07,
+      -8.243541174124402e-07
+     ],
+     [
+      384,
+      -2.813692204575724e-13,
+      -2.81369274667681e-13
+     ],
+     [
+      388,
+      1.135457938609974e-12,
+      1.1354580470301912e-12
+     ],
+     [
+      394,
+      -1.8436723502046615e-12,
+      -1.843672567045096e-12
+     ]
+    ]
+   },
+   "f_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 319085,
+    "examples": [
+     [
+      55,
+      -0.00015738631191197783,
+      -0.00015738634101580828
+     ],
+     [
+      61,
+      -1.2301981087148306e-06,
+      -1.230198336088506e-06
+     ],
+     [
+      379,
+      -7.064071007832629e-13,
+      -7.064070465731542e-13
+     ],
+     [
+      382,
+      -7.064066128922852e-13,
+      -7.064065586821766e-13
+     ],
+     [
+      384,
+      -7.064063418417421e-13,
+      -7.064064502619594e-13
+     ]
+    ]
+   },
+   "d_array_inplace": {
+    "n": 1622046,
+    "non_nan": 1622041,
+    "nan_both": 5,
+    "mismatches": 331042,
+    "examples": [
+     [
+      57,
+      -6.619386138537038e-05,
+      -6.619386138537035e-05
+     ],
+     [
+      59,
+      -1.391154814404744e-06,
+      -1.3911548144047436e-06
+     ],
+     [
+      61,
+      -1.230198225995265e-06,
+      -1.2301982259952649e-06
+     ],
+     [
+      270,
+      -7.064005339540168e-13,
+      -7.064005339540167e-13
+     ],
+     [
+      272,
+      -7.064006222530013e-13,
+      -7.064006222530012e-13
+     ]
+    ]
+   }
+  }
+ },
+ "numpy_ref_vs_js": {
+  "value": {
+   "n": 1622046,
+   "non_nan": 1622041,
+   "nan_both": 5,
+   "mismatches": 0,
+   "examples": []
+  },
+  "deriv": {
+   "n": 1622046,
+   "non_nan": 1622041,
+   "nan_both": 5,
+   "mismatches": 0,
+   "examples": []
+  },
+  "f32_value": {
+   "n": 1622046,
+   "non_nan": 1622041,
+   "nan_both": 5,
+   "mismatches": 0,
+   "examples": []
+  }
+ },
+ "special_values_js": {
+  "0.0": {
+   "rsilu": "0.0",
+   "rsiluF32": "0.0",
+   "deriv": "0.5"
+  },
+  "-0.0": {
+   "rsilu": "-0.0",
+   "rsiluF32": "-0.0",
+   "deriv": "0.5"
+  },
+  "inf": {
+   "rsilu": "inf",
+   "rsiluF32": "inf",
+   "deriv": "1.0"
+  },
+  "-inf": {
+   "rsilu": "-7.064005339540168e-13",
+   "rsiluF32": "-7.064005413601193e-13",
+   "deriv": "-1.412783622145766e-18"
+  },
+  "nan": {
+   "rsilu": "nan",
+   "rsiluF32": "nan",
+   "deriv": "nan"
+  },
+  "1000000.0": {
+   "rsilu": "1000000.0",
+   "rsiluF32": "1000000.0",
+   "deriv": "1.0"
+  },
+  "-1000000.0": {
+   "rsilu": "-7.064005339540168e-13",
+   "rsiluF32": "-7.064005413601193e-13",
+   "deriv": "-1.412783622145766e-18"
+  },
+  "1e+300": {
+   "rsilu": "1e+300",
+   "rsiluF32": "inf",
+   "deriv": "1.0"
+  },
+  "-1e+300": {
+   "rsilu": "-7.064005339540168e-13",
+   "rsiluF32": "-7.064005413601193e-13",
+   "deriv": "-1.412783622145766e-18"
+  }
+ },
+ "expected_fail_note": "variants named *_EXPECTED_FAIL demonstrate why the header's asm barriers exist (clang -ffp-contract=fast without them fuses mul+add despite #pragma clang fp contract(off)); not counted",
+ "total_mismatches_c_vs_js": 0,
+ "total_mismatches_ref_and_js_internal": 0,
+ "expected_fail_mismatches_per_kind": {
+  "o3_fast_nobarrier_EXPECTED_FAIL": {
+   "d_scalar": 331042,
+   "d2_lane0": 331042,
+   "d2_lane1": 331042,
+   "d_array": 331042,
+   "d_store_f": 3603,
+   "deriv": 412792,
+   "f_scalar": 319085,
+   "f4_lane0": 319085,
+   "f4_lane1": 319085,
+   "f4_lane2": 319085,
+   "f4_lane3": 319085,
+   "f_array": 319085,
+   "gate_d": 19229,
+   "gate_f": 307002,
+   "gate_ff": 307002,
+   "f_array_inplace": 319085,
+   "d_array_inplace": 331042
+  }
+ },
+ "expected_fail_every_kind_detects": true,
+ "build_checks_ok": true,
+ "passed": true
+}

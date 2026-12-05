@@ -1,0 +1,37 @@
+{
+ "format": "nnx-tfm",
+ "version": 1,
+ "kind": "tfm",
+ "name": "tiny-rms-ctx",
+ "d": 5,
+ "layers": 1,
+ "attention": {"heads": 1, "headDim": 3, "bias": false, "mask": "ctx-full"},
+ "ffn": {"kind": "swiglu", "hidden": 7, "bias": false},
+ "norm": {"kind": "rmsnorm", "eps": 0.001},
+ "typeEmbedding": false,
+ "inputs": {"ctx": 6},
+ "projections": [{"name": "p", "in": 6, "bias": false}],
+ "tokens": {"ctx": [{"name": "only", "parts": [{"proj": "p", "cols": [[0, 6]]}]}]},
+ "outputs": {"ctx": {"n": 4}},
+ "weights": {
+  "dtype": "f32",
+  "endian": "little",
+  "align": 64,
+  "file": "v-rms-ctx.bin",
+  "bytes": 1280,
+  "sha256": "51083921d9e21f586e98d316b0ee654c15bc99c8f72c8d8a806acf5ae365036a",
+  "tensors": [
+   {"name": "proj.p.weight", "shape": [5, 6], "offset": 0},
+   {"name": "blocks.0.ln1.weight", "shape": [5], "offset": 128},
+   {"name": "blocks.0.attn.qkv.weight", "shape": [9, 5], "offset": 192},
+   {"name": "blocks.0.attn.proj.weight", "shape": [5, 3], "offset": 384},
+   {"name": "blocks.0.ln2.weight", "shape": [5], "offset": 448},
+   {"name": "blocks.0.ffn.ff1.weight", "shape": [14, 5], "offset": 512},
+   {"name": "blocks.0.ffn.ff2.weight", "shape": [5, 7], "offset": 832},
+   {"name": "lnf.weight", "shape": [5], "offset": 1024},
+   {"name": "head.ctx.weight", "shape": [4, 5], "offset": 1088},
+   {"name": "head.ctx.bias", "shape": [4], "offset": 1216}
+  ]
+ },
+ "meta": {"producer": "nnx-tfm 1.7.0"}
+}

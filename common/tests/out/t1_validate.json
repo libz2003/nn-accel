@@ -1,0 +1,21 @@
+{
+ "cases": 1130,
+ "valid": 80,
+ "invalid": 1050,
+ "byExpected": {
+  "E_CHECKSUM": 1,
+  "E_FORMAT": 32,
+  "E_NONFINITE": 3,
+  "E_SCHEMA": 747,
+  "E_SHAPE": 10,
+  "E_UNSUPPORTED": 69,
+  "E_VALUE": 186,
+  "E_VERSION": 2,
+  "ok": 80
+ },
+ "mismatches": 0,
+ "errorPathsDiffer": 0,
+ "embeddedSchemaEqual": true,
+ "bad": [],
+ "pass": true
+}

@@ -1,0 +1,429 @@
+// F3 ffn (fast path, DESIGN-metal.md §4.2): per block of @P@_M rows
+//   x_mid = x + o Wproj^T (+ bproj)    column blocks of @P@_NT over d, o streamed in chunks of @P@_KC through ah, result in the
+//                                     row area xs (residual preloaded there); x_mid is written to device (F4 / the fused
+//                                     residual read it back; it is a saved tensor in training)
+//   LN2 in place (two-pass, §4.2)     xs = x~2; mu2, r2 (STATS) and x~2 (XT) to device
+//   u = x~2 W1^T (+ b1) -> gate       blocks of @P@_NT gate column pairs (a in [0, h), c in [h, 2h)); u (UOUT) and hid (HOUT) to
+//                                     device; with FUSE hid stays on chip (ah, @P@_M x hp)
+//   FUSE: y = x_mid + hid W2^T (+ b2) column blocks of @P@_NT over d
+// Rows: rp[NNX_RP_N] output rows; the residual x is read at row + rp[NNX_RP_ROFF] (a kv_only layer: the candidate rows, §4.6).
+// Epilogues go through each simdgroup's scratch tile (§3.3); padding columns are 0 (§3.6).
+kernel void @K@(
+    device const float* x [[buffer(@B@)]],
+    device const float* o [[buffer(@B@)]],
+    device const float* wp [[buffer(@B@)]],
+//@if BIASA
+    device const float* bp [[buffer(@B@)]],
+//@endif
+    device const float* lnw [[buffer(@B@)]],
+//@if !NOLNB
+    device const float* lnb [[buffer(@B@)]],
+//@endif
+    device const float* w1 [[buffer(@B@)]],
+//@if BIASF
+    device const float* b1 [[buffer(@B@)]],
+//@endif
+//@if FUSE
+    device const float* w2 [[buffer(@B@)]],
+//@if BIASF
+    device const float* b2 [[buffer(@B@)]],
+//@endif
+//@endif
+    device float* xmid [[buffer(@B@)]],
+//@if STATS
+    device float* mu_out [[buffer(@B@)]],
+    device float* rs_out [[buffer(@B@)]],
+//@endif
+//@if XT
+    device float* xt_out [[buffer(@B@)]],
+//@endif
+//@if UOUT
+    device float* u [[buffer(@B@)]],
+//@endif
+//@if HOUT
+    device float* hid [[buffer(@B@)]],
+//@endif
+//@if FUSE
+    device float* y [[buffer(@B@)]],
+//@endif
+    constant long* rp [[buffer(@B@)]],
+    constant float& eps [[buffer(@B@)]],
+//@if MUT_SKIP_LAST_GROUP
+    uint ntg [[threadgroups_per_grid]],
+//@endif
+    uint tgx [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+  threadgroup float xs[@P@_M * NNX_DP];
+  threadgroup float ah[@P@_AH];
+//@if STAGE
+  threadgroup float ws[@P@_G * @P@_NT * @P@_KC];
+//@endif
+  threadgroup float sc[@P@_SG * NNX_MMA_E * @P@_GE];
+  threadgroup float st[@P@_M * 2];
+//@if MUT_PAD_NONZERO
+  const float padv = 1.0f;
+//@else
+  const float padv = 0.0f;
+//@endif
+//@if MUT_SKIP_LAST_GROUP
+  if (tgx + 1 == ntg) { return; }
+//@endif
+
+  const long nrows = rp[NNX_RP_N];
+  const long roff = rp[NNX_RP_ROFF];
+  const long row0 = long(tgx) * @P@_M;
+  const uint mrows = uint(min(long(@P@_M), nrows - row0));
+  const uint sgr = sgid / @P@_SGC, sgc = sgid - (sgid / @P@_SGC) * @P@_SGC;
+  threadgroup float* scr = sc + sgid * NNX_MMA_E * @P@_GE;
+
+  // ---- the residual rows into xs (rows >= mrows and columns >= d are 0)
+  for (uint e = tid; e < @P@_M * NNX_DP; e += @P@_NTHR) {
+    const uint r = e / NNX_DP, c = e - r * NNX_DP;
+    float v = (c < NNX_D) ? 0.0f : padv;
+    if (r < mrows && c < NNX_D) { v = x[(row0 + roff + r) * NNX_D + c]; }
+    xs[e] = v;
+  }
+
+  // ---- proj: xs += o Wproj^T (+ bproj)
+  for (uint cb = 0; cb < @P@_NBD; ++cb) {
+    const uint c0 = cb * @P@_NT;
+    simdgroup_float8x8 acc[@P@_RA * @P@_CA];
+    for (uint j = 0; j < @P@_CA; ++j) {
+//@if BIASA
+      const simdgroup_float8x8 b0 = nnx_bias_tile(bp, c0 + (sgc * @P@_CA + j) * NNX_MMA, NNX_D, scr, lane);
+//@else
+      const simdgroup_float8x8 b0 = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+//@endif
+      for (uint i = 0; i < @P@_RA; ++i) { acc[i * @P@_CA + j] = b0; }
+    }
+    for (uint k0 = 0; k0 < @P@_EP; k0 += @P@_KC) {
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      for (uint e = tid; e < @P@_M * @P@_KC; e += @P@_NTHR) {
+        const uint r = e / @P@_KC, k = e - r * @P@_KC;
+        const uint gk = k0 + k;
+        float v = (gk < NNX_E) ? 0.0f : padv;
+        if (r < mrows && gk < NNX_E) { v = o[(row0 + r) * NNX_E + gk]; }
+        ah[e] = v;
+      }
+//@if STAGE
+      nnx_stage_w(ws, wp, c0, @P@_NT, k0, @P@_KC, NNX_D, NNX_E, padv, tid, @P@_NTHR);
+//@endif
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      for (uint kk = 0; kk < @P@_KC && k0 + kk < @P@_EP; kk += NNX_MMA) {
+        simdgroup_float8x8 a[@P@_RA];
+        simdgroup_float8x8 b[@P@_CA];
+        for (uint i = 0; i < @P@_RA; ++i) {
+          simdgroup_load(a[i], ah + (sgr * @P@_RA + i) * NNX_MMA * @P@_KC + kk, @P@_KC);
+        }
+        for (uint j = 0; j < @P@_CA; ++j) {
+          const uint nl = (sgc * @P@_CA + j) * NNX_MMA;
+//@if STAGE
+          simdgroup_load(b[j], ws + nl * @P@_KC + kk, @P@_KC, ulong2(0, 0), true);
+//@else
+          b[j] = nnx_load_wt(wp, c0 + nl, k0 + kk, NNX_D, NNX_E, scr, lane, padv);
+//@endif
+        }
+        for (uint i = 0; i < @P@_RA; ++i) {
+          for (uint j = 0; j < @P@_CA; ++j) {
+            simdgroup_multiply_accumulate(acc[i * @P@_CA + j], a[i], b[j], acc[i * @P@_CA + j]);
+          }
+        }
+      }
+    }
+    for (uint i = 0; i < @P@_RA; ++i) {
+      const uint m0 = (sgr * @P@_RA + i) * NNX_MMA;
+      for (uint j = 0; j < @P@_CA; ++j) {
+        const uint n0 = c0 + (sgc * @P@_CA + j) * NNX_MMA;
+        if (n0 < NNX_D) {
+          simdgroup_store(acc[i * @P@_CA + j], scr, NNX_MMA);
+          simdgroup_barrier(mem_flags::mem_threadgroup);
+          for (uint e = lane; e < NNX_MMA_E; e += NNX_SIMD) {
+            const uint r = e / NNX_MMA, c = e - r * NNX_MMA;
+            if (n0 + c < NNX_D) { xs[(m0 + r) * NNX_DP + n0 + c] += scr[e]; }
+          }
+          simdgroup_barrier(mem_flags::mem_threadgroup);
+        }
+      }
+    }
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+
+  // ---- per row (one simdgroup per row): x_mid to device, then LayerNorm 2 in place (two-pass variance, the true d). The row's
+  // own simdgroup copies it before normalizing it, so no other simdgroup can overwrite it first.
+  for (uint r = sgid; r < @P@_M; r += @P@_SG) {
+    threadgroup float* xr = xs + r * NNX_DP;
+    if (r < mrows) {
+      for (uint c = lane; c < NNX_D; c += NNX_SIMD) { xmid[(row0 + r) * NNX_D + c] = xr[c]; }
+    }
+//@if !RMS
+    float s = 0.0f;
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { s += xr[c]; }
+    float mu = simd_sum(s) / float(NNX_D);
+    float q = 0.0f;
+//@if MUT_NAIVE_VAR
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { q += xr[c] * xr[c]; }
+    float var = simd_sum(q) / float(NNX_D) - mu * mu;
+//@else
+    // corrected two-pass (Chan, Golub, LeVeque): var = (sum t^2 - (sum t)^2 / d) / d with t = x - mu; the second term removes
+    // the (mu - fl(mu))^2 bias of the rounded mean, which dominates at small d with |mu| >> sigma (integration fix, deviation 35)
+    float tsum = 0.0f;
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { const float t = xr[c] - mu; q += t * t; tsum += t; }
+    const float tsr = simd_sum(tsum);
+    // corrected mean (deviation 59, verify C1): mu += sum(x - mu) / d. A constant row's float32 mean can be 1 ulp off
+    // (partial sums k*c inexact for some d / orders); x - mu is then the same exact delta in every column, sum = d*delta, so
+    // the corrected mean is exact and x~ = lnb exactly. Other rows only gain accuracy. Not the shifted mean of deviation 31.
+    mu = mu + tsr / float(NNX_D);
+//@if MUT_VAR_D_MINUS_1
+    float var = (simd_sum(q) - tsr * tsr / float(NNX_D)) / float(NNX_D - 1);
+//@else
+    float var = (simd_sum(q) - tsr * tsr / float(NNX_D)) / float(NNX_D);
+//@endif
+//@endif
+    var = (var < 0.0f) ? 0.0f : var;   // not max(): Metal's max drops NaN (probe mathmode); NaN must reach rs
+//@if MUT_NO_EPS
+    const float rs = precise::rsqrt(var);
+//@else
+    const float rs = precise::rsqrt(var + eps);
+//@endif
+    if (lane == 0) { st[r] = mu; st[@P@_M + r] = rs; }
+    simdgroup_barrier(mem_flags::mem_threadgroup);
+    const float mur = st[r], rsr = st[@P@_M + r];
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { xr[c] = (xr[c] - mur) * rsr * lnw[c] + lnb[c]; }
+//@else
+    // RMSNorm 2 (step 2b): ms = (sum of x_mid^2, lane-strided, then simd_sum) / d; r = rsqrt(ms + eps); x~2 = (x_mid r) w
+    // (+ b); the mu slot holds +0.0
+    float q = 0.0f;
+//@if MUT_RMS_SUB_MEAN
+    float s = 0.0f;
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { s += xr[c]; }
+    const float mean = simd_sum(s) / float(NNX_D);
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { const float t = xr[c] - mean; q += t * t; }
+//@else
+    const float mean = 0.0f;
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) { q += xr[c] * xr[c]; }
+//@endif
+//@if MUT_RMS_D_MINUS_1
+    const float ms = simd_sum(q) / float(NNX_D - 1);
+//@else
+    const float ms = simd_sum(q) / float(NNX_D);
+//@endif
+//@if MUT_RMS_NO_EPS
+    const float rs = precise::rsqrt(ms);
+//@else
+//@if MUT_RMS_EPS_OUT
+    const float rs = 1.0f / (precise::sqrt(ms) + eps);
+//@else
+    const float rs = precise::rsqrt(ms + eps);
+//@endif
+//@endif
+    if (lane == 0) { st[r] = mean; st[@P@_M + r] = rs; }
+    simdgroup_barrier(mem_flags::mem_threadgroup);
+    const float rsr = st[@P@_M + r];
+    for (uint c = lane; c < NNX_D; c += NNX_SIMD) {
+//@if MUT_RMS_SUB_MEAN
+      float v = ((xr[c] - st[r]) * rsr) * lnw[c];
+//@else
+      float v = (xr[c] * rsr) * lnw[c];
+//@endif
+//@if !NOLNB && !MUT_RMS_BIAS_DROP
+      v = v + lnb[c];
+//@endif
+//@if NOLNB && MUT_RMS_BIAS_ADD
+      v = v + 1.0f;
+//@endif
+      xr[c] = v;
+    }
+//@endif
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+//@if STATS
+  for (uint r = tid; r < mrows; r += @P@_NTHR) { mu_out[row0 + r] = st[r]; rs_out[row0 + r] = st[@P@_M + r]; }
+//@endif
+//@if XT
+  for (uint e = tid; e < mrows * NNX_D; e += @P@_NTHR) {
+    const uint r = e / NNX_D, c = e - r * NNX_D;
+    xt_out[(row0 + r) * NNX_D + c] = xs[r * NNX_DP + c];
+  }
+//@endif
+
+  // ---- ff1 + gate: blocks of NT column pairs (a_j, c_j)
+  for (uint jb = 0; jb < @P@_NBH; ++jb) {
+    const uint j0 = jb * @P@_NT;
+    simdgroup_float8x8 acc[@P@_RA * @P@_CA];
+//@if GATED
+    simdgroup_float8x8 acc2[@P@_RA * @P@_CA];
+//@endif
+    for (uint j = 0; j < @P@_CA; ++j) {
+      const uint n0 = j0 + (sgc * @P@_CA + j) * NNX_MMA;
+//@if BIASF
+      const simdgroup_float8x8 b0 = nnx_bias_tile(b1, n0, NNX_HID, scr, lane);
+//@else
+      const simdgroup_float8x8 b0 = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+//@endif
+      for (uint i = 0; i < @P@_RA; ++i) { acc[i * @P@_CA + j] = b0; }
+//@if GATED
+//@if BIASF
+      const simdgroup_float8x8 b1t = nnx_bias_tile(b1 + NNX_HID, n0, NNX_HID, scr, lane);
+//@else
+      const simdgroup_float8x8 b1t = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+//@endif
+      for (uint i = 0; i < @P@_RA; ++i) { acc2[i * @P@_CA + j] = b1t; }
+//@endif
+    }
+    for (uint k0 = 0; k0 < NNX_DP; k0 += @P@_KC) {
+//@if STAGE
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      nnx_stage_w(ws, w1, j0, @P@_NT, k0, @P@_KC, NNX_HID, NNX_D, padv, tid, @P@_NTHR);
+//@if GATED
+      nnx_stage_w(ws + @P@_NT * @P@_KC, w1 + ulong(NNX_HID) * NNX_D, j0, @P@_NT, k0, @P@_KC, NNX_HID, NNX_D, padv, tid, @P@_NTHR);
+//@endif
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+//@endif
+      for (uint kk = 0; kk < @P@_KC && k0 + kk < NNX_DP; kk += NNX_MMA) {
+        simdgroup_float8x8 a[@P@_RA];
+        simdgroup_float8x8 b[@P@_CA];
+        for (uint i = 0; i < @P@_RA; ++i) {
+          simdgroup_load(a[i], xs + (sgr * @P@_RA + i) * NNX_MMA * NNX_DP + k0 + kk, NNX_DP);
+        }
+        for (uint j = 0; j < @P@_CA; ++j) {
+          const uint nl = (sgc * @P@_CA + j) * NNX_MMA;
+//@if STAGE
+          simdgroup_load(b[j], ws + nl * @P@_KC + kk, @P@_KC, ulong2(0, 0), true);
+//@else
+          b[j] = nnx_load_wt(w1, j0 + nl, k0 + kk, NNX_HID, NNX_D, scr, lane, padv);
+//@endif
+        }
+        for (uint i = 0; i < @P@_RA; ++i) {
+          for (uint j = 0; j < @P@_CA; ++j) {
+            simdgroup_multiply_accumulate(acc[i * @P@_CA + j], a[i], b[j], acc[i * @P@_CA + j]);
+          }
+        }
+//@if GATED
+        for (uint j = 0; j < @P@_CA; ++j) {
+          const uint nl = (sgc * @P@_CA + j) * NNX_MMA;
+//@if STAGE
+          simdgroup_load(b[j], ws + @P@_NT * @P@_KC + nl * @P@_KC + kk, @P@_KC, ulong2(0, 0), true);
+//@else
+          b[j] = nnx_load_wt(w1 + ulong(NNX_HID) * NNX_D, j0 + nl, k0 + kk, NNX_HID, NNX_D, scr, lane, padv);
+//@endif
+        }
+        for (uint i = 0; i < @P@_RA; ++i) {
+          for (uint j = 0; j < @P@_CA; ++j) {
+            simdgroup_multiply_accumulate(acc2[i * @P@_CA + j], a[i], b[j], acc2[i * @P@_CA + j]);
+          }
+        }
+//@endif
+      }
+    }
+    // gate epilogue: a (and c) tiles through the scratch tile(s); u, hid to device; hid on chip (FUSE)
+    for (uint i = 0; i < @P@_RA; ++i) {
+      const uint m0 = (sgr * @P@_RA + i) * NNX_MMA;
+      for (uint j = 0; j < @P@_CA; ++j) {
+        const uint n0 = j0 + (sgc * @P@_CA + j) * NNX_MMA;
+        if (n0 < NNX_HP) {
+          simdgroup_store(acc[i * @P@_CA + j], scr, NNX_MMA);
+//@if GATED
+          simdgroup_store(acc2[i * @P@_CA + j], scr + NNX_MMA_E, NNX_MMA);
+//@endif
+          simdgroup_barrier(mem_flags::mem_threadgroup);
+          for (uint e = lane; e < NNX_MMA_E; e += NNX_SIMD) {
+            const uint r = e / NNX_MMA, c = e - r * NNX_MMA;
+            const uint col = n0 + c;
+            const float av = scr[e];
+//@if GATED
+            const float cv = scr[NNX_MMA_E + e];
+//@else
+            const float cv = 0.0f;
+//@endif
+//@if MUT_SWAP_AC
+            const float hv = nnx_gate(cv, av);
+//@else
+            const float hv = nnx_gate(av, cv);
+//@endif
+            if (m0 + r < mrows && col < NNX_HID) {
+              const long grow = row0 + m0 + r;
+//@if UOUT
+              u[grow * NNX_FF1 + col] = av;
+//@if GATED
+              u[grow * NNX_FF1 + NNX_HID + col] = cv;
+//@endif
+//@endif
+//@if HOUT
+              hid[grow * NNX_HID + col] = hv;
+//@endif
+            }
+//@if FUSE
+            ah[(m0 + r) * NNX_HP + col] = (col < NNX_HID) ? hv : padv;
+//@endif
+          }
+          simdgroup_barrier(mem_flags::mem_threadgroup);
+        }
+      }
+    }
+  }
+
+//@if FUSE
+  // ---- ff2 + residual: y = x_mid + hid W2^T (+ b2); x_mid is read back from device (written by this threadgroup above)
+  threadgroup_barrier(mem_flags::mem_device | mem_flags::mem_threadgroup);
+  for (uint cb = 0; cb < @P@_NBD; ++cb) {
+    const uint c0 = cb * @P@_NT;
+    simdgroup_float8x8 acc[@P@_RA * @P@_CA];
+    for (uint j = 0; j < @P@_CA; ++j) {
+//@if BIASF
+      const simdgroup_float8x8 b0 = nnx_bias_tile(b2, c0 + (sgc * @P@_CA + j) * NNX_MMA, NNX_D, scr, lane);
+//@else
+      const simdgroup_float8x8 b0 = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+//@endif
+      for (uint i = 0; i < @P@_RA; ++i) { acc[i * @P@_CA + j] = b0; }
+    }
+    for (uint k0 = 0; k0 < NNX_HP; k0 += @P@_KC) {
+//@if STAGE
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+      nnx_stage_w(ws, w2, c0, @P@_NT, k0, @P@_KC, NNX_D, NNX_HID, padv, tid, @P@_NTHR);
+      threadgroup_barrier(mem_flags::mem_threadgroup);
+//@endif
+      for (uint kk = 0; kk < @P@_KC && k0 + kk < NNX_HP; kk += NNX_MMA) {
+        simdgroup_float8x8 a[@P@_RA];
+        simdgroup_float8x8 b[@P@_CA];
+        for (uint i = 0; i < @P@_RA; ++i) {
+          simdgroup_load(a[i], ah + (sgr * @P@_RA + i) * NNX_MMA * NNX_HP + k0 + kk, NNX_HP);
+        }
+        for (uint j = 0; j < @P@_CA; ++j) {
+          const uint nl = (sgc * @P@_CA + j) * NNX_MMA;
+//@if STAGE
+          simdgroup_load(b[j], ws + nl * @P@_KC + kk, @P@_KC, ulong2(0, 0), true);
+//@else
+          b[j] = nnx_load_wt(w2, c0 + nl, k0 + kk, NNX_D, NNX_HID, scr, lane, padv);
+//@endif
+        }
+        for (uint i = 0; i < @P@_RA; ++i) {
+          for (uint j = 0; j < @P@_CA; ++j) {
+            simdgroup_multiply_accumulate(acc[i * @P@_CA + j], a[i], b[j], acc[i * @P@_CA + j]);
+          }
+        }
+      }
+    }
+    for (uint i = 0; i < @P@_RA; ++i) {
+      const uint m0 = (sgr * @P@_RA + i) * NNX_MMA;
+      for (uint j = 0; j < @P@_CA; ++j) {
+        const uint n0 = c0 + (sgc * @P@_CA + j) * NNX_MMA;
+        if (m0 < mrows && n0 < NNX_D) {
+          simdgroup_store(acc[i * @P@_CA + j], scr, NNX_MMA);
+          simdgroup_barrier(mem_flags::mem_threadgroup);
+          for (uint e = lane; e < NNX_MMA_E; e += NNX_SIMD) {
+            const uint r = e / NNX_MMA, c = e - r * NNX_MMA;
+            if (m0 + r < mrows && n0 + c < NNX_D) {
+              const long gi = (row0 + m0 + r) * NNX_D + n0 + c;
+              y[gi] = xmid[gi] + scr[e];
+            }
+          }
+          simdgroup_barrier(mem_flags::mem_threadgroup);
+        }
+      }
+    }
+  }
+//@endif
+}

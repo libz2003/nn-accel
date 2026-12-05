@@ -1,0 +1,51 @@
+{
+ "format": "nnx-tfm",
+ "version": 1,
+ "kind": "tfm",
+ "name": "nobias",
+ "d": 4,
+ "layers": 1,
+ "attention": {"heads": 2, "headDim": 2, "bias": false, "mask": "ctx-full"},
+ "ffn": {"kind": "relu", "hidden": 8, "bias": false},
+ "norm": {"kind": "layernorm", "eps": 1e-05},
+ "typeEmbedding": true,
+ "inputs": {"ctx": 10, "cand": 3},
+ "projections": [{"name": "a", "in": 3, "bias": false}, {"name": "b", "in": 4, "bias": false}, {"name": "c", "in": 3, "bias": false}],
+ "tokens": {
+  "ctx": [
+   {"name": "t0", "parts": [{"proj": "a", "cols": [[0, 3]]}]},
+   {"name": "t1", "parts": [{"proj": "a", "cols": [[3, 6]]}]},
+   {"name": "t2", "parts": [{"proj": "b", "cols": [[6, 10]]}]}
+  ],
+  "cand": {"name": "k", "parts": [{"proj": "c", "cols": [[0, 3]]}]}
+ },
+ "outputs": {"cand": {"n": 5, "pooled": false}},
+ "weights": {
+  "dtype": "f32",
+  "endian": "little",
+  "align": 64,
+  "file": "v-x3.bin",
+  "bytes": 1408,
+  "sha256": "097fc5ccce144989a15d328a9fa5e13805530986fad4c5c6ffd0583443df5f13",
+  "tensors": [
+   {"name": "proj.a.weight", "shape": [4, 3], "offset": 0},
+   {"name": "proj.b.weight", "shape": [4, 4], "offset": 64},
+   {"name": "proj.c.weight", "shape": [4, 3], "offset": 128},
+   {"name": "type_emb.ctx", "shape": [3, 4], "offset": 192},
+   {"name": "type_emb.cand", "shape": [1, 4], "offset": 256},
+   {"name": "blocks.0.ln1.weight", "shape": [4], "offset": 320},
+   {"name": "blocks.0.ln1.bias", "shape": [4], "offset": 384},
+   {"name": "blocks.0.attn.qkv.weight", "shape": [12, 4], "offset": 448},
+   {"name": "blocks.0.attn.proj.weight", "shape": [4, 4], "offset": 640},
+   {"name": "blocks.0.ln2.weight", "shape": [4], "offset": 704},
+   {"name": "blocks.0.ln2.bias", "shape": [4], "offset": 768},
+   {"name": "blocks.0.ffn.ff1.weight", "shape": [8, 4], "offset": 832},
+   {"name": "blocks.0.ffn.ff2.weight", "shape": [4, 8], "offset": 960},
+   {"name": "lnf.weight", "shape": [4], "offset": 1088},
+   {"name": "lnf.bias", "shape": [4], "offset": 1152},
+   {"name": "head.cand.weight", "shape": [5, 4], "offset": 1216},
+   {"name": "head.cand.bias", "shape": [5], "offset": 1344}
+  ]
+ },
+ "meta": {"producer": "nnx-tfm 1.7.0"}
+}

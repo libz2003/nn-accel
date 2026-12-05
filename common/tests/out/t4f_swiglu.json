@@ -1,0 +1,46 @@
+{
+ "converted": [
+  {
+   "file": "runs/v5-tfm-full/swiglu/nets/tfm-bid4-SG-bid.json",
+   "params": 109587,
+   "modelId": "6cb02d81af0d28e00f5e3cc05835907fcd4c026c66a034d0df8937abcaa1ad0a"
+  },
+  {
+   "file": "runs/v5-tfm-full/swiglu/nets/tfm-optB-SG-play.json",
+   "params": 137852,
+   "modelId": "156661989aedea047efbfc94179955c78831cbdcc91fedadf69beeb398886265"
+  }
+ ],
+ "bid": {
+  "rows": 3450,
+  "outputs": 72450,
+  "jsVsTorchEmu": 0.0,
+  "jsVsTorchEmuBitIdentical": true,
+  "jsVsOriginalF64": 7.917880838687937e-07,
+  "torchEmuVsOriginalF64": 7.917880838687937e-07
+ },
+ "play": {
+  "rows": 1116,
+  "outputs": 140616,
+  "jsVsTorchEmu": 0.0,
+  "jsVsTorchEmuBitIdentical": true,
+  "jsVsOriginalF64": 1.5274925369417012e-06,
+  "torchEmuVsOriginalF64": 1.5274925369417012e-06
+ },
+ "original": {
+  "bid": {
+   "rows": 3450,
+   "nout": 21
+  },
+  "play": {
+   "rows": 1116,
+   "nout": 126,
+   "kind": "optC"
+  },
+  "sg_boot_check": [
+   "['sg_act', 'tfm_model', 'tfm_kv_model', 'tfm_kv2_model', 'optA_model', 'optB_model', 'optC_model', 'bid3_model']",
+   "12"
+  ]
+ },
+ "pass": true
+}

@@ -1,0 +1,21 @@
+{
+ "in_sync": true,
+ "differs": [],
+ "checks_passed": true,
+ "checks": {
+  "LOG2E = RN24(1/ln2)": true,
+  "LN2HI = RN24(ln2)": true,
+  "LN2LO = RN24(ln2 - LN2HI)": true,
+  "refit gives the same float32 coefficients": true,
+  "ties exist where half-up rint gives another result (selftest can tell the tie rules apart)": true
+ },
+ "refit_equal": true,
+ "RMAX": 0.34658130072099663,
+ "poly_relerr_half_ln2": 5.243840087203747e-09,
+ "poly_relerr_RMAX": 5.243840609243926e-09,
+ "selftest_vectors": 77,
+ "ties_found": 6,
+ "ties_total": 299,
+ "ties_half_up_differs": 20,
+ "passed": true
+}

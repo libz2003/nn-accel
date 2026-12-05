@@ -1,0 +1,1976 @@
+{
+ "s1": {
+  "calls": {
+   "fused": 64,
+   "foreach": 0,
+   "forloop": 0
+  }
+ },
+ "seconds": {
+  "s1": 0.2,
+  "ema": 0.1,
+  "sched": 0.0,
+  "sync": 0.2,
+  "nan": 21.7,
+  "resume": 34.4,
+  "compile": 83.1,
+  "config": 0.0,
+  "e2e": 1.1,
+  "settings": 1.3,
+  "users": 1.0,
+  "export": 0.0,
+  "arch": 16.4,
+  "loss": 0.0,
+  "valterms": 0.0
+ },
+ "ema": {
+  "mismatch": 0,
+  "lerp_mismatch_tensor_steps": 6896
+ },
+ "sched": {
+  "onecycle_steps_compared": 2642,
+  "mismatches": 0
+ },
+ "sync": {
+  "fused=True": {
+   "by_phase": {
+    "log": {
+     "tolist@cpu": 8
+    },
+    "val": {
+     "tolist@cpu": 2
+    }
+   },
+   "log_points": 8,
+   "validations": 2,
+   "steps": 32
+  },
+  "fused=False": {
+   "by_phase": {
+    "guard-sync": {
+     "__bool__@cpu": 32
+    },
+    "log": {
+     "tolist@cpu": 8
+    },
+    "opt-unfused": {
+     "item@cpu": 736
+    },
+    "val": {
+     "tolist@cpu": 2
+    }
+   },
+   "log_points": 8,
+   "validations": 2,
+   "steps": 32
+  }
+ },
+ "nan": {
+  "compile=False": {
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.134151554107666,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": null
+  },
+  "compile=True": {
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.134151554107666,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": {
+    "graphs": 1,
+    "graph_breaks": 0
+   }
+  },
+  "check_grads=False, grad_clip=1": {
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.134151554107666,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": null
+  }
+ },
+ "resume": {
+  "eager": {
+   "diff": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   },
+   "order_equal": true,
+   "batches": 48,
+   "lr": [
+    1.2e-08,
+    1.2e-08
+   ],
+   "b1": [
+    0.95,
+    0.95
+   ],
+   "stop_at": 29,
+   "t": 48,
+   "skipped": {
+    "uninterrupted": 0,
+    "at_stop": 0,
+    "resumed_end": 0
+   },
+   "nan_rows": [],
+   "resume_changes": {
+    "val_every": 5,
+    "ckpt_every": 11
+   }
+  },
+  "s1_new_process": {
+   "t_start": 29,
+   "t_end": 48,
+   "status": "done",
+   "groups_after_load": [
+    {
+     "fused": true,
+     "foreach": null
+    },
+    {
+     "fused": true,
+     "foreach": null
+    }
+   ],
+   "steps_after_load": [
+    [
+     "cpu",
+     "torch.float32"
+    ]
+   ],
+   "steps_after_train": [
+    [
+     "cpu",
+     "torch.float32"
+    ]
+   ],
+   "impl_expected": "fused",
+   "impl_calls_this_process": {
+    "fused": 38,
+    "foreach": 0,
+    "forloop": 0
+   },
+   "opt_steps_groups": 2,
+   "defaults_fused": true,
+   "resumed_from": {
+    "path": "train/tmp/t9/cpu/resume-eager/R/ckpt-last.pt",
+    "t": 29
+   },
+   "settings": {
+    "fused": true,
+    "compile": false,
+    "device": "cpu",
+    "dtype": "float32",
+    "cpu_threads": 2,
+    "torch": "2.13.0",
+    "python": "3.14.7",
+    "nnx_tfm": "1.7.0",
+    "fit": "1.3.0",
+    "block_backend_used": "torch",
+    "tuning_sha256": null
+   }
+  },
+  "compile": {
+   "diff": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   },
+   "order_equal": true,
+   "batches": 48,
+   "lr": [
+    1.2e-08,
+    1.2e-08
+   ],
+   "b1": [
+    0.95,
+    0.95
+   ],
+   "stop_at": 29,
+   "t": 48,
+   "skipped": {
+    "uninterrupted": 8,
+    "at_stop": 5,
+    "resumed_end": 8
+   },
+   "nan_rows": [
+    3,
+    700,
+    1500
+   ],
+   "resume_changes": null
+  },
+  "two_uninterrupted": {
+   "tensors": 115,
+   "differ": 0,
+   "maxAbs": 0.0,
+   "names": []
+  },
+  "threads": {
+   "resume_error": "resume with different settings {'cpu_threads': (2, 1)}: refused (the trajectory would change)",
+   "mid_run_error": "torch.get_num_threads() changed from 2 to 3 during the run (the CPU trajectory depends on it)"
+  }
+ },
+ "compile": {
+  "grad": {
+   "tfm-relu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.4828644071729334e-07,
+    "grad_rel_total_eager": 3.4255067760928835e-07,
+    "grad_rel_max_compiled": 0.5260895155919922,
+    "grad_rel_max_eager": 0.2437876377158713,
+    "params_over": [],
+    "params_zero_grad": [
+     "head_cand_pool",
+     "lnf.bias",
+     "head_cand.bias"
+    ],
+    "loss_rel_compiled": 0.0,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96,
+        5,
+        4
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 8.472
+     }
+    }
+   },
+   "tfm-swiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.2037158585562994e-07,
+    "grad_rel_total_eager": 3.513003036513794e-07,
+    "grad_rel_max_compiled": 2.1264367816091956,
+    "grad_rel_max_eager": 0.43681058845365817,
+    "params_over": [],
+    "params_zero_grad": [
+     "head_cand_pool",
+     "lnf.bias",
+     "head_cand.bias"
+    ],
+    "loss_rel_compiled": 0.0,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96,
+        5,
+        4
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 8.407
+     }
+    }
+   },
+   "tfm-rswiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.8365814706154535e-07,
+    "grad_rel_total_eager": 2.5919321965958854e-07,
+    "grad_rel_max_compiled": 92.5,
+    "grad_rel_max_eager": 136.0,
+    "params_over": [],
+    "params_zero_grad": [
+     "head_cand_pool",
+     "lnf.bias",
+     "head_cand.bias"
+    ],
+    "loss_rel_compiled": 1.779591695820086e-07,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96,
+        5,
+        4
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 8.641
+     }
+    }
+   },
+   "tfm-qswiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.450737681508196e-07,
+    "grad_rel_total_eager": 3.202233306886149e-07,
+    "grad_rel_max_compiled": 0.8134248817795048,
+    "grad_rel_max_eager": 1.2089456074597589,
+    "params_over": [],
+    "params_zero_grad": [
+     "head_cand_pool",
+     "lnf.bias",
+     "head_cand.bias"
+    ],
+    "loss_rel_compiled": 0.0,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96,
+        5,
+        4
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 8.386
+     }
+    }
+   },
+   "mlp-relu": {
+    "ok": true,
+    "grad_rel_total_compiled": 1.7698531918035953e-07,
+    "grad_rel_total_eager": 1.198473776726031e-07,
+    "grad_rel_max_compiled": 2.4945895398667054e-07,
+    "grad_rel_max_eager": 1.725787744751436e-07,
+    "params_over": [],
+    "params_zero_grad": [],
+    "loss_rel_compiled": 7.269591038978674e-08,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 1.397
+     }
+    }
+   },
+   "mlp-rsilu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.286557455030335e-07,
+    "grad_rel_total_eager": 1.397606899436451e-07,
+    "grad_rel_max_compiled": 2.6998892111636555e-07,
+    "grad_rel_max_eager": 2.139151709808394e-07,
+    "params_over": [],
+    "params_zero_grad": [],
+    "loss_rel_compiled": 2.9034090958580836e-07,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 1.549
+     }
+    }
+   },
+   "mlp-qsilu": {
+    "ok": true,
+    "grad_rel_total_compiled": 1.6484749722237412e-07,
+    "grad_rel_total_eager": 1.2738794149266883e-07,
+    "grad_rel_max_compiled": 2.1435575480845126e-07,
+    "grad_rel_max_eager": 2.079019056756691e-07,
+    "params_over": [],
+    "params_zero_grad": [],
+    "loss_rel_compiled": 7.259743156094932e-08,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 1.414
+     }
+    }
+   },
+   "mlp-tanh": {
+    "ok": true,
+    "grad_rel_total_compiled": 1.8447337895439878e-07,
+    "grad_rel_total_eager": 1.6952944324493223e-07,
+    "grad_rel_max_compiled": 2.3326085070872874e-07,
+    "grad_rel_max_eager": 2.3238121550108458e-07,
+    "params_over": [],
+    "params_zero_grad": [],
+    "loss_rel_compiled": 2.879430678966155e-07,
+    "loss_rel_eager": 0.0,
+    "compile": {
+     "graphs": 1,
+     "recompiles": 0,
+     "graph_breaks": 0,
+     "unique_graphs": 1,
+     "shapes": [
+      [
+       [
+        96,
+        12
+       ],
+       [
+        96
+       ]
+      ]
+     ],
+     "first_call_s": {
+      "0": 1.314
+     }
+    }
+   }
+  },
+  "new_shape_error": "FailOnRecompileLimitHit: Hard failure due to fail_on_recompile_limit_hit",
+  "cache_dirs": {
+   "trainers": {
+    "compile-relu": {
+     "env": true,
+     "source": "run dir",
+     "files": 185
+    },
+    "compile-swiglu": {
+     "env": true,
+     "source": "run dir",
+     "files": 185
+    },
+    "compile-rswiglu": {
+     "env": true,
+     "source": "run dir",
+     "files": 184
+    },
+    "compile-qswiglu": {
+     "env": true,
+     "source": "run dir",
+     "files": 184
+    },
+    "compile-mlp-relu": {
+     "env": true,
+     "source": "run dir",
+     "files": 40
+    },
+    "compile-mlp-rsilu": {
+     "env": true,
+     "source": "run dir",
+     "files": 39
+    },
+    "compile-mlp-qsilu": {
+     "env": true,
+     "source": "run dir",
+     "files": 44
+    },
+    "compile-mlp-tanh": {
+     "env": true,
+     "source": "run dir",
+     "files": 40
+    }
+   },
+   "explicit": {
+    "TORCHINDUCTOR_CACHE_DIR": "train/tmp/t9/cpu/explicit-cache",
+    "cache_source": "explicit (FitConfig.compile_cache_dir)",
+    "TMPDIR": "train/tmp/t9/cpu/compile-explicit/tmp/",
+    "TORCHINDUCTOR_COMPILE_THREADS": "1",
+    "before": {
+     "TORCHINDUCTOR_CACHE_DIR": "train/tmp/t9/cpu/compile-mlp-tanh/inductor-cache",
+     "TMPDIR": "train/tmp/t9/cpu/compile-mlp-tanh/tmp/",
+     "TORCHINDUCTOR_COMPILE_THREADS": "1"
+    }
+   }
+  }
+ },
+ "config": {
+  "onecycle pct_start 0.1 x 10 steps (zero-length phase)": "FitError: onecycle: pct_start 0.1 x 10 total steps gives a phase of length 0 (warmup phase = pct_start x steps - 1 = 0); pick pct_",
+  "onecycle pct_start 1.0": "FitError: onecycle: pct_start 1.0 x 16 total steps gives a phase of length 0 (warmup phase = pct_start x steps - 1 = 15); pick pct",
+  "numpy array in the data": "FitError: data must be torch tensors (a tensor, a tuple / list or a dict of them), got ndarray (numpy arrays: torch.from_numpy)",
+  "val_every 0": "FitError: val_every must be None or an int >= 1, got 0",
+  "ckpt_every -1": "FitError: ckpt_every must be None or an int >= 1, got -1",
+  "grad_clip 0": "FitError: grad_clip must be None or > 0, got 0.0 (0 would zero every gradient)",
+  "lr 0": "FitError: lr must be > 0, got 0.0"
+ },
+ "e2e": {
+  "threshold": 0.3,
+  "best_val_loss": 0.09534171968698502,
+  "chance": 1.6094379124341003,
+  "js_emu_err": 0.0,
+  "js_f32_err": 1.3560981418147902e-06,
+  "mlp_js_emu_err": 0.0,
+  "export": {
+   "json": "train/tmp/t9/cpu/e2e/export/toy-e2e.json",
+   "bin": "train/tmp/t9/cpu/e2e/export/toy-e2e.bin",
+   "sha256": "e29bad3dd31478753980e6132647065013bdeac4b44227219a7ae1c6946e104a",
+   "modelId": "88e704e4d3affd5137466990fb6148299402c89e7891b45efe5fc3c8fb767708",
+   "params": 2507,
+   "bytes": 10112,
+   "weights": "best (ema at step 384)"
+  },
+  "ms_per_step_median": 2.2286614548647776
+ },
+ "settings": null,
+ "users": {
+  "wrapper_listed": false,
+  "self_listed": false,
+  "sleeper_listed": true
+ },
+ "export": {
+  "A": {
+   "ok": true,
+   "export": "last (no validation: no best)",
+   "exported_eq_trained": true,
+   "exported": [
+    1.997,
+    1.997
+   ]
+  },
+  "B": {
+   "ok": true,
+   "export": "last (no validation: no best)",
+   "exported_eq_trained": true,
+   "exported": [
+    1.997,
+    1.997
+   ]
+  },
+  "C": {
+   "ok": true,
+   "export": "last (no validation: no best)",
+   "exported_eq_trained": true,
+   "exported": [
+    1.997,
+    1.997
+   ]
+  },
+  "D": {
+   "ok": true,
+   "export": "best (model at step 3)",
+   "exported_eq_trained": true,
+   "exported": [
+    1.997,
+    1.997
+   ]
+  },
+  "F": {
+   "ok": true,
+   "export": "last",
+   "exported_eq_trained": true,
+   "exported": [
+    1.997,
+    1.997
+   ]
+  },
+  "E": {
+   "ok": true,
+   "ckpt_best_step, best.pt_step": [
+    4,
+    6
+   ],
+   "error": "FitError: export='best': the best record is {'metric': 2.2502104002342094e-06, 'step': 4, 'which': 'model'} but train/tmp/t9/cpu/export/E/best.pt holds {'step': 6, 'metric': 2.4990416136461135e-07, 'which': 'model'} (written after",
+   "resume_log_line": true
+  },
+  "G": {
+   "ok": true,
+   "export": "best (model at step 6)",
+   "exported_eq_best_pt": true,
+   "exported": [
+    0.994,
+    0.994
+   ],
+   "resume_log_line": true,
+   "arch_not_checked_line": false
+  },
+  "H": {
+   "ok": true,
+   "export": "best (model at step 6)",
+   "exported_eq_best_pt": true,
+   "exported": [
+    0.994,
+    0.994
+   ],
+   "resume_log_line": true,
+   "arch_not_checked_line": true
+  }
+ },
+ "arch": {
+  "mlp-relu-to-tanh": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].act\": ('relu', 'tanh')}: refused (same tensors, other function)"
+  },
+  "mlp-relu-to-rsilu": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].act\": ('relu', 'rsilu')}: refused (same tensors, other function)"
+  },
+  "mlp-relu-to-qsilu": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].act\": ('relu', 'qsilu')}: refused (same tensors, other function)"
+  },
+  "tfm-qswiglu-to-swiglu": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].ffn\": ({'kind': 'qswiglu', 'hidden': 21, 'bias': True}, {'kind': 'swiglu', 'hidden': 21, 'bias': True})}: refused (same tensors, other function)"
+  },
+  "tfm-qswiglu-to-rswiglu": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].ffn\": ({'kind': 'qswiglu', 'hidden': 21, 'bias': True}, {'kind': 'rswiglu', 'hidden': 21, 'bias': True})}: refused (same tensors, other function)"
+  },
+  "tfm-heads2-to-heads4": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].attention\": ({'heads': 2, 'headDim': 8, 'bias': True, 'mask': 'ctx-full'}, {'heads': 4, 'headDim': 4, 'bias': True, 'mask': 'ctx-full'})}: refused (same tensors, ot"
+  },
+  "tfm-eps-1e-5-to-1e-2": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].norm\": ({'kind': 'layernorm', 'eps': 1e-05}, {'kind': 'layernorm', 'eps': 0.01})}: refused (same tensors, other function)"
+  },
+  "tfm-token-cols-swapped": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].tokens\": ({'ctx': [{'name': 't0', 'parts': [{'proj': 'a', 'cols': [[0, 4]]}]}, {'name': 't1', 'parts': [{'proj': 'a', 'cols': [[4, 8]]}]}, {'name': 't2', 'parts': ["
+  },
+  "control-tfm-qswiglu-to-relu": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].ffn\": ({'kind': 'qswiglu', 'hidden': 21, 'bias': True}, {'kind': 'relu', 'hidden': 32, 'bias': True})}: refused (same tensors, other function)"
+  },
+  "control-tfm-d16-to-d8": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].attention\": ({'heads': 2, 'headDim': 8, 'bias': True, 'mask': 'ctx-full'}, {'heads': 2, 'headDim': 4, 'bias': True, 'mask': 'ctx-full'}), \"config[''].d\": (16, 8), \""
+  },
+  "wrapped-mlp-relu-to-tanh": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"config['net'].act\": ('relu', 'tanh')}: refused (same tensors, other function)"
+  },
+  "plain-sequential-relu-to-tanh": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"modules['1']\": ('ReLU', 'Tanh')}: refused (same tensors, other function)"
+  },
+  "plain-sequential-submodule-added": {
+   "refused": true,
+   "error": "FitError: resume into another model (checkpoint vs this model) {\"modules['2']\": (None, 'Identity')}: refused (same tensors, other function)"
+  },
+  "tfm-dropout-0-to-0.5": {
+   "accepted": true,
+   "error": null,
+   "log_notes": [
+    "dropout changed on resume"
+   ]
+  },
+  "wrapped-runtime-dropout-0.5-to-0.1": {
+   "accepted": true,
+   "error": null,
+   "log_notes": [
+    "dropout changed on resume"
+   ]
+  },
+  "tfm-identical-dropout-0.1": {
+   "accepted": true,
+   "error": null,
+   "log_notes": []
+  },
+  "old-checkpoint-without-arch": {
+   "accepted": true,
+   "error": null,
+   "log_notes": [
+    "architecture not checked"
+   ]
+  },
+  "plain-sequential-identical": {
+   "accepted": true,
+   "error": null,
+   "log_notes": []
+  },
+  "tfm-identical-ema-compile": {
+   "accepted": true,
+   "error": null,
+   "log_notes": []
+  }
+ },
+ "loss": {
+  "offsets": {
+   "k2 offset 0": {
+    "ok": true,
+    "loss": 0.9484367966651917,
+    "loss_f64": 0.9484368835376757,
+    "loss_vs_torch": 5.96e-08,
+    "loss_vs_f64": 8.69e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 4.73e-09
+   },
+   "k2 offset 10000": {
+    "ok": true,
+    "loss": 0.9484367966651917,
+    "loss_f64": 0.9484368849441244,
+    "loss_vs_torch": 5.96e-08,
+    "loss_vs_f64": 8.83e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 5.2e-09
+   },
+   "k2 offset 1e+08": {
+    "ok": true,
+    "loss": 0.6931471824645996,
+    "loss_f64": 0.6931471805599453,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 1.9e-09,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 0.0
+   },
+   "k2 offset -1e+08": {
+    "ok": true,
+    "loss": 0.6931471824645996,
+    "loss_f64": 0.6931471805599453,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 1.9e-09,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 0.0
+   },
+   "k8-masked offset 0": {
+    "ok": true,
+    "loss": 1.9395067691802979,
+    "loss_f64": 1.9395066969770682,
+    "loss_vs_torch": 1.19e-07,
+    "loss_vs_f64": 7.22e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 7.35e-09
+   },
+   "k8-masked offset 10000": {
+    "ok": true,
+    "loss": 1.939480185508728,
+    "loss_f64": 1.939480311892071,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 1.26e-07,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 4.2e-09
+   },
+   "k8-masked offset 1e+08": {
+    "ok": true,
+    "loss": 1.812052845954895,
+    "loss_f64": 1.8120529001069845,
+    "loss_vs_torch": 2.38e-07,
+    "loss_vs_f64": 5.42e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 2.48e-09
+   },
+   "k8-masked offset -1e+08": {
+    "ok": true,
+    "loss": 1.812052845954895,
+    "loss_f64": 1.8120529001069845,
+    "loss_vs_torch": 2.38e-07,
+    "loss_vs_f64": 5.42e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 2.48e-09
+   }
+  },
+  "special": {
+   "masked-out target": {
+    "ok": true,
+    "loss": "inf",
+    "grad": [
+     [
+      0.0,
+      0.2689414,
+      0.7310586
+     ]
+    ]
+   },
+   "no real candidate": {
+    "ok": true,
+    "loss": "nan",
+    "grad": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "target score -inf": {
+    "ok": true,
+    "loss": "inf",
+    "grad": [
+     [
+      -1.0,
+      1.0
+     ]
+    ]
+   },
+   "batch ok + masked-out target": {
+    "ok": true,
+    "loss": "inf",
+    "grad": [
+     [
+      -0.3655293,
+      0.3655293
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ]
+   },
+   "batch ok + no real candidate": {
+    "ok": true,
+    "loss": "nan",
+    "grad": [
+     [
+      -0.3655293,
+      0.3655293
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "batch masked-out target + no real candidate": {
+    "ok": true,
+    "loss": "nan",
+    "grad": [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  }
+ },
+ "valterms": {
+  "exact": 3.3333787322325503,
+  "val_batch_4": {
+   "ok": true,
+   "rows": {
+    "loss": 3.333378791809082,
+    "expected_row_weighted": 3.3333787322325503,
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333378791809082,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "val_batch_2": {
+   "ok": true,
+   "rows": {
+    "loss": 5.0000457763671875,
+    "expected_row_weighted": 5.000045398899218,
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333378791809082,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "val_batch_1": {
+   "ok": true,
+   "rows": {
+    "loss": "nan",
+    "expected_row_weighted": "nan",
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333379109700521,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "val_batch_3": {
+   "ok": true,
+   "rows": {
+    "loss": 3.7500457763671875,
+    "expected_row_weighted": 3.7500453988992177,
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333379109700521,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "one_value_with_n_terms": true,
+  "all_ignored": {
+   "loss": "nan",
+   "n_terms": 0.0,
+   "best": {
+    "metric": null,
+    "step": null,
+    "which": "model"
+   },
+   "best_pt": false
+  }
+ },
+ "tmp": {
+  "counts": {
+   "changed": 3,
+   "torchy": 0,
+   "kmp": 0,
+   "system_frameworks": 1,
+   "other": 2
+  },
+  "torchy": [],
+  "kmp": [],
+  "system_frameworks": [
+   "com.apple.chrono"
+  ]
+ },
+ "checks": [
+  {
+   "name": "s1 cpu: fused AdamW, only _fused_adam called",
+   "ok": true,
+   "calls": {
+    "fused": 64,
+    "foreach": 0,
+    "forloop": 0
+   },
+   "steps": 32,
+   "groups": 2
+  },
+  {
+   "name": "s1 control: load_state_dict of a non-fused checkpoint falls back (counter sees it); fix_after_load repairs",
+   "ok": true,
+   "impl_before_fix": "forloop",
+   "calls_before_fix": {
+    "fused": 0,
+    "foreach": 0,
+    "forloop": 2
+   },
+   "impl_after_fix": "fused",
+   "calls_after_fix": {
+    "fused": 2,
+    "foreach": 0,
+    "forloop": 0
+   }
+  },
+  {
+   "name": "ema cpu: masked / plain foreach EMA == e.mul_(d).add_(p, alpha=1-d) bit for bit (300 steps); ok=False leaves it unchanged",
+   "ok": true,
+   "tensor_mismatches": 0,
+   "lerp_tensor_mismatches": 6896
+  },
+  {
+   "name": "sched: onecycle == torch OneCycleLR (lr and beta1, ==); cosine / constant warmup",
+   "ok": true,
+   "steps_compared": 2642,
+   "mismatches": 0,
+   "cosine_ok": true,
+   "constant_ok": true
+  },
+  {
+   "name": "sync cpu fused: 0 host reads inside steps; one tolist per log point and per validation",
+   "ok": true,
+   "step_calls": 0,
+   "log_points": 8,
+   "log_reads": {
+    "tolist@cpu": 8
+   },
+   "validations": 2,
+   "val_reads": {
+    "tolist@cpu": 2
+   }
+  },
+  {
+   "name": "sync cpu fused=False: the NaN guard reads once per step (documented); the for-loop AdamW reads its CPU step counters (CPU tensors only); nothing else inside steps",
+   "ok": true,
+   "step_calls": 0,
+   "guard_reads": 32,
+   "steps": 32,
+   "forloop_reads": {
+    "item@cpu": 736
+   },
+   "impl": "forloop",
+   "calls": {
+    "fused": 0,
+    "foreach": 0,
+    "forloop": 64
+   }
+  },
+  {
+   "name": "nan cpu compile=False: params, exp_avg, exp_avg_sq, step, EMA unchanged on NaN / Inf batch and gradient steps; training continues",
+   "ok": true,
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.134151554107666,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": null
+  },
+  {
+   "name": "nan cpu compile=True: params, exp_avg, exp_avg_sq, step, EMA unchanged on NaN / Inf batch and gradient steps; training continues",
+   "ok": true,
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.134151554107666,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": {
+    "graphs": 1,
+    "graph_breaks": 0
+   }
+  },
+  {
+   "name": "nan cpu check_grads=False + grad_clip (review F3): a NaN / Inf gradient with a finite loss is still skipped (the clip norm guards); nothing changes on that step, training continues, all finite",
+   "ok": true,
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.134151554107666,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": null
+  },
+  {
+   "name": "resume cpu (dropout 0.1, EMA, onecycle, clip; resume changes val_every / ckpt_every): uninterrupted == stop at 29 + resume in a new process, bit for bit",
+   "ok": true,
+   "diff": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   },
+   "order_equal": true,
+   "batches": 48,
+   "lr": [
+    1.2e-08,
+    1.2e-08
+   ],
+   "b1": [
+    0.95,
+    0.95
+   ],
+   "stop_at": 29,
+   "t": 48,
+   "skipped": {
+    "uninterrupted": 0,
+    "at_stop": 0,
+    "resumed_end": 0
+   },
+   "nan_rows": [],
+   "resume_changes": {
+    "val_every": 5,
+    "ckpt_every": 11
+   }
+  },
+  {
+   "name": "s1 cpu new process: after resume still fused (flags, state['step'] cpu float32, only _fused_adam calls)",
+   "ok": true,
+   "groups": [
+    {
+     "fused": true,
+     "foreach": null
+    },
+    {
+     "fused": true,
+     "foreach": null
+    }
+   ],
+   "step_placement": [
+    [
+     "cpu",
+     "torch.float32"
+    ]
+   ],
+   "calls": {
+    "fused": 38,
+    "foreach": 0,
+    "forloop": 0
+   }
+  },
+  {
+   "name": "resume cpu with compile + dropout 0.1 + NaN rows (skips before and after the stop): bit for bit, same skip counts",
+   "ok": true,
+   "diff": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   },
+   "order_equal": true,
+   "batches": 48,
+   "lr": [
+    1.2e-08,
+    1.2e-08
+   ],
+   "b1": [
+    0.95,
+    0.95
+   ],
+   "stop_at": 29,
+   "t": 48,
+   "skipped": {
+    "uninterrupted": 8,
+    "at_stop": 5,
+    "resumed_end": 8
+   },
+   "nan_rows": [
+    3,
+    700,
+    1500
+   ],
+   "resume_changes": null
+  },
+  {
+   "name": "determinism floor cpu: two uninterrupted runs bit for bit",
+   "ok": true,
+   "diff": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   }
+  },
+  {
+   "name": "resume with fused=False from a fused checkpoint is refused (SettingsMismatch)",
+   "ok": true
+  },
+  {
+   "name": "resume with another CPU thread count is refused (SettingsMismatch on cpu_threads); a thread change during a run is a FitError",
+   "ok": true,
+   "resume_error": "resume with different settings {'cpu_threads': (2, 1)}: refused (the trajectory would change)",
+   "mid_run_error": "torch.get_num_threads() changed from 2 to 3 during the run (the CPU trajectory depends on it)",
+   "settings_threads": 2
+  },
+  {
+   "name": "compile cpu: fullgraph for relu / swiglu / rswiglu / qswiglu TfmModel and MlpModel (relu, rsilu, qsilu, tanh); 1 graph, no breaks; gradient vs float64 as good as eager",
+   "ok": true,
+   "tfm-relu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.483e-07,
+    "grad_rel_total_eager": 3.426e-07,
+    "params_over": []
+   },
+   "tfm-swiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.204e-07,
+    "grad_rel_total_eager": 3.513e-07,
+    "params_over": []
+   },
+   "tfm-rswiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.837e-07,
+    "grad_rel_total_eager": 2.592e-07,
+    "params_over": []
+   },
+   "tfm-qswiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.451e-07,
+    "grad_rel_total_eager": 3.202e-07,
+    "params_over": []
+   },
+   "mlp-relu": {
+    "ok": true,
+    "grad_rel_total_compiled": 1.77e-07,
+    "grad_rel_total_eager": 1.198e-07,
+    "params_over": []
+   },
+   "mlp-rsilu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.287e-07,
+    "grad_rel_total_eager": 1.398e-07,
+    "params_over": []
+   },
+   "mlp-qsilu": {
+    "ok": true,
+    "grad_rel_total_compiled": 1.648e-07,
+    "grad_rel_total_eager": 1.274e-07,
+    "params_over": []
+   },
+   "mlp-tanh": {
+    "ok": true,
+    "grad_rel_total_compiled": 1.845e-07,
+    "grad_rel_total_eager": 1.695e-07,
+    "params_over": []
+   }
+  },
+  {
+   "name": "compile cpu: a new batch shape is a loud error (recompile limit 1 + fail_on_recompile_limit_hit)",
+   "ok": true,
+   "error": "FailOnRecompileLimitHit: Hard failure due to fail_on_recompile_limit_hit",
+   "graphs": 1
+  },
+  {
+   "name": "compile cpu: inductor cache in the run dir although torch._dynamo was imported first; TMPDIR in the run dir; 1 compile thread",
+   "ok": true,
+   "after_dynamo_import": "<system-temp>/torchinductor_<user>",
+   "cache_dir": "train/tmp/t9/cpu/compile-mlp-tanh/inductor-cache",
+   "tmpdir": "train/tmp/t9/cpu/compile-mlp-tanh/tmp/"
+  },
+  {
+   "name": "compile cpu (review F2): every compiling trainer of the process has its cache in its own run dir (env + files); an explicit compile_cache_dir wins over the variable an earlier trainer set",
+   "ok": true,
+   "trainers": {
+    "compile-relu": {
+     "env": true,
+     "source": "run dir",
+     "files": 185
+    },
+    "compile-swiglu": {
+     "env": true,
+     "source": "run dir",
+     "files": 185
+    },
+    "compile-rswiglu": {
+     "env": true,
+     "source": "run dir",
+     "files": 184
+    },
+    "compile-qswiglu": {
+     "env": true,
+     "source": "run dir",
+     "files": 184
+    },
+    "compile-mlp-relu": {
+     "env": true,
+     "source": "run dir",
+     "files": 40
+    },
+    "compile-mlp-rsilu": {
+     "env": true,
+     "source": "run dir",
+     "files": 39
+    },
+    "compile-mlp-qsilu": {
+     "env": true,
+     "source": "run dir",
+     "files": 44
+    },
+    "compile-mlp-tanh": {
+     "env": true,
+     "source": "run dir",
+     "files": 40
+    }
+   },
+   "explicit": {
+    "TORCHINDUCTOR_CACHE_DIR": "train/tmp/t9/cpu/explicit-cache",
+    "cache_source": "explicit (FitConfig.compile_cache_dir)",
+    "TMPDIR": "train/tmp/t9/cpu/compile-explicit/tmp/",
+    "TORCHINDUCTOR_COMPILE_THREADS": "1",
+    "before": {
+     "TORCHINDUCTOR_CACHE_DIR": "train/tmp/t9/cpu/compile-mlp-tanh/inductor-cache",
+     "TMPDIR": "train/tmp/t9/cpu/compile-mlp-tanh/tmp/",
+     "TORCHINDUCTOR_COMPILE_THREADS": "1"
+    }
+   }
+  },
+  {
+   "name": "compile cpu: no compile worker subprocesses",
+   "ok": true,
+   "children": []
+  },
+  {
+   "name": "compile: refuses TORCH_LOGS, TORCH_COMPILE_DEBUG(_DIR), TORCH_TRACE, TORCHDYNAMO_DISABLE, suppress_errors",
+   "ok": true,
+   "TORCH_LOGS": true,
+   "TORCH_COMPILE_DEBUG": true,
+   "TORCH_COMPILE_DEBUG_DIR": true,
+   "TORCH_TRACE": true,
+   "TORCHDYNAMO_DISABLE": true,
+   "suppress_errors": true
+  },
+  {
+   "name": "config: zero-length onecycle phase, numpy data, val_every 0, ckpt_every -1, grad_clip 0, lr 0 -> FitError (reviews F6, F7)",
+   "ok": true,
+   "onecycle pct_start 0.1 x 10 steps (zero-length phase)": "FitError: onecycle: pct_start 0.1 x 10 total steps gives a phase of length 0 (warmup phase = pct_start x steps - 1 = 0); pick pct_",
+   "onecycle pct_start 1.0": "FitError: onecycle: pct_start 1.0 x 16 total steps gives a phase of length 0 (warmup phase = pct_start x steps - 1 = 15); pick pct",
+   "numpy array in the data": "FitError: data must be torch tensors (a tensor, a tuple / list or a dict of them), got ndarray (numpy arrays: torch.from_numpy)",
+   "val_every 0": "FitError: val_every must be None or an int >= 1, got 0",
+   "ckpt_every -1": "FitError: ckpt_every must be None or an int >= 1, got -1",
+   "grad_clip 0": "FitError: grad_clip must be None or > 0, got 0.0 (0 would zero every gradient)",
+   "lr 0": "FitError: lr must be > 0, got 0.0"
+  },
+  {
+   "name": "e2e cpu: toy task learns (best val loss < 0.3; chance = ln 5 = 1.609)",
+   "ok": true,
+   "best_val_loss": 0.09534171968698502,
+   "val": [
+    [
+     64,
+     0.8608,
+     0.7686
+    ],
+    [
+     128,
+     0.2927,
+     0.9531
+    ],
+    [
+     192,
+     0.1677,
+     0.9902
+    ],
+    [
+     256,
+     0.1215,
+     0.9902
+    ],
+    [
+     320,
+     0.1021,
+     0.9922
+    ],
+    [
+     384,
+     0.0953,
+     0.9922
+    ]
+   ],
+   "skipped": 0
+  },
+  {
+   "name": "e2e: export -> infer/js/tfm.js == float32-storage-point PyTorch (T3 emu gate 1e-6 * (1 + |y|)); exported = best.pt weights",
+   "ok": true,
+   "tfm_emu_err": 0.0,
+   "tfm_f32_err": 1.3560981418147902e-06,
+   "mlp_emu_err": 0.0,
+   "outputs": 200,
+   "exported_weights": "best (ema at step 384)",
+   "modelId": "88e704e4d3affd5137466990fb6148299402c89e7891b45efe5fc3c8fb767708"
+  },
+  {
+   "name": "settings: same runs pass, compile on vs off refused (function and CLI), another CPU thread count refused; checkpoints carry the settings",
+   "ok": true,
+   "cli_same": "same settings: {\"fused\": true, \"compile\": false, \"device\": \"cpu\", \"dtype\": \"float32\", \"cpu_threads\": 2, \"torch\": \"2.13.0\", \"python\": \"3.14.7\", \"nnx_tfm\": \"1.7.0\", \"fit\": \"1.3.0\", \"block_backend_used\":",
+   "cli_diff": "DIFFERENT settings: compile: False vs True"
+  },
+  {
+   "name": "users: other_gpu_users() skips this process and its ancestors (a wrapper with gpulock's process shape, this test) and keeps its descendants (the checker's sleeper), entries {pid, stat, pcpu, etime, cmd}",
+   "ok": true,
+   "wrapper_listed": false,
+   "self_listed": false,
+   "checker_listed": false,
+   "sleeper_listed": true
+  },
+  {
+   "name": "export (2026-12-03 audit, B1): with no best in this run (a best.pt left by a crashed attempt; resume and fresh start; NaN validations) the trained weights are exported as 'last (no validation: no best)'; best.pt newer than the resumed checkpoint and no new best -> FitError naming export='last' and a resume log line; controls: finite validation, export='last', the deterministic replay and an old checkpoint export the right weights",
+   "ok": true,
+   "A": {
+    "ok": true,
+    "export": "last (no validation: no best)",
+    "exported_eq_trained": true,
+    "exported": [
+     1.997,
+     1.997
+    ]
+   },
+   "B": {
+    "ok": true,
+    "export": "last (no validation: no best)",
+    "exported_eq_trained": true,
+    "exported": [
+     1.997,
+     1.997
+    ]
+   },
+   "C": {
+    "ok": true,
+    "export": "last (no validation: no best)",
+    "exported_eq_trained": true,
+    "exported": [
+     1.997,
+     1.997
+    ]
+   },
+   "D": {
+    "ok": true,
+    "export": "best (model at step 3)",
+    "exported_eq_trained": true,
+    "exported": [
+     1.997,
+     1.997
+    ]
+   },
+   "F": {
+    "ok": true,
+    "export": "last",
+    "exported_eq_trained": true,
+    "exported": [
+     1.997,
+     1.997
+    ]
+   },
+   "E": {
+    "ok": true,
+    "ckpt_best_step, best.pt_step": [
+     4,
+     6
+    ],
+    "error": "FitError: export='best': the best record is {'metric': 2.2502104002342094e-06, 'step': 4, 'which': 'model'} but train/tmp/t9/cpu/export/E/best.pt holds {'step': 6, 'metric': 2.4990416136461135e-07, 'which': 'model'} (written after",
+    "resume_log_line": true
+   },
+   "G": {
+    "ok": true,
+    "export": "best (model at step 6)",
+    "exported_eq_best_pt": true,
+    "exported": [
+     0.994,
+     0.994
+    ],
+    "resume_log_line": true,
+    "arch_not_checked_line": false
+   },
+   "H": {
+    "ok": true,
+    "export": "best (model at step 6)",
+    "exported_eq_best_pt": true,
+    "exported": [
+     0.994,
+     0.994
+    ],
+    "resume_log_line": true,
+    "arch_not_checked_line": true
+   }
+  },
+  {
+   "name": "arch (2026-12-03 audit, B3): resume refuses another architecture with the same tensors (MLP act relu -> tanh / rsilu / qsilu, TfmModel ffn qswiglu -> swiglu / rswiglu, heads 2 -> 4, norm eps, token wiring; an MlpModel inside a wrapper; a plain nn.Sequential ReLU -> Tanh, a submodule added) naming the field; a dropout change alone resumes with a log line; an identical model resumes (plain; with EMA and compile); a checkpoint without the record resumes with a log line",
+   "ok": true,
+   "mlp-relu-to-tanh": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].act\": ('relu', 'tanh')}: refused (same tensors, other function)"
+   },
+   "mlp-relu-to-rsilu": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].act\": ('relu', 'rsilu')}: refused (same tensors, other function)"
+   },
+   "mlp-relu-to-qsilu": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].act\": ('relu', 'qsilu')}: refused (same tensors, other function)"
+   },
+   "tfm-qswiglu-to-swiglu": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].ffn\": ({'kind': 'qswiglu', 'hidden': 21, 'bias': True}, {'kind': 'swiglu', 'hidden': 21, 'bias': True})}: refused (same tensors, other function)"
+   },
+   "tfm-qswiglu-to-rswiglu": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].ffn\": ({'kind': 'qswiglu', 'hidden': 21, 'bias': True}, {'kind': 'rswiglu', 'hidden': 21, 'bias': True})}: refused (same tensors, other function)"
+   },
+   "tfm-heads2-to-heads4": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].attention\": ({'heads': 2, 'headDim': 8, 'bias': True, 'mask': 'ctx-full'}, {'heads': 4, 'headDim': 4, 'bias': True, 'mask': 'ctx-full'})}: refused (same tensors, ot"
+   },
+   "tfm-eps-1e-5-to-1e-2": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].norm\": ({'kind': 'layernorm', 'eps': 1e-05}, {'kind': 'layernorm', 'eps': 0.01})}: refused (same tensors, other function)"
+   },
+   "tfm-token-cols-swapped": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].tokens\": ({'ctx': [{'name': 't0', 'parts': [{'proj': 'a', 'cols': [[0, 4]]}]}, {'name': 't1', 'parts': [{'proj': 'a', 'cols': [[4, 8]]}]}, {'name': 't2', 'parts': ["
+   },
+   "control-tfm-qswiglu-to-relu": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].ffn\": ({'kind': 'qswiglu', 'hidden': 21, 'bias': True}, {'kind': 'relu', 'hidden': 32, 'bias': True})}: refused (same tensors, other function)"
+   },
+   "control-tfm-d16-to-d8": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config[''].attention\": ({'heads': 2, 'headDim': 8, 'bias': True, 'mask': 'ctx-full'}, {'heads': 2, 'headDim': 4, 'bias': True, 'mask': 'ctx-full'}), \"config[''].d\": (16, 8), \""
+   },
+   "wrapped-mlp-relu-to-tanh": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"config['net'].act\": ('relu', 'tanh')}: refused (same tensors, other function)"
+   },
+   "plain-sequential-relu-to-tanh": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"modules['1']\": ('ReLU', 'Tanh')}: refused (same tensors, other function)"
+   },
+   "plain-sequential-submodule-added": {
+    "refused": true,
+    "error": "FitError: resume into another model (checkpoint vs this model) {\"modules['2']\": (None, 'Identity')}: refused (same tensors, other function)"
+   },
+   "tfm-dropout-0-to-0.5": {
+    "accepted": true,
+    "error": null,
+    "log_notes": [
+     "dropout changed on resume"
+    ]
+   },
+   "wrapped-runtime-dropout-0.5-to-0.1": {
+    "accepted": true,
+    "error": null,
+    "log_notes": [
+     "dropout changed on resume"
+    ]
+   },
+   "tfm-identical-dropout-0.1": {
+    "accepted": true,
+    "error": null,
+    "log_notes": []
+   },
+   "old-checkpoint-without-arch": {
+    "accepted": true,
+    "error": null,
+    "log_notes": [
+     "architecture not checked"
+    ]
+   },
+   "plain-sequential-identical": {
+    "accepted": true,
+    "error": null,
+    "log_notes": []
+   },
+   "tfm-identical-ema-compile": {
+    "accepted": true,
+    "error": null,
+    "log_notes": []
+   }
+  },
+  {
+   "name": "loss cpu (2026-12-03 audit, B2): cand_softmax_ce at common score offsets 0, 1e4, 1e8, -1e8 (K 2; K 8 masked) = torch cross_entropy and float64 (loss 1e-6 (1 + |l|), gradient 1e-6 / B); the special rows keep inf / nan and their gradients",
+   "ok": true,
+   "offsets": {
+    "k2 offset 0": {
+     "ok": true,
+     "loss": 0.9484367966651917,
+     "loss_f64": 0.9484368835376757,
+     "loss_vs_torch": 5.96e-08,
+     "loss_vs_f64": 8.69e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 4.73e-09
+    },
+    "k2 offset 10000": {
+     "ok": true,
+     "loss": 0.9484367966651917,
+     "loss_f64": 0.9484368849441244,
+     "loss_vs_torch": 5.96e-08,
+     "loss_vs_f64": 8.83e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 5.2e-09
+    },
+    "k2 offset 1e+08": {
+     "ok": true,
+     "loss": 0.6931471824645996,
+     "loss_f64": 0.6931471805599453,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 1.9e-09,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 0.0
+    },
+    "k2 offset -1e+08": {
+     "ok": true,
+     "loss": 0.6931471824645996,
+     "loss_f64": 0.6931471805599453,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 1.9e-09,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 0.0
+    },
+    "k8-masked offset 0": {
+     "ok": true,
+     "loss": 1.9395067691802979,
+     "loss_f64": 1.9395066969770682,
+     "loss_vs_torch": 1.19e-07,
+     "loss_vs_f64": 7.22e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 7.35e-09
+    },
+    "k8-masked offset 10000": {
+     "ok": true,
+     "loss": 1.939480185508728,
+     "loss_f64": 1.939480311892071,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 1.26e-07,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 4.2e-09
+    },
+    "k8-masked offset 1e+08": {
+     "ok": true,
+     "loss": 1.812052845954895,
+     "loss_f64": 1.8120529001069845,
+     "loss_vs_torch": 2.38e-07,
+     "loss_vs_f64": 5.42e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 2.48e-09
+    },
+    "k8-masked offset -1e+08": {
+     "ok": true,
+     "loss": 1.812052845954895,
+     "loss_f64": 1.8120529001069845,
+     "loss_vs_torch": 2.38e-07,
+     "loss_vs_f64": 5.42e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 2.48e-09
+    }
+   },
+   "special": {
+    "masked-out target": {
+     "ok": true,
+     "loss": "inf",
+     "grad": [
+      [
+       0.0,
+       0.2689414,
+       0.7310586
+      ]
+     ]
+    },
+    "no real candidate": {
+     "ok": true,
+     "loss": "nan",
+     "grad": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "target score -inf": {
+     "ok": true,
+     "loss": "inf",
+     "grad": [
+      [
+       -1.0,
+       1.0
+      ]
+     ]
+    },
+    "batch ok + masked-out target": {
+     "ok": true,
+     "loss": "inf",
+     "grad": [
+      [
+       -0.3655293,
+       0.3655293
+      ],
+      [
+       0.0,
+       0.5
+      ]
+     ]
+    },
+    "batch ok + no real candidate": {
+     "ok": true,
+     "loss": "nan",
+     "grad": [
+      [
+       -0.3655293,
+       0.3655293
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "batch masked-out target + no real candidate": {
+     "ok": true,
+     "loss": "nan",
+     "grad": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "valterms cpu (2026-12-03 audit, B4): validation with ignored labels at val_batch_size 4 / 2 / 1 / 3: without n_terms the documented row-weighted values; with n_terms one value (= the mean over the labelled targets), a per-term metric and n_terms right, one tolist per validation; all labels ignored: nan, n_terms 0, no best",
+   "ok": true,
+   "exact": 3.3333787322325503,
+   "val_batch_4": {
+    "ok": true,
+    "rows": {
+     "loss": 3.333378791809082,
+     "expected_row_weighted": 3.3333787322325503,
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333378791809082,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "val_batch_2": {
+    "ok": true,
+    "rows": {
+     "loss": 5.0000457763671875,
+     "expected_row_weighted": 5.000045398899218,
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333378791809082,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "val_batch_1": {
+    "ok": true,
+    "rows": {
+     "loss": "nan",
+     "expected_row_weighted": "nan",
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333379109700521,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "val_batch_3": {
+    "ok": true,
+    "rows": {
+     "loss": 3.7500457763671875,
+     "expected_row_weighted": 3.7500453988992177,
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333379109700521,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "one_value_with_n_terms": true,
+   "all_ignored": {
+    "loss": "nan",
+    "n_terms": 0.0,
+    "best": {
+     "metric": null,
+     "step": null,
+     "which": "model"
+    },
+    "best_pt": false
+   }
+  },
+  {
+   "name": "no compile files in system temp dirs ($TMPDIR, DARWIN_USER_TEMP_DIR, /tmp) during the whole test",
+   "ok": true,
+   "roots": [
+    "/private/tmp",
+    "/private/var/tmp",
+    "<system-temp>",
+    "<system-temp>"
+   ],
+   "torchy": [],
+   "counts": {
+    "changed": 3,
+    "torchy": 0,
+    "kmp": 0,
+    "system_frameworks": 1,
+    "other": 2
+   },
+   "kmp": 0,
+   "note": "com.apple.* entries are system framework caches (MPSGraph) that every MPS process on this machine updates; not gated"
+  }
+ ],
+ "torch": "2.13.0",
+ "seconds_total": 170.5,
+ "pass": true
+}

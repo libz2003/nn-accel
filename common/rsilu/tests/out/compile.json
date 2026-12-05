@@ -1,0 +1,149 @@
+{
+ "cpu_naive": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": false,
+  "fwd_max_abs_diff_vs_uncompiled": 4.76837158203125e-07,
+  "grad_max_abs_diff_vs_uncompiled": 8.344650268554688e-07,
+  "seconds": 7.4
+ },
+ "cpu_auto": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": false,
+  "fwd_max_abs_diff_vs_uncompiled": 3.5762786865234375e-07,
+  "grad_max_abs_diff_vs_uncompiled": 5.960464477539062e-07,
+  "seconds": 1.2
+ },
+ "cpu_eager": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": false,
+  "fwd_max_abs_diff_vs_uncompiled": 3.5762786865234375e-07,
+  "grad_max_abs_diff_vs_uncompiled": 5.960464477539062e-07,
+  "seconds": 0.4
+ },
+ "mps_naive": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": false,
+  "fwd_max_abs_diff_vs_uncompiled": 5.960464477539062e-07,
+  "grad_max_abs_diff_vs_uncompiled": 1.1920928955078125e-07,
+  "seconds": 0.9
+ },
+ "mps_auto": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": false,
+  "fwd_max_abs_diff_vs_uncompiled": 5.960464477539062e-07,
+  "grad_max_abs_diff_vs_uncompiled": 1.1920928955078125e-07,
+  "seconds": 0.4
+ },
+ "mps_eager": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": false,
+  "fwd_max_abs_diff_vs_uncompiled": 5.960464477539062e-07,
+  "grad_max_abs_diff_vs_uncompiled": 1.1920928955078125e-07,
+  "seconds": 0.2
+ },
+ "mps_metal": {
+  "passed": true,
+  "graph_breaks": 0,
+  "graphs": 1,
+  "fullgraph_compiled": true,
+  "rsilu_custom_op_in_graph": true,
+  "fwd_max_abs_diff_vs_uncompiled": 5.960464477539062e-07,
+  "grad_max_abs_diff_vs_uncompiled": 1.1920928955078125e-07,
+  "seconds": 0.2
+ },
+ "auto_resolution": {
+  "passed": true,
+  "inside": "eager",
+  "outside_cpu": "eager"
+ },
+ "compiled_zero": {
+  "passed": true,
+  "cpu_naive": {
+   "y_at_pm0": [
+    "0.0",
+    "-0.0"
+   ],
+   "grad_at_pm0": [
+    0.5,
+    0.5
+   ],
+   "ok": true
+  },
+  "cpu_auto": {
+   "y_at_pm0": [
+    "0.0",
+    "-0.0"
+   ],
+   "grad_at_pm0": [
+    0.5,
+    0.5
+   ],
+   "ok": true
+  },
+  "cpu_eager": {
+   "y_at_pm0": [
+    "0.0",
+    "-0.0"
+   ],
+   "grad_at_pm0": [
+    0.5,
+    0.5
+   ],
+   "ok": true
+  },
+  "mps_naive": {
+   "y_at_pm0": [
+    "0.0",
+    "-0.0"
+   ],
+   "grad_at_pm0": [
+    0.5,
+    0.5
+   ],
+   "ok": true
+  },
+  "mps_auto": {
+   "y_at_pm0": [
+    "0.0",
+    "-0.0"
+   ],
+   "grad_at_pm0": [
+    0.5,
+    0.5
+   ],
+   "ok": true
+  },
+  "mps_eager": {
+   "y_at_pm0": [
+    "0.0",
+    "-0.0"
+   ],
+   "grad_at_pm0": [
+    0.5,
+    0.5
+   ],
+   "ok": true
+  }
+ },
+ "skippedParts": [],
+ "passed": true,
+ "torch": "2.13.0"
+}

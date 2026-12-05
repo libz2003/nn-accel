@@ -1,0 +1,240 @@
+{
+ "gradcheck_eager": {
+  "passed": true,
+  "qsilu": true,
+  "qswiglu": true,
+  "qswiglu_ab": true,
+  "gradgradcheck_qsilu": true,
+  "gradgradcheck_qswiglu_ab": true
+ },
+ "gradcheck_naive": {
+  "passed": true,
+  "qsilu": true,
+  "qswiglu": true,
+  "qswiglu_ab": true,
+  "gradgradcheck_qsilu": true,
+  "gradgradcheck_qswiglu_ab": true
+ },
+ "gradcheck_eager_wide_range": {
+  "passed": true
+ },
+ "forward_f64_eager_eq_naive_bitwise": {
+  "passed": true
+ },
+ "forward_f64_eager_eq_numpy_ref_bitwise": {
+  "passed": true,
+  "note": "incl. +-0, denormals, +-1e300, +-inf, nan, 1e6 guard"
+ },
+ "backward_f64_eager_eq_numpy_ref_deriv_bitwise": {
+  "passed": true
+ },
+ "backward_f64_eager_vs_naive_nonzero_x": {
+  "passed": true,
+  "max_abs_diff": 5.859955263433997e-13
+ },
+ "backward_at_zero": {
+  "passed": true,
+  "eager_at_0": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "naive_at_0": [
+   0.5,
+   0.5,
+   0.5,
+   0.5
+  ],
+  "inputs": [
+   "+0",
+   "-0"
+  ]
+ },
+ "deriv_vs_central_difference": {
+  "passed": true,
+  "max_abs_diff": 2.725642378464954e-09
+ },
+ "float32_forward_eq_canonical_f32_bitwise": {
+  "passed": true,
+  "eager": true,
+  "naive": true,
+  "eager_backward_eq_qsilu_ref_deriv_f32": true,
+  "n": 355015,
+  "note": "incl. 100,000 random float32 bit patterns; qsilu_ref_f32 = C qsilu_f = JS qsiluF32 (tests/out/q_parity.json)"
+ },
+ "float32_vs_f64_ref": {
+  "passed": true,
+  "max_rel_err_value": 1.706643000858467e-07,
+  "max_abs_err_deriv": 1.2141252270225777e-07,
+  "note": "relative to max(|y|, 1e-2)"
+ },
+ "f32_exact_emulation_bitwise": {
+  "passed": true,
+  "qsilu_f32_exact": true,
+  "qswiglu_f32_exact_ab": true,
+  "qswiglu_f32_exact_u": true,
+  "float32_in": true,
+  "eager_float32_gate_eq_emulation": true,
+  "n": 250013
+ },
+ "qswiglu_ab_grads_eager_vs_naive": {
+  "passed": true,
+  "grad_a_max_abs_diff": 8.881784197001252e-16
+ },
+ "qswiglu_ab_partial_requires_grad": {
+  "passed": true,
+  "only_a": true,
+  "only_b": true
+ },
+ "qswiglu_u_eq_qswiglu_ab": {
+  "passed": true
+ },
+ "module_QSiLU": {
+  "passed": true,
+  "repr": "QSiLU(backend='eager')"
+ },
+ "module_QSwiGLUFFN": {
+  "passed": true,
+  "param_grad_max_abs_diff": 2.384185791015625e-07,
+  "ff1": [
+   48,
+   16
+  ],
+  "ff2": [
+   16,
+   24
+  ]
+ },
+ "module_QSwiGLU": {
+  "passed": true
+ },
+ "non_contiguous": {
+  "passed": true,
+  "transposed": true,
+  "u_transposed": true,
+  "strided": true
+ },
+ "empty_tensors": {
+  "passed": true
+ },
+ "nan_inf": {
+  "passed": true,
+  "inputs": [
+   "nan",
+   "inf",
+   "-inf",
+   "-0.0",
+   "0.0"
+  ],
+  "eager": {
+   "y": [
+    "nan",
+    "inf",
+    "-5.859955263447733e-07",
+    "-0.0",
+    "0.0"
+   ],
+   "grad": [
+    "nan",
+    "1.000000000000586",
+    "-5.859955263433997e-13",
+    "0.5",
+    "0.5"
+   ]
+  },
+  "naive": {
+   "y": [
+    "nan",
+    "inf",
+    "-5.859955263447733e-07",
+    "-0.0",
+    "0.0"
+   ],
+   "grad": [
+    "1.0",
+    "1.0",
+    "0.0",
+    "0.5",
+    "0.5"
+   ]
+  },
+  "minus_inf_value": "-5.859955263447733e-07",
+  "note": "nan -> nan, inf -> inf, -inf -> R(1e6) = -5.86e-7, -0 -> -0; eager grad nan at nan (naive: autograd's where/clamp give a number)"
+ },
+ "half_dtypes_cpu": {
+  "passed": true,
+  "torch.float16_eager": {
+   "finite": true,
+   "y_eq_rounded_f32_ref": true,
+   "dtype_ok": true
+  },
+  "torch.float16_naive": {
+   "finite": true,
+   "y_eq_rounded_f32_ref": true,
+   "dtype_ok": true
+  },
+  "torch.bfloat16_eager": {
+   "finite": true,
+   "y_eq_rounded_f32_ref": true,
+   "dtype_ok": true
+  },
+  "torch.bfloat16_naive": {
+   "finite": true,
+   "y_eq_rounded_f32_ref": true,
+   "dtype_ok": true
+  },
+  "note": "half / bf16 computed in float32 (a t^2 would overflow half at |x| > ~196), then rounded once"
+ },
+ "errors": {
+  "passed": true,
+  "odd_last_dim": "ValueError: qswiglu needs an even last dim, got shape (3, 5)",
+  "metal_on_cpu": "ValueError: qsilu backend 'metal' needs MPS tensors, got cpu",
+  "bad_backend": "ValueError: unknown qsilu backend 'fast'; one of ('auto', 'metal', 'eager', 'naive')",
+  "shape_mismatch": "ValueError: qswiglu(a, b) needs a and b of the same shape, got (3,) and (4,)",
+  "int_eager": "TypeError: qsilu needs floating-point tensors, got torch.int64",
+  "int_auto": "TypeError: qsilu needs floating-point tensors, got torch.int64",
+  "bool_qswiglu": "TypeError: qsilu needs floating-point tensors, got torch.bool",
+  "backend_twice": "TypeError: qswiglu: backend given twice",
+  "f32_exact_int": "TypeError: qsilu_f32_exact needs a floating-point tensor, got torch.int64",
+  "f32_exact_odd": "ValueError: qswiglu_f32_exact needs an even last dim, got shape (3, 5)"
+ },
+ "qswiglu_call_forms": {
+  "passed": true,
+  "u": true,
+  "u_pos": true,
+  "u_naive_kw": true,
+  "ab": true,
+  "ab_pos": true,
+  "ab_kw": true
+ },
+ "auto_cpu_is_eager": {
+  "passed": true
+ },
+ "torch_func": {
+  "passed": true,
+  "eager": {
+   "grad_vs_ref": 0.0,
+   "jac_offdiag": 0.0,
+   "vmap_eq": true,
+   "qswiglu_ab_grad_vs_ref": 0.0,
+   "ok": true
+  },
+  "naive": {
+   "grad_vs_ref": 1.1102230246251565e-16,
+   "jac_offdiag": 0.0,
+   "vmap_eq": true,
+   "qswiglu_ab_grad_vs_ref": 2.220446049250313e-16,
+   "ok": true
+  },
+  "auto": {
+   "grad_vs_ref": 0.0,
+   "jac_offdiag": 0.0,
+   "vmap_eq": true,
+   "qswiglu_ab_grad_vs_ref": 0.0,
+   "ok": true
+  }
+ },
+ "passed": true,
+ "torch": "2.13.0"
+}

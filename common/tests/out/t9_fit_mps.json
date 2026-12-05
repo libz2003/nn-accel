@@ -1,0 +1,1135 @@
+{
+ "s1_resume": {
+  "resume_diff": {
+   "tensors": 115,
+   "differ": 0,
+   "maxAbs": 0.0,
+   "names": []
+  },
+  "two_uninterrupted": {
+   "tensors": 115,
+   "differ": 0,
+   "maxAbs": 0.0,
+   "names": []
+  },
+  "bitwise": true,
+  "floor_bitwise": true,
+  "order_equal": true,
+  "s1_new_process": {
+   "t_start": 29,
+   "t_end": 48,
+   "status": "done",
+   "groups_after_load": [
+    {
+     "fused": true,
+     "foreach": null
+    },
+    {
+     "fused": true,
+     "foreach": null
+    }
+   ],
+   "steps_after_load": [
+    [
+     "mps:0",
+     "torch.float32"
+    ]
+   ],
+   "steps_after_train": [
+    [
+     "mps:0",
+     "torch.float32"
+    ]
+   ],
+   "impl_expected": "fused",
+   "impl_calls_this_process": {
+    "fused": 38,
+    "foreach": 0,
+    "forloop": 0
+   },
+   "opt_steps_groups": 2,
+   "defaults_fused": true,
+   "resumed_from": {
+    "path": "train/tmp/t9/mps/resume/R/ckpt-last.pt",
+    "t": 29
+   },
+   "settings": {
+    "fused": true,
+    "compile": false,
+    "device": "mps",
+    "dtype": "float32",
+    "cpu_threads": null,
+    "torch": "2.13.0",
+    "python": "3.14.7",
+    "nnx_tfm": "1.7.0",
+    "fit": "1.3.0",
+    "block_backend_used": "torch",
+    "tuning_sha256": null
+   }
+  }
+ },
+ "seconds": {
+  "s1_resume": 7.3,
+  "sync": 1.3,
+  "hostbuf": 1.6,
+  "nan": 3.5,
+  "compile": 7.7,
+  "loss": 0.1,
+  "valterms": 0.1
+ },
+ "sync": {
+  "by_phase": {
+   "ckpt": {
+    "to_cpu@mps": 345
+   },
+   "log": {
+    "tolist@mps": 8
+   },
+   "val": {
+    "to_cpu@mps": 46,
+    "tolist@mps": 2
+   }
+  },
+  "log_points": 8,
+  "validations": 2,
+  "runahead": {
+   "busy_ms": 114.95479196310043,
+   "trials": [
+    {
+     "host_ms_5_steps": 25.0,
+     "until_done_ms": 103.7,
+     "held_after_issue": 5
+    },
+    {
+     "host_ms_5_steps": 20.5,
+     "until_done_ms": 104.0,
+     "held_after_issue": 5
+    },
+    {
+     "host_ms_5_steps": 20.0,
+     "until_done_ms": 106.0,
+     "held_after_issue": 5
+    }
+   ]
+  },
+  "ms_timing": [
+   {
+    "interval_ms": 104.5,
+    "wall_ms": 104.6,
+    "ratio": 0.9989
+   },
+   {
+    "interval_ms": 104.0,
+    "wall_ms": 104.1,
+    "ratio": 0.999
+   }
+  ]
+ },
+ "hostbuf": {
+  "overwrite_visible": 5,
+  "trainer_corrupted": 0,
+  "held": 5,
+  "no_hold_corrupted": 0
+ },
+ "nan": {
+  "compile=False": {
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.1341512680053711,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": null
+  },
+  "compile=True": {
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.1341512680053711,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": {
+    "graphs": 1,
+    "graph_breaks": 0
+   }
+  }
+ },
+ "compile": {
+  "tfm-relu": {
+   "ok": true,
+   "grad_rel_total_compiled": 3.6963527873288233e-07,
+   "grad_rel_total_eager": 3.6230602348975894e-07,
+   "grad_rel_max_compiled": 5.800995024875622,
+   "grad_rel_max_eager": 4.9502487562189055,
+   "params_over": [],
+   "params_zero_grad": [
+    "head_cand_pool",
+    "lnf.bias",
+    "head_cand.bias"
+   ],
+   "loss_rel_compiled": 0.0,
+   "loss_rel_eager": 0.0,
+   "compile": {
+    "graphs": 1,
+    "recompiles": 0,
+    "graph_breaks": 0,
+    "unique_graphs": 1,
+    "shapes": [
+     [
+      [
+       96,
+       12
+      ],
+      [
+       96,
+       5,
+       4
+      ],
+      [
+       96
+      ]
+     ]
+    ],
+    "first_call_s": {
+     "0": 1.103
+    }
+   }
+  },
+  "tfm-rswiglu": {
+   "ok": true,
+   "grad_rel_total_compiled": 2.9625547356341024e-07,
+   "grad_rel_total_eager": 3.398407435744978e-07,
+   "grad_rel_max_compiled": 576.5,
+   "grad_rel_max_eager": 560.5617125802847,
+   "params_over": [],
+   "params_zero_grad": [
+    "head_cand_pool",
+    "lnf.bias",
+    "head_cand.bias"
+   ],
+   "loss_rel_compiled": 0.0,
+   "loss_rel_eager": 0.0,
+   "compile": {
+    "graphs": 1,
+    "recompiles": 0,
+    "graph_breaks": 0,
+    "unique_graphs": 1,
+    "shapes": [
+     [
+      [
+       96,
+       12
+      ],
+      [
+       96,
+       5,
+       4
+      ],
+      [
+       96
+      ]
+     ]
+    ],
+    "first_call_s": {
+     "0": 1.211
+    }
+   }
+  },
+  "tfm-qswiglu": {
+   "ok": true,
+   "grad_rel_total_compiled": 3.640233234297903e-07,
+   "grad_rel_total_eager": 3.5784649751568514e-07,
+   "grad_rel_max_compiled": 4.361033617765555,
+   "grad_rel_max_eager": 3.91707325091876,
+   "params_over": [],
+   "params_zero_grad": [
+    "head_cand_pool",
+    "lnf.bias",
+    "head_cand.bias"
+   ],
+   "loss_rel_compiled": 0.0,
+   "loss_rel_eager": 0.0,
+   "compile": {
+    "graphs": 1,
+    "recompiles": 0,
+    "graph_breaks": 0,
+    "unique_graphs": 1,
+    "shapes": [
+     [
+      [
+       96,
+       12
+      ],
+      [
+       96,
+       5,
+       4
+      ],
+      [
+       96
+      ]
+     ]
+    ],
+    "first_call_s": {
+     "0": 0.951
+    }
+   }
+  },
+  "mlp-rsilu": {
+   "ok": true,
+   "grad_rel_total_compiled": 2.4580071849593414e-07,
+   "grad_rel_total_eager": 2.4367909827417565e-07,
+   "grad_rel_max_compiled": 3.561381660459766e-07,
+   "grad_rel_max_eager": 3.364964886771894e-07,
+   "params_over": [],
+   "params_zero_grad": [],
+   "loss_rel_compiled": 0.0,
+   "loss_rel_eager": 7.258522739645209e-08,
+   "compile": {
+    "graphs": 1,
+    "recompiles": 0,
+    "graph_breaks": 0,
+    "unique_graphs": 1,
+    "shapes": [
+     [
+      [
+       96,
+       12
+      ],
+      [
+       96
+      ]
+     ]
+    ],
+    "first_call_s": {
+     "0": 0.351
+    }
+   }
+  },
+  "mlp-qsilu": {
+   "ok": true,
+   "grad_rel_total_compiled": 2.934901611302197e-07,
+   "grad_rel_total_eager": 2.89706524432456e-07,
+   "grad_rel_max_compiled": 3.4540654814220507e-07,
+   "grad_rel_max_eager": 3.539033880133746e-07,
+   "params_over": [],
+   "params_zero_grad": [],
+   "loss_rel_compiled": 2.1779229468284795e-07,
+   "loss_rel_eager": 7.259743156094932e-08,
+   "compile": {
+    "graphs": 1,
+    "recompiles": 0,
+    "graph_breaks": 0,
+    "unique_graphs": 1,
+    "shapes": [
+     [
+      [
+       96,
+       12
+      ],
+      [
+       96
+      ]
+     ]
+    ],
+    "first_call_s": {
+     "0": 0.225
+    }
+   }
+  },
+  "mlp-tanh": {
+   "ok": true,
+   "grad_rel_total_compiled": 2.453188616867475e-07,
+   "grad_rel_total_eager": 2.2295392167033208e-07,
+   "grad_rel_max_compiled": 3.867294196894229e-07,
+   "grad_rel_max_eager": 3.3394711926226456e-07,
+   "params_over": [],
+   "params_zero_grad": [],
+   "loss_rel_compiled": 7.198576697415387e-08,
+   "loss_rel_eager": 7.198576697415387e-08,
+   "compile": {
+    "graphs": 1,
+    "recompiles": 0,
+    "graph_breaks": 0,
+    "unique_graphs": 1,
+    "shapes": [
+     [
+      [
+       96,
+       12
+      ],
+      [
+       96
+      ]
+     ]
+    ],
+    "first_call_s": {
+     "0": 0.158
+    }
+   }
+  }
+ },
+ "loss": {
+  "offsets": {
+   "k2 offset 0": {
+    "ok": true,
+    "loss": 0.9484367966651917,
+    "loss_f64": 0.9484368835376757,
+    "loss_vs_torch": 5.96e-08,
+    "loss_vs_f64": 8.69e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 1.96e-08
+   },
+   "k2 offset 10000": {
+    "ok": true,
+    "loss": 0.9484367966651917,
+    "loss_f64": 0.9484368849441244,
+    "loss_vs_torch": 5.96e-08,
+    "loss_vs_f64": 8.83e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 1.96e-08
+   },
+   "k2 offset 1e+08": {
+    "ok": true,
+    "loss": 0.6931471824645996,
+    "loss_f64": 0.6931471805599453,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 1.9e-09,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 0.0
+   },
+   "k2 offset -1e+08": {
+    "ok": true,
+    "loss": 0.6931471824645996,
+    "loss_f64": 0.6931471805599453,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 1.9e-09,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 0.0
+   },
+   "k8-masked offset 0": {
+    "ok": true,
+    "loss": 1.9395067691802979,
+    "loss_f64": 1.9395066969770682,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 7.22e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 5.01e-09
+   },
+   "k8-masked offset 10000": {
+    "ok": true,
+    "loss": 1.9394803047180176,
+    "loss_f64": 1.939480311892071,
+    "loss_vs_torch": 0.0,
+    "loss_vs_f64": 7.17e-09,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 4.5e-09
+   },
+   "k8-masked offset 1e+08": {
+    "ok": true,
+    "loss": 1.8120529651641846,
+    "loss_f64": 1.8120529001069845,
+    "loss_vs_torch": 1.19e-07,
+    "loss_vs_f64": 6.51e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 2.98e-09
+   },
+   "k8-masked offset -1e+08": {
+    "ok": true,
+    "loss": 1.8120529651641846,
+    "loss_f64": 1.8120529001069845,
+    "loss_vs_torch": 1.19e-07,
+    "loss_vs_f64": 6.51e-08,
+    "grad_vs_torch": 0.0,
+    "grad_vs_f64": 2.98e-09
+   }
+  },
+  "special": {
+   "masked-out target": {
+    "ok": true,
+    "loss": "inf",
+    "grad": [
+     [
+      0.0,
+      0.2689415,
+      0.7310587
+     ]
+    ]
+   },
+   "no real candidate": {
+    "ok": true,
+    "loss": "nan",
+    "grad": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "target score -inf": {
+    "ok": true,
+    "loss": "inf",
+    "grad": [
+     [
+      -1.0,
+      1.0
+     ]
+    ]
+   },
+   "batch ok + masked-out target": {
+    "ok": true,
+    "loss": "inf",
+    "grad": [
+     [
+      -0.3655293,
+      0.3655293
+     ],
+     [
+      0.0,
+      0.5
+     ]
+    ]
+   },
+   "batch ok + no real candidate": {
+    "ok": true,
+    "loss": "nan",
+    "grad": [
+     [
+      -0.3655293,
+      0.3655293
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "batch masked-out target + no real candidate": {
+    "ok": true,
+    "loss": "nan",
+    "grad": [
+     [
+      0.0,
+      0.5
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  }
+ },
+ "valterms": {
+  "exact": 3.3333787322325503,
+  "val_batch_4": {
+   "ok": true,
+   "rows": {
+    "loss": 3.333379030227661,
+    "expected_row_weighted": 3.3333787322325503,
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333379109700521,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "val_batch_2": {
+   "ok": true,
+   "rows": {
+    "loss": 5.0000457763671875,
+    "expected_row_weighted": 5.000045398899218,
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333378791809082,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "val_batch_1": {
+   "ok": true,
+   "rows": {
+    "loss": "nan",
+    "expected_row_weighted": "nan",
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333379109700521,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "val_batch_3": {
+   "ok": true,
+   "rows": {
+    "loss": 3.7500457763671875,
+    "expected_row_weighted": 3.7500453988992177,
+    "host_reads": 1
+   },
+   "n_terms": {
+    "loss": 3.333379109700521,
+    "acc": 0.6666666666666666,
+    "n_terms": 3.0,
+    "host_reads": 1
+   }
+  },
+  "one_value_with_n_terms": true,
+  "all_ignored": {
+   "loss": "nan",
+   "n_terms": 0.0,
+   "best": {
+    "metric": null,
+    "step": null,
+    "which": "model"
+   },
+   "best_pt": false
+  }
+ },
+ "tmp": {
+  "counts": {
+   "changed": 1,
+   "torchy": 0,
+   "kmp": 0,
+   "system_frameworks": 1,
+   "other": 0
+  },
+  "torchy": [],
+  "kmp": [],
+  "system_frameworks": [
+   "com.apple.MetalPerformanceShadersGraph"
+  ]
+ },
+ "checks": [
+  {
+   "name": "s1 mps: fused AdamW, only _fused_adam called (uninterrupted run)",
+   "ok": true,
+   "calls": {
+    "fused": 96,
+    "foreach": 0,
+    "forloop": 0
+   }
+  },
+  {
+   "name": "s1 mps new process: after resume still fused (flags, state['step'] on mps float32, only _fused_adam calls)",
+   "ok": true,
+   "groups": [
+    {
+     "fused": true,
+     "foreach": null
+    },
+    {
+     "fused": true,
+     "foreach": null
+    }
+   ],
+   "step_placement": [
+    [
+     "mps:0",
+     "torch.float32"
+    ]
+   ],
+   "calls": {
+    "fused": 38,
+    "foreach": 0,
+    "forloop": 0
+   }
+  },
+  {
+   "name": "resume mps (dropout 0.1, EMA, onecycle, clip): uninterrupted vs stop at 29 + resume in a new process",
+   "ok": true,
+   "bitwise": true,
+   "diff": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   },
+   "two_uninterrupted": {
+    "tensors": 115,
+    "differ": 0,
+    "maxAbs": 0.0,
+    "names": []
+   },
+   "order_equal": true,
+   "lr": [
+    1.2e-08,
+    1.2e-08
+   ]
+  },
+  {
+   "name": "sync mps: 0 host reads / waits inside steps; one tolist per log point and per validation; no hold waits",
+   "ok": true,
+   "step_calls": 0,
+   "log": {
+    "tolist@mps": 8
+   },
+   "val": {
+    "to_cpu@mps": 46,
+    "tolist@mps": 2
+   },
+   "log_points": 8,
+   "validations": 2,
+   "hold_waits": 0
+  },
+  {
+   "name": "sync mps run-ahead: 5 steps return on the host while ~busy GPU work is still queued (no hidden sync)",
+   "ok": true,
+   "busy_ms": 115.0,
+   "trials": [
+    {
+     "host_ms_5_steps": 25.0,
+     "until_done_ms": 103.7,
+     "held_after_issue": 5
+    },
+    {
+     "host_ms_5_steps": 20.5,
+     "until_done_ms": 104.0,
+     "held_after_issue": 5
+    },
+    {
+     "host_ms_5_steps": 20.0,
+     "until_done_ms": 106.0,
+     "held_after_issue": 5
+    }
+   ]
+  },
+  {
+   "name": "sync mps ms/step: a log interval's time includes the queued GPU work (>= 0.8 x busy, 0.9-1.0 x the wall time to the end of the log point)",
+   "ok": true,
+   "busy_ms": 115.0,
+   "timing": [
+    {
+     "interval_ms": 104.5,
+     "wall_ms": 104.6,
+     "ratio": 0.9989
+    },
+    {
+     "interval_ms": 104.0,
+     "wall_ms": 104.1,
+     "ratio": 0.999
+    }
+   ]
+  },
+  {
+   "name": "hostbuf mps: overwriting a host buffer right after its non_blocking copy reaches the device (control: hazard is real); the trainer's held batches arrive intact after dropping the reference and refilling memory",
+   "ok": true,
+   "overwrite_visible": "5/5",
+   "trainer_corrupted": "0/5",
+   "held_right_after_copy": "5/5",
+   "no_hold_control_corrupted": "0/5 (info: depends on the allocator reusing the memory; at 0/5 trainer_corrupted=0 alone does not prove the hold -- the structural part is held_right_after_copy)",
+   "busy_ms": 100.1
+  },
+  {
+   "name": "nan mps compile=False: params, exp_avg, exp_avg_sq, step, EMA unchanged on NaN / Inf batch and gradient steps; training continues",
+   "ok": true,
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.1341512680053711,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": null
+  },
+  {
+   "name": "nan mps compile=True: params, exp_avg, exp_avg_sq, step, EMA unchanged on NaN / Inf batch and gradient steps; training continues",
+   "ok": true,
+   "injections": [
+    {
+     "step": 4,
+     "inject": "batch nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 9,
+     "inject": "batch inf",
+     "changed_tensors": 0
+    },
+    {
+     "step": 13,
+     "inject": "grad nan",
+     "changed_tensors": 0
+    },
+    {
+     "step": 17,
+     "inject": "grad -inf",
+     "changed_tensors": 0
+    }
+   ],
+   "skipped_reported": 4,
+   "loss_after": 1.1341512680053711,
+   "all_finite": true,
+   "next_step_trains": true,
+   "compile": {
+    "graphs": 1,
+    "graph_breaks": 0
+   }
+  },
+  {
+   "name": "compile mps: fullgraph relu / rswiglu / qswiglu TfmModel and rsilu / qsilu / tanh MlpModel; 1 graph; gradient vs float64 (CPU) as good as eager",
+   "ok": true,
+   "tfm-relu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.696e-07,
+    "grad_rel_total_eager": 3.623e-07,
+    "grad_rel_max_compiled": 5.8009950249,
+    "grad_rel_max_eager": 4.9502487562,
+    "params_over": []
+   },
+   "tfm-rswiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.963e-07,
+    "grad_rel_total_eager": 3.398e-07,
+    "grad_rel_max_compiled": 576.5,
+    "grad_rel_max_eager": 560.5617125803,
+    "params_over": []
+   },
+   "tfm-qswiglu": {
+    "ok": true,
+    "grad_rel_total_compiled": 3.64e-07,
+    "grad_rel_total_eager": 3.578e-07,
+    "grad_rel_max_compiled": 4.3610336178,
+    "grad_rel_max_eager": 3.9170732509,
+    "params_over": []
+   },
+   "mlp-rsilu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.458e-07,
+    "grad_rel_total_eager": 2.437e-07,
+    "grad_rel_max_compiled": 3.561e-07,
+    "grad_rel_max_eager": 3.365e-07,
+    "params_over": []
+   },
+   "mlp-qsilu": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.935e-07,
+    "grad_rel_total_eager": 2.897e-07,
+    "grad_rel_max_compiled": 3.454e-07,
+    "grad_rel_max_eager": 3.539e-07,
+    "params_over": []
+   },
+   "mlp-tanh": {
+    "ok": true,
+    "grad_rel_total_compiled": 2.453e-07,
+    "grad_rel_total_eager": 2.23e-07,
+    "grad_rel_max_compiled": 3.867e-07,
+    "grad_rel_max_eager": 3.339e-07,
+    "params_over": []
+   }
+  },
+  {
+   "name": "compile mps: no compile worker subprocesses",
+   "ok": true,
+   "children": []
+  },
+  {
+   "name": "loss mps (2026-12-03 audit, B2): cand_softmax_ce at common score offsets 0, 1e4, 1e8, -1e8 (K 2; K 8 masked) = torch cross_entropy and float64 (loss 1e-6 (1 + |l|), gradient 1e-6 / B); the special rows keep inf / nan and their gradients",
+   "ok": true,
+   "offsets": {
+    "k2 offset 0": {
+     "ok": true,
+     "loss": 0.9484367966651917,
+     "loss_f64": 0.9484368835376757,
+     "loss_vs_torch": 5.96e-08,
+     "loss_vs_f64": 8.69e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 1.96e-08
+    },
+    "k2 offset 10000": {
+     "ok": true,
+     "loss": 0.9484367966651917,
+     "loss_f64": 0.9484368849441244,
+     "loss_vs_torch": 5.96e-08,
+     "loss_vs_f64": 8.83e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 1.96e-08
+    },
+    "k2 offset 1e+08": {
+     "ok": true,
+     "loss": 0.6931471824645996,
+     "loss_f64": 0.6931471805599453,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 1.9e-09,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 0.0
+    },
+    "k2 offset -1e+08": {
+     "ok": true,
+     "loss": 0.6931471824645996,
+     "loss_f64": 0.6931471805599453,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 1.9e-09,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 0.0
+    },
+    "k8-masked offset 0": {
+     "ok": true,
+     "loss": 1.9395067691802979,
+     "loss_f64": 1.9395066969770682,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 7.22e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 5.01e-09
+    },
+    "k8-masked offset 10000": {
+     "ok": true,
+     "loss": 1.9394803047180176,
+     "loss_f64": 1.939480311892071,
+     "loss_vs_torch": 0.0,
+     "loss_vs_f64": 7.17e-09,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 4.5e-09
+    },
+    "k8-masked offset 1e+08": {
+     "ok": true,
+     "loss": 1.8120529651641846,
+     "loss_f64": 1.8120529001069845,
+     "loss_vs_torch": 1.19e-07,
+     "loss_vs_f64": 6.51e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 2.98e-09
+    },
+    "k8-masked offset -1e+08": {
+     "ok": true,
+     "loss": 1.8120529651641846,
+     "loss_f64": 1.8120529001069845,
+     "loss_vs_torch": 1.19e-07,
+     "loss_vs_f64": 6.51e-08,
+     "grad_vs_torch": 0.0,
+     "grad_vs_f64": 2.98e-09
+    }
+   },
+   "special": {
+    "masked-out target": {
+     "ok": true,
+     "loss": "inf",
+     "grad": [
+      [
+       0.0,
+       0.2689415,
+       0.7310587
+      ]
+     ]
+    },
+    "no real candidate": {
+     "ok": true,
+     "loss": "nan",
+     "grad": [
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "target score -inf": {
+     "ok": true,
+     "loss": "inf",
+     "grad": [
+      [
+       -1.0,
+       1.0
+      ]
+     ]
+    },
+    "batch ok + masked-out target": {
+     "ok": true,
+     "loss": "inf",
+     "grad": [
+      [
+       -0.3655293,
+       0.3655293
+      ],
+      [
+       0.0,
+       0.5
+      ]
+     ]
+    },
+    "batch ok + no real candidate": {
+     "ok": true,
+     "loss": "nan",
+     "grad": [
+      [
+       -0.3655293,
+       0.3655293
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "batch masked-out target + no real candidate": {
+     "ok": true,
+     "loss": "nan",
+     "grad": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       0.0,
+       0.0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "valterms mps (2026-12-03 audit, B4): validation with ignored labels at val_batch_size 4 / 2 / 1 / 3: without n_terms the documented row-weighted values; with n_terms one value (= the mean over the labelled targets), a per-term metric and n_terms right, one tolist per validation; all labels ignored: nan, n_terms 0, no best",
+   "ok": true,
+   "exact": 3.3333787322325503,
+   "val_batch_4": {
+    "ok": true,
+    "rows": {
+     "loss": 3.333379030227661,
+     "expected_row_weighted": 3.3333787322325503,
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333379109700521,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "val_batch_2": {
+    "ok": true,
+    "rows": {
+     "loss": 5.0000457763671875,
+     "expected_row_weighted": 5.000045398899218,
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333378791809082,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "val_batch_1": {
+    "ok": true,
+    "rows": {
+     "loss": "nan",
+     "expected_row_weighted": "nan",
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333379109700521,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "val_batch_3": {
+    "ok": true,
+    "rows": {
+     "loss": 3.7500457763671875,
+     "expected_row_weighted": 3.7500453988992177,
+     "host_reads": 1
+    },
+    "n_terms": {
+     "loss": 3.333379109700521,
+     "acc": 0.6666666666666666,
+     "n_terms": 3.0,
+     "host_reads": 1
+    }
+   },
+   "one_value_with_n_terms": true,
+   "all_ignored": {
+    "loss": "nan",
+    "n_terms": 0.0,
+    "best": {
+     "metric": null,
+     "step": null,
+     "which": "model"
+    },
+    "best_pt": false
+   }
+  },
+  {
+   "name": "mps: no compile files in system temp dirs during the test",
+   "ok": true,
+   "torchy": [],
+   "system_frameworks": [
+    "com.apple.MetalPerformanceShadersGraph"
+   ],
+   "counts": {
+    "changed": 1,
+    "torchy": 0,
+    "kmp": 0,
+    "system_frameworks": 1,
+    "other": 0
+   }
+  }
+ ],
+ "other_gpu_users": [],
+ "seconds_total": 28.9,
+ "pass": true
+}

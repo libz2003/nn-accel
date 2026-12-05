@@ -1,0 +1,28 @@
+{
+ "node": "v26.7.0",
+ "v8": "14.6.202.34-node.28",
+ "ns_per_element_best_of_9": {
+  "softmax [-50, 0]": {
+   "crexp (loop)": 8.622,
+   "crexpArray": 9.033,
+   "Math.exp (loop)": 2.759,
+   "Math.exp patched to crexp (loop)": 8.747,
+   "accurate path alone (_accurate, BigInt)": 2207.162
+  },
+  "[-1, 1]": {
+   "crexp (loop)": 8.743,
+   "crexpArray": 8.905,
+   "Math.exp (loop)": 2.78,
+   "Math.exp patched to crexp (loop)": 9.107,
+   "accurate path alone (_accurate, BigInt)": 2237.5
+  },
+  "[-708, 708]": {
+   "crexp (loop)": 8.384,
+   "crexpArray": 8.941,
+   "Math.exp (loop)": 2.753,
+   "Math.exp patched to crexp (loop)": 8.816,
+   "accurate path alone (_accurate, BigInt)": 2191.797
+  }
+ },
+ "note": "4096 elements; other jobs were running"
+}

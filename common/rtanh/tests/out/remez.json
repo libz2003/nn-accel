@@ -1,0 +1,7 @@
+{
+ "check": "rtanh.json",
+ "coefficients_bit_identical": true,
+ "record_strings_identical": true,
+ "differences": [],
+ "passed": true
+}

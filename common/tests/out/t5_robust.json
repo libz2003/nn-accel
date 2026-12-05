@@ -1,0 +1,207 @@
+{
+ "models": {
+  "random": 50,
+  "stress": 10,
+  "wizard": [
+   "runs__v5-tfm-full__nextjs__nets__N-C1F.json",
+   "runs__v5-tfm-full__nextjs__nets__bid4-kv-L3.json",
+   "runs__tfm-online__run2__lanes__3p__snapshots__v42__play.json",
+   "runs__tfm-online__run2__lanes__3p__snapshots__v42__bid.json",
+   "runs__v5-tfm-full__optB__nets__tfm-optB-optB-L3-h2-json.json",
+   "runs__tfm-gen__nets__test-uni-mean-d48.json",
+   "src__playnet-3p.json",
+   "nets__3pcg2-play-cond-512-d10.json",
+   "runs__trump-net__3p-good-v27__trump3.json",
+   "runs__v5-tfm-full__bid5gap__js-dev__tests__nets__tiny-bid5-gap-c1.json"
+  ]
+ },
+ "asanRuns": {
+  "asan": {
+   "exit": 0,
+   "report": false,
+   "values": 1087511,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "stderr": ""
+  },
+  "asan_trace": {
+   "exit": 0,
+   "report": false,
+   "values": 1087511,
+   "diff": 0,
+   "traces": 3419,
+   "traceDiff": 0,
+   "stderr": ""
+  },
+  "asan_port": {
+   "exit": 0,
+   "report": false,
+   "values": 1087511,
+   "diff": 0,
+   "traces": 0,
+   "traceDiff": 0,
+   "stderr": ""
+  }
+ },
+ "asanThreads": {
+  "exit": 0,
+  "report": false,
+  "out": "{\"threads\":4,\"same\":true,\"fails\":0,\"sha256\":\"5607b6ea561a3af2c138aaa067b5e50031cfe543cf5022d5f0fb4c9516079645\"}"
+ },
+ "apiArgs": [
+  "infer/tmp/t5/m/w_runs__v5-tfm-full__nextjs__nets__N-C1F.json",
+  "infer/tmp/t5/m/w_runs__v5-tfm-full__nextjs__nets__bid4-kv-L3.json",
+  "infer/tmp/t5/m/w_src__playnet-3p.json"
+ ],
+ "asanApi": {
+  "exit": 0,
+  "report": false,
+  "result": {
+   "apiChecks": 52,
+   "apiFailures": 0
+  },
+  "stderr": ""
+ },
+ "fuzz": {
+  "inputs": 20000,
+  "cLines": 20000,
+  "exit": 0,
+  "report": false,
+  "acceptDiff": 0,
+  "codeDiff": 0,
+  "idDiff": 0,
+  "accepted": 3337,
+  "byCode": {
+   "ok": 3337,
+   "E_FORMAT": 7056,
+   "E_SCHEMA": 6789,
+   "E_NONFINITE": 585,
+   "E_VALUE": 469,
+   "E_SHAPE": 1560,
+   "E_UNSUPPORTED": 164,
+   "E_CHECKSUM": 13,
+   "E_VERSION": 27
+  },
+  "examples": [],
+  "stderr": ""
+ },
+ "leaks": {
+  "run": {
+   "leaks": 0,
+   "bytes": 0,
+   "exit": 0
+  },
+  "fuzz": {
+   "leaks": 0,
+   "bytes": 0,
+   "exit": 0
+  },
+  "selftest": {
+   "leaks": 0,
+   "bytes": 0,
+   "exit": 0
+  },
+  "apitest": {
+   "leaks": 0,
+   "bytes": 0,
+   "exit": 0
+  }
+ },
+ "asanAddon": {
+  "build": 0,
+  "exit": 0,
+  "report": false,
+  "result": {
+   "n": 284,
+   "diff": 0,
+   "errs": 280,
+   "mem": {
+    "checks": 13,
+    "fails": 0,
+    "bad": []
+   }
+  },
+  "stderr": ""
+ },
+ "nodeReload": {
+  "model": "w_runs__v5-tfm-full__nextjs__nets__N-C1F.json",
+  "loads": 1000,
+  "packedBytes": 1256880,
+  "allocatedMB": 1199,
+  "rssMB": [
+   93,
+   93,
+   93,
+   94,
+   94,
+   94,
+   94,
+   115,
+   122,
+   122
+  ],
+  "arrayBuffersMB": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ],
+  "rssGrowthMB": 28,
+  "maxArrayBuffersMB": 2,
+  "gc": true
+ },
+ "rowsRace": {
+  "exit": 0,
+  "root": "infer",
+  "ms": 250,
+  "flip": 8,
+  "nOut": 8,
+  "K": 16,
+  "modes": {
+   "mlp": {
+    "calls": 69179,
+    "ok": 34606,
+    "eArg": 34573,
+    "otherErrors": 0,
+    "outOfRangeStores": 0,
+    "exercised": true
+   },
+   "mlpBatch": {
+    "calls": 7964,
+    "ok": 4138,
+    "eArg": 3826,
+    "otherErrors": 0,
+    "outOfRangeStores": 0,
+    "exercised": true
+   },
+   "forward": {
+    "calls": 57630,
+    "ok": 15201,
+    "eArg": 42429,
+    "otherErrors": 0,
+    "outOfRangeStores": 0,
+    "exercised": true
+   },
+   "forwardBatch": {
+    "calls": 15107,
+    "ok": 3484,
+    "eArg": 11623,
+    "otherErrors": 0,
+    "outOfRangeStores": 0,
+    "exercised": true
+   }
+  },
+  "outOfRangeStores": 0,
+  "pass": true
+ },
+ "seconds": 25,
+ "skippedParts": [],
+ "pass": true
+}

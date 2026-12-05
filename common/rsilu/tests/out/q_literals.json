@@ -1,0 +1,33 @@
+{
+ "json_repr_value_hex": true,
+ "json_f32": true,
+ "json_eq_fit02": true,
+ "json_eq_training_value": true,
+ "json_n_d_tmax": true,
+ "json_error_bounds_eq_fit02": true,
+ "training_source_rq_gate": true,
+ "c_A": true,
+ "c_AF": true,
+ "c_TMAX": true,
+ "c_no_other_float_literals": true,
+ "c_other_literals_seen": [
+  "0.0",
+  "0.0f",
+  "1.0",
+  "2.0",
+  "2.0f"
+ ],
+ "js_qsilu.js_A": true,
+ "js_qsilu.js_TMAX": true,
+ "js_qsilu.js_error_consts": true,
+ "js_qsilu.mjs_A": true,
+ "js_qsilu.mjs_TMAX": true,
+ "js_qsilu.mjs_error_consts": true,
+ "py_A": true,
+ "py_error_consts": true,
+ "metal_QA": true,
+ "metal_TMAX_and_contract_off": true,
+ "js_runtime_consts": true,
+ "skippedParts": [],
+ "passed": true
+}

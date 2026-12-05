@@ -1,0 +1,5041 @@
+{
+ "parts": {
+  "make": {
+   "ok": true,
+   "cases": [
+    "tfm-relu-layernorm",
+    "tfm-relu-layernorm-emu",
+    "tfm-swiglu-layernorm",
+    "tfm-swiglu-layernorm-emu",
+    "tfm-qswiglu-layernorm",
+    "tfm-qswiglu-layernorm-emu",
+    "tfm-rswiglu-layernorm",
+    "tfm-rswiglu-layernorm-emu",
+    "tfm-relu-rmsnorm",
+    "tfm-relu-rmsnorm-emu",
+    "tfm-swiglu-rmsnorm",
+    "tfm-swiglu-rmsnorm-emu",
+    "tfm-qswiglu-rmsnorm",
+    "tfm-qswiglu-rmsnorm-emu",
+    "tfm-rswiglu-rmsnorm",
+    "tfm-rswiglu-rmsnorm-emu",
+    "tfm-qswiglu-rmsnorm_bias",
+    "tfm-qswiglu-rmsnorm_bias-emu",
+    "tfm-qswiglu-layernorm-torchbb",
+    "tfm-rswiglu-rmsnorm-torchbb",
+    "mlp-relu",
+    "mlp-relu-emu",
+    "mlp-rsilu",
+    "mlp-rsilu-emu",
+    "mlp-qsilu",
+    "mlp-qsilu-emu",
+    "mlp-tanh",
+    "mlp-tanh-emu"
+   ],
+   "named_bb": {
+    "tfm-qswiglu-layernorm-torchbb": "torch",
+    "tfm-rswiglu-rmsnorm-torchbb": "torch"
+   },
+   "named": "tfm-qswiglu-layernorm-named_auto",
+   "helpers_pairs": 1296,
+   "version": "1.7.0",
+   "seconds": 0.9,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "routes": {
+   "ok": true,
+   "children": {
+    "routes.copy.mlp_q": {
+     "ok": true,
+     "cases": {
+      "mlp-qsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-qsilu-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.8,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.copy.mlp_r": {
+     "ok": true,
+     "cases": {
+      "mlp-rsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-rsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.copy.mlp_t": {
+     "ok": true,
+     "cases": {
+      "mlp-tanh": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      },
+      "mlp-tanh-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.copy.nogate": {
+     "ok": true,
+     "cases": {
+      "tfm-relu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.copy.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-torchbb": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.copy.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.deepcopy.mlp_q": {
+     "ok": true,
+     "cases": {
+      "mlp-qsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-qsilu-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.8,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.deepcopy.mlp_r": {
+     "ok": true,
+     "cases": {
+      "mlp-rsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-rsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.8,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.deepcopy.mlp_t": {
+     "ok": true,
+     "cases": {
+      "mlp-tanh": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      },
+      "mlp-tanh-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.deepcopy.nogate": {
+     "ok": true,
+     "cases": {
+      "tfm-relu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.8,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.deepcopy.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias-emu": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-torchbb": {
+       "before": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.8,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.deepcopy.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "reset": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load.mlp_q": {
+     "ok": true,
+     "cases": {
+      "mlp-qsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-qsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load.mlp_r": {
+     "ok": true,
+     "cases": {
+      "mlp-rsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-rsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load.mlp_t": {
+     "ok": true,
+     "cases": {
+      "mlp-tanh": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      },
+      "mlp-tanh-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load.nogate": {
+     "ok": true,
+     "cases": {
+      "tfm-relu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load_wo.mlp_q": {
+     "ok": true,
+     "cases": {
+      "mlp-qsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-qsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load_wo.mlp_r": {
+     "ok": true,
+     "cases": {
+      "mlp-rsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-rsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load_wo.mlp_t": {
+     "ok": true,
+     "cases": {
+      "mlp-tanh": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      },
+      "mlp-tanh-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load_wo.nogate": {
+     "ok": true,
+     "cases": {
+      "tfm-relu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load_wo.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.load_wo.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.pickle.mlp_q": {
+     "ok": true,
+     "cases": {
+      "mlp-qsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-qsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.pickle.mlp_r": {
+     "ok": true,
+     "cases": {
+      "mlp-rsilu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-rsilu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.pickle.mlp_t": {
+     "ok": true,
+     "cases": {
+      "mlp-tanh": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      },
+      "mlp-tanh-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.pickle.nogate": {
+     "ok": true,
+     "cases": {
+      "tfm-relu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-relu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "mlp-relu-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.pickle.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.pickle.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-layernorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-emu": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-torchbb": {
+       "before": {
+        "QS": false,
+        "RS": false,
+        "TS": false
+       },
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "forward_loader_calls": [],
+       "after_forward": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "ok": true
+      }
+     },
+     "wrapped": [
+      "qsilu_module",
+      "rsilu_module",
+      "rtanh_module",
+      "_load_gate",
+      "_import_by_path"
+     ],
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.spawn.mlp_q": {
+     "parent_ok": true,
+     "exitcode": 0,
+     "fresh_at_import": [],
+     "after_unpickle": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "after_forward": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "cases": {
+      "mlp-qsilu": {
+       "ok": true
+      },
+      "mlp-qsilu-emu": {
+       "ok": true
+      }
+     },
+     "ok": true,
+     "seconds": 2.2,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.spawn.mlp_r": {
+     "parent_ok": true,
+     "exitcode": 0,
+     "fresh_at_import": [],
+     "after_unpickle": {
+      "QS": false,
+      "RS": true,
+      "TS": false
+     },
+     "after_forward": {
+      "QS": false,
+      "RS": true,
+      "TS": false
+     },
+     "cases": {
+      "mlp-rsilu": {
+       "ok": true
+      },
+      "mlp-rsilu-emu": {
+       "ok": true
+      }
+     },
+     "ok": true,
+     "seconds": 2.2,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.spawn.mlp_t": {
+     "parent_ok": true,
+     "exitcode": 0,
+     "fresh_at_import": [],
+     "after_unpickle": {
+      "QS": false,
+      "RS": false,
+      "TS": true
+     },
+     "after_forward": {
+      "QS": false,
+      "RS": false,
+      "TS": true
+     },
+     "cases": {
+      "mlp-tanh": {
+       "ok": true
+      },
+      "mlp-tanh-emu": {
+       "ok": true
+      }
+     },
+     "ok": true,
+     "seconds": 2.0,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.spawn.nogate": {
+     "parent_ok": true,
+     "exitcode": 0,
+     "fresh_at_import": [],
+     "after_unpickle": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "after_forward": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "cases": {
+      "tfm-relu-layernorm": {
+       "ok": true
+      },
+      "tfm-relu-layernorm-emu": {
+       "ok": true
+      },
+      "tfm-swiglu-layernorm": {
+       "ok": true
+      },
+      "tfm-swiglu-layernorm-emu": {
+       "ok": true
+      },
+      "tfm-relu-rmsnorm": {
+       "ok": true
+      },
+      "tfm-relu-rmsnorm-emu": {
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm": {
+       "ok": true
+      },
+      "tfm-swiglu-rmsnorm-emu": {
+       "ok": true
+      },
+      "mlp-relu": {
+       "ok": true
+      },
+      "mlp-relu-emu": {
+       "ok": true
+      }
+     },
+     "ok": true,
+     "seconds": 2.1,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.spawn.tfm_q": {
+     "parent_ok": true,
+     "exitcode": 0,
+     "fresh_at_import": [],
+     "after_unpickle": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "after_forward": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-emu": {
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm-emu": {
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias": {
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm_bias-emu": {
+       "ok": true
+      },
+      "tfm-qswiglu-layernorm-torchbb": {
+       "ok": true
+      }
+     },
+     "ok": true,
+     "seconds": 2.2,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "routes.spawn.tfm_r": {
+     "parent_ok": true,
+     "exitcode": 0,
+     "fresh_at_import": [],
+     "after_unpickle": {
+      "QS": false,
+      "RS": true,
+      "TS": false
+     },
+     "after_forward": {
+      "QS": false,
+      "RS": true,
+      "TS": false
+     },
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "ok": true
+      },
+      "tfm-rswiglu-layernorm-emu": {
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-emu": {
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm-torchbb": {
+       "ok": true
+      }
+     },
+     "ok": true,
+     "seconds": 2.1,
+     "torch": "2.13.0",
+     "rc": 0
+    }
+   },
+   "seconds": 33.6,
+   "failed_cases": []
+  },
+  "compile": {
+   "ok": true,
+   "cases": {
+    "tfm-qswiglu-layernorm": {
+     "after_load": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "compiled_loader_calls": [],
+     "graphs": 1,
+     "breaks": 0,
+     "eager_bits": true,
+     "eager_loader_calls": [],
+     "compiled_bits_vs_constructed": true,
+     "ok": true
+    },
+    "tfm-rswiglu-rmsnorm": {
+     "after_load": {
+      "QS": false,
+      "RS": true,
+      "TS": false
+     },
+     "compiled_loader_calls": [],
+     "graphs": 1,
+     "breaks": 0,
+     "eager_bits": true,
+     "eager_loader_calls": [],
+     "compiled_bits_vs_constructed": true,
+     "ok": true
+    },
+    "mlp-qsilu": {
+     "after_load": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "compiled_loader_calls": [],
+     "graphs": 1,
+     "breaks": 0,
+     "eager_bits": true,
+     "eager_loader_calls": [],
+     "compiled_bits_vs_constructed": true,
+     "ok": true
+    },
+    "mlp-rsilu": {
+     "after_load": {
+      "QS": false,
+      "RS": true,
+      "TS": false
+     },
+     "compiled_loader_calls": [],
+     "graphs": 1,
+     "breaks": 0,
+     "eager_bits": true,
+     "eager_loader_calls": [],
+     "compiled_bits_vs_constructed": true,
+     "ok": true
+    },
+    "mlp-tanh": {
+     "after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": true
+     },
+     "compiled_loader_calls": [],
+     "graphs": 1,
+     "breaks": 0,
+     "eager_bits": true,
+     "eager_loader_calls": [],
+     "compiled_bits_vs_constructed": true,
+     "ok": true
+    },
+    "mlp-tanh-emu": {
+     "after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": true
+     },
+     "compiled_loader_calls": [],
+     "graphs": 1,
+     "breaks": 0,
+     "eager_bits": true,
+     "eager_loader_calls": [],
+     "compiled_bits_vs_constructed": true,
+     "ok": true
+    }
+   },
+   "wrapped": [
+    "qsilu_module",
+    "rsilu_module",
+    "rtanh_module",
+    "_load_gate",
+    "_import_by_path"
+   ],
+   "cache": "train/tmp/t20/compile/cache",
+   "compile_threads": "1",
+   "seconds": 29.7,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "error": {
+   "ok": true,
+   "cases": {
+    "tfm-qswiglu-layernorm": {
+     "load": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/qsilu.py'",
+     "constructor": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/qsilu.py'",
+     "ok": true
+    },
+    "tfm-rswiglu-layernorm": {
+     "load": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/rsilu.py'",
+     "constructor": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/rsilu.py'",
+     "ok": true
+    },
+    "mlp-qsilu": {
+     "load": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/qsilu.py'",
+     "constructor": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/qsilu.py'",
+     "ok": true
+    },
+    "mlp-rsilu": {
+     "load": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/rsilu.py'",
+     "constructor": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/rsilu.py'",
+     "ok": true
+    },
+    "mlp-tanh": {
+     "load": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/rtanh.py'",
+     "constructor": "FileNotFoundError: [Errno 2] No such file or directory: 'train/tmp/t20/error/missing/rtanh.py'",
+     "ok": true
+    },
+    "tfm-relu-layernorm": {
+     "bits": true,
+     "gates": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "modules": [],
+     "ok": true
+    },
+    "mlp-relu": {
+     "bits": true,
+     "gates": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "modules": [],
+     "ok": true
+    },
+    "broken:tfm-qswiglu-layernorm": {
+     "edited_lines": {
+      "qsilu": 1,
+      "rsilu": 1,
+      "rtanh": 2
+     },
+     "load": "E_UNSUPPORTED: qsilu constant differs from the qswiglu definition (DESIGN.md \u00a72.7)",
+     "load_code": "E_UNSUPPORTED",
+     "gates_after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "constructor": "E_UNSUPPORTED: qsilu constant differs from the qswiglu definition (DESIGN.md \u00a72.7)",
+     "constructor_code": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "broken:tfm-rswiglu-layernorm": {
+     "edited_lines": {
+      "qsilu": 1,
+      "rsilu": 1,
+      "rtanh": 2
+     },
+     "load": "E_UNSUPPORTED: rsilu coefficients differ from the rswiglu definition (DESIGN.md \u00a72.7)",
+     "load_code": "E_UNSUPPORTED",
+     "gates_after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "constructor": "E_UNSUPPORTED: rsilu coefficients differ from the rswiglu definition (DESIGN.md \u00a72.7)",
+     "constructor_code": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "broken:mlp-qsilu": {
+     "edited_lines": {
+      "qsilu": 1,
+      "rsilu": 1,
+      "rtanh": 2
+     },
+     "load": "E_UNSUPPORTED: qsilu constant differs from the qswiglu definition (DESIGN.md \u00a72.7)",
+     "load_code": "E_UNSUPPORTED",
+     "gates_after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "constructor": "E_UNSUPPORTED: qsilu constant differs from the qswiglu definition (DESIGN.md \u00a72.7)",
+     "constructor_code": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "broken:mlp-rsilu": {
+     "edited_lines": {
+      "qsilu": 1,
+      "rsilu": 1,
+      "rtanh": 2
+     },
+     "load": "E_UNSUPPORTED: rsilu coefficients differ from the rswiglu definition (DESIGN.md \u00a72.7)",
+     "load_code": "E_UNSUPPORTED",
+     "gates_after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "constructor": "E_UNSUPPORTED: rsilu coefficients differ from the rswiglu definition (DESIGN.md \u00a72.7)",
+     "constructor_code": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "broken:mlp-tanh": {
+     "edited_lines": {
+      "qsilu": 1,
+      "rsilu": 1,
+      "rtanh": 2
+     },
+     "load": "E_UNSUPPORTED: rtanh constants differ from the tanh definition (DESIGN.md \u00a72.7)",
+     "load_code": "E_UNSUPPORTED",
+     "gates_after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "constructor": "E_UNSUPPORTED: rtanh constants differ from the tanh definition (DESIGN.md \u00a72.7)",
+     "constructor_code": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "brokenjson:mlp-tanh": {
+     "load": "E_UNSUPPORTED: rtanh.py: rtanh constant q (rtanh.json values) differs from the RTanh definition: ['0x1.0000000000000p+0', '0x1.f1ae68f8d1b82p-2', '0x1.1ce97bad515f9p-5', '0x1.c1bc21000ddddp-11', '0x1.3cfdc7202667ap-17', '0x1.bae4f1dff70bfp-25', '0x1.3b017b845d1aap-33', '0x1.b8906f4ca2032p-43', '0x1.",
+     "load_code": "E_UNSUPPORTED",
+     "gates_after_load": {
+      "QS": false,
+      "RS": false,
+      "TS": false
+     },
+     "constructor": "E_UNSUPPORTED: rtanh.py: rtanh constant q (rtanh.json values) differs from the RTanh definition: ['0x1.0000000000000p+0', '0x1.f1ae68f8d1b82p-2', '0x1.1ce97bad515f9p-5', '0x1.c1bc21000ddddp-11', '0x1.3cfdc7202667ap-17', '0x1.bae4f1dff70bfp-25', '0x1.3b017b845d1aap-33', '0x1.b8906f4ca2032p-43', '0x1.",
+     "constructor_code": "E_UNSUPPORTED",
+     "ok": true
+    }
+   },
+   "seconds": 0.7,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "named": {
+   "block_backend": "auto",
+   "token_kept": true,
+   "after_load": {
+    "QS": true,
+    "RS": false,
+    "TS": false
+   },
+   "raised": "E_STATE: nnx_tfm metal: model token 'm8abc13e75cbf8be3' not registered in this process",
+   "code": "E_STATE",
+   "ok": true,
+   "seconds": 1.2,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "helpers": {
+   "after_qswiglu": {
+    "QS": true,
+    "RS": false,
+    "TS": false
+   },
+   "after_rswiglu": {
+    "QS": true,
+    "RS": true,
+    "TS": false
+   },
+   "after_rtanh": {
+    "QS": true,
+    "RS": true,
+    "TS": true
+   },
+   "bits": {
+    "q1": true,
+    "q2": true,
+    "r1": true,
+    "r2": true,
+    "t1": true,
+    "t2": true
+   },
+   "pairs": 1296,
+   "nan_outputs": {
+    "q1": 92,
+    "r1": 92,
+    "t1": 56
+   },
+   "compiled": {
+    "q2": {
+     "bits": true,
+     "graphs": 1,
+     "breaks": 0
+    },
+    "r2": {
+     "bits": true,
+     "graphs": 1,
+     "breaks": 0
+    },
+    "t2": {
+     "bits": true,
+     "graphs": 1,
+     "breaks": 0
+    }
+   },
+   "ok": true,
+   "seconds": 1.2,
+   "torch": "2.13.0",
+   "rc": 0
+  },
+  "threads": {
+   "ok": true,
+   "children": {
+    "threads.flag": {
+     "libs": [
+      "qsilu",
+      "rsilu"
+     ],
+     "a_started": true,
+     "hung": 0,
+     "execs": {
+      "qsilu.py": 1,
+      "rsilu.py": 1
+     },
+     "flag_after": "7",
+     "errors": {},
+     "b_in_while_a_executes": false,
+     "a_done_while_b_executes": true,
+     "a_complete": true,
+     "b_complete": true,
+     "ok": true,
+     "tanh": {
+      "rtanh-qsilu": {
+       "libs": [
+        "rtanh",
+        "qsilu"
+       ],
+       "a_started": true,
+       "hung": 0,
+       "execs": {
+        "rtanh.py": 1,
+        "qsilu.py": 1
+       },
+       "flag_after": "7",
+       "errors": {},
+       "b_in_while_a_executes": false,
+       "a_done_while_b_executes": true,
+       "a_complete": true,
+       "b_complete": true,
+       "ok": true
+      },
+      "qsilu-rtanh": {
+       "libs": [
+        "qsilu",
+        "rtanh"
+       ],
+       "a_started": true,
+       "hung": 0,
+       "execs": {
+        "qsilu.py": 1,
+        "rtanh.py": 1
+       },
+       "flag_after": "7",
+       "errors": {},
+       "b_in_while_a_executes": false,
+       "a_done_while_b_executes": true,
+       "a_complete": true,
+       "b_complete": true,
+       "ok": true
+      },
+      "ok": true
+     },
+     "seconds": 4.4,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "threads.fork": {
+     "held": true,
+     "fork_warnings": [
+      "DeprecationWarning: This process (pid=9029) is multi-threaded, use of fork() may lead to deadlocks in the child."
+     ],
+     "parent_lock_kept": true,
+     "grandchild_seconds": 0.03,
+     "exit": 0,
+     "grandchild": {
+      "new_lock": true,
+      "complete": true,
+      "complete_rtanh": true
+     },
+     "ok": true,
+     "seconds": 0.7,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "threads.forkmid": {
+     "start": {
+      "hit": true,
+      "fork": {
+       "grandchild_seconds": 0.03,
+       "exit": 0,
+       "grandchild": {
+        "flag_at_fork": "7",
+        "qsilu_at_fork": false,
+        "loading_at_fork": [],
+        "bits": true,
+        "complete": true,
+        "flag": "7",
+        "loading_empty": true
+       },
+       "fork_warnings": [
+        "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+       ],
+       "ok": true
+      },
+      "hung": 0,
+      "a_error": null,
+      "flag_after": "7",
+      "execs": 1,
+      "a_complete": true,
+      "ok": true
+     },
+     "mid": {
+      "hit": true,
+      "fork": {
+       "grandchild_seconds": 0.03,
+       "exit": 0,
+       "grandchild": {
+        "flag_at_fork": "7",
+        "qsilu_at_fork": false,
+        "loading_at_fork": [],
+        "bits": true,
+        "complete": true,
+        "flag": "7",
+        "loading_empty": true
+       },
+       "fork_warnings": [
+        "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+       ],
+       "ok": true
+      },
+      "hung": 0,
+      "a_error": null,
+      "flag_after": "7",
+      "execs": 1,
+      "a_complete": true,
+      "ok": true
+     },
+     "late": {
+      "hit": true,
+      "fork": {
+       "grandchild_seconds": 0.03,
+       "exit": 0,
+       "grandchild": {
+        "flag_at_fork": "7",
+        "qsilu_at_fork": false,
+        "loading_at_fork": [],
+        "bits": true,
+        "complete": true,
+        "flag": "7",
+        "loading_empty": true
+       },
+       "fork_warnings": [
+        "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+       ],
+       "ok": true
+      },
+      "hung": 0,
+      "a_error": null,
+      "flag_after": "7",
+      "execs": 1,
+      "a_complete": true,
+      "ok": true
+     },
+     "end": {
+      "hit": true,
+      "fork": {
+       "grandchild_seconds": 0.03,
+       "exit": 0,
+       "grandchild": {
+        "flag_at_fork": "7",
+        "qsilu_at_fork": false,
+        "loading_at_fork": [],
+        "bits": true,
+        "complete": true,
+        "flag": "7",
+        "loading_empty": true
+       },
+       "fork_warnings": [
+        "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+       ],
+       "ok": true
+      },
+      "hung": 0,
+      "a_error": null,
+      "flag_after": "7",
+      "execs": 1,
+      "a_complete": true,
+      "ok": true
+     },
+     "ok": true,
+     "rtanh": {
+      "start": {
+       "hit": true,
+       "fork": {
+        "grandchild_seconds": 0.02,
+        "exit": 0,
+        "grandchild": {
+         "flag_at_fork": "7",
+         "rtanh_at_fork": false,
+         "loading_at_fork": [],
+         "bits": true,
+         "complete": true,
+         "flag": "7",
+         "loading_empty": true
+        },
+        "fork_warnings": [
+         "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+        ],
+        "ok": true
+       },
+       "hung": 0,
+       "a_error": null,
+       "flag_after": "7",
+       "execs": 1,
+       "a_complete": true,
+       "ok": true
+      },
+      "mid": {
+       "hit": true,
+       "fork": {
+        "grandchild_seconds": 0.02,
+        "exit": 0,
+        "grandchild": {
+         "flag_at_fork": "7",
+         "rtanh_at_fork": false,
+         "loading_at_fork": [],
+         "bits": true,
+         "complete": true,
+         "flag": "7",
+         "loading_empty": true
+        },
+        "fork_warnings": [
+         "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+        ],
+        "ok": true
+       },
+       "hung": 0,
+       "a_error": null,
+       "flag_after": "7",
+       "execs": 1,
+       "a_complete": true,
+       "ok": true
+      },
+      "late": {
+       "hit": true,
+       "fork": {
+        "grandchild_seconds": 0.03,
+        "exit": 0,
+        "grandchild": {
+         "flag_at_fork": "7",
+         "rtanh_at_fork": false,
+         "loading_at_fork": [],
+         "bits": true,
+         "complete": true,
+         "flag": "7",
+         "loading_empty": true
+        },
+        "fork_warnings": [
+         "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+        ],
+        "ok": true
+       },
+       "hung": 0,
+       "a_error": null,
+       "flag_after": "7",
+       "execs": 1,
+       "a_complete": true,
+       "ok": true
+      },
+      "end": {
+       "hit": true,
+       "fork": {
+        "grandchild_seconds": 0.03,
+        "exit": 0,
+        "grandchild": {
+         "flag_at_fork": "7",
+         "rtanh_at_fork": false,
+         "loading_at_fork": [],
+         "bits": true,
+         "complete": true,
+         "flag": "7",
+         "loading_empty": true
+        },
+        "fork_warnings": [
+         "DeprecationWarning: This process (pid=9038) is multi-threaded, use of fork() may lead to deadlocks in the child."
+        ],
+        "ok": true
+       },
+       "hung": 0,
+       "a_error": null,
+       "flag_after": "7",
+       "execs": 1,
+       "a_complete": true,
+       "ok": true
+      },
+      "ok": true
+     },
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "threads.forkself": {
+     "forked": true,
+     "error": null,
+     "flag_after": "7",
+     "execs": 1,
+     "fork_warnings": [],
+     "complete": true,
+     "grandchild_seconds": 0.03,
+     "exit": 0,
+     "grandchild": {
+      "error_in_load": null,
+      "got_complete": true,
+      "same_ident": true,
+      "QS_is_sys_modules": true,
+      "loading_empty": true,
+      "flag": "7",
+      "execs": 1,
+      "bits": true,
+      "QS_kept": true
+     },
+     "ok": true,
+     "rtanh": {
+      "forked": true,
+      "error": null,
+      "flag_after": "7",
+      "execs": 1,
+      "fork_warnings": [],
+      "complete": true,
+      "grandchild_seconds": 0.03,
+      "exit": 0,
+      "grandchild": {
+       "error_in_load": null,
+       "got_complete": true,
+       "same_ident": true,
+       "TS_is_sys_modules": true,
+       "loading_empty": true,
+       "flag": "7",
+       "execs": 1,
+       "bits": true,
+       "TS_kept": true
+      },
+      "ok": true
+     },
+     "seconds": 0.6,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "threads.race": {
+     "threads": [
+      {
+       "case": "tfm-qswiglu-layernorm",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "mlp-qsilu",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "tfm-rswiglu-rmsnorm",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "mlp-rsilu",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "mlp-tanh",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "tfm-qswiglu-layernorm",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "mlp-qsilu",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "tfm-rswiglu-rmsnorm",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "mlp-rsilu",
+       "loaded": true,
+       "bits": true
+      },
+      {
+       "case": "mlp-tanh",
+       "loaded": true,
+       "bits": true
+      }
+     ],
+     "hung": 0,
+     "execs": {
+      "qsilu.py": 1,
+      "rsilu.py": 1,
+      "rtanh.py": 1
+     },
+     "flag_after": "7",
+     "QS_is_module": true,
+     "RS_is_module": true,
+     "TS_is_module": true,
+     "again_same": true,
+     "errors": 0,
+     "ok": true,
+     "seconds": 1.2,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "threads.reentry": {
+     "catch": {
+      "outer": "complete",
+      "inner": {
+       "got": "NnxError:E_STATE",
+       "message": "E_STATE: gate library 'qsilu' loaded again by the thread that is executing it (a signal handler, trace or profile function or finalizer during that execution); load the gate before such code runs",
+       "QS_after_inner": null
+      },
+      "flag_after": "7",
+      "QS_after_outer": "complete",
+      "in_sys_modules": true,
+      "loading_empty": true,
+      "retry_complete": true,
+      "execs": 1,
+      "ok": true
+     },
+     "propagate": {
+      "outer": "NnxError:E_STATE",
+      "inner": {
+       "got": "NnxError:E_STATE",
+       "message": "E_STATE: gate library 'qsilu' loaded again by the thread that is executing it (a signal handler, trace or profile function or finalizer during that execution); load the gate before such code runs",
+       "QS_after_inner": null
+      },
+      "flag_after": "7",
+      "QS_after_outer": null,
+      "in_sys_modules": false,
+      "loading_empty": true,
+      "retry_complete": true,
+      "execs": 2,
+      "ok": true
+     },
+     "ok": true,
+     "rtanh": {
+      "catch": {
+       "outer": "complete",
+       "inner": {
+        "got": "NnxError:E_STATE",
+        "message": "E_STATE: gate library 'rtanh' loaded again by the thread that is executing it (a signal handler, trace or profile function or finalizer during that execution); load the gate before such code runs",
+        "TS_after_inner": null
+       },
+       "flag_after": "7",
+       "TS_after_outer": "complete",
+       "in_sys_modules": true,
+       "loading_empty": true,
+       "retry_complete": true,
+       "execs": 1,
+       "ok": true
+      },
+      "propagate": {
+       "outer": "NnxError:E_STATE",
+       "inner": {
+        "got": "NnxError:E_STATE",
+        "message": "E_STATE: gate library 'rtanh' loaded again by the thread that is executing it (a signal handler, trace or profile function or finalizer during that execution); load the gate before such code runs",
+        "TS_after_inner": null
+       },
+       "flag_after": "7",
+       "TS_after_outer": null,
+       "in_sys_modules": false,
+       "loading_empty": true,
+       "retry_complete": true,
+       "execs": 2,
+       "ok": true
+      },
+      "ok": true
+     },
+     "seconds": 0.5,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "threads.reload": {
+     "midload": {
+      "hit": true,
+      "lock_same": true,
+      "b_waited": true,
+      "hung": 0,
+      "errors": {},
+      "a_complete": true,
+      "b_is_a": true,
+      "QS_is_module": true,
+      "execs": {
+       "qsilu.py": 1,
+       "rsilu.py": 0,
+       "rtanh.py": 0
+      },
+      "ok": true
+     },
+     "plain": {
+      "before_bits": true,
+      "module_same": true,
+      "QS_same": true,
+      "RS_same": true,
+      "TS_same": true,
+      "lock_same": true,
+      "old_bits": true,
+      "new_bits": true,
+      "execs": {
+       "qsilu.py": 1,
+       "rsilu.py": 1,
+       "rtanh.py": 1
+      },
+      "ok": true
+     },
+     "super": {
+      "before_bits": true,
+      "module_same": true,
+      "QS_same": true,
+      "RS_same": true,
+      "TS_same": true,
+      "lock_same": true,
+      "old_bits": true,
+      "new_bits": true,
+      "execs": {
+       "qsilu.py": 1,
+       "rsilu.py": 1,
+       "rtanh.py": 1
+      },
+      "ok": true
+     },
+     "oldholder": {
+      "prepared": true,
+      "slot_added": true,
+      "TS_none": true,
+      "QS_same": true,
+      "RS_same": true,
+      "lock_same": true,
+      "holder_same": true,
+      "bits": true,
+      "TS_reused": true,
+      "execs": {
+       "qsilu.py": 1,
+       "rsilu.py": 1,
+       "rtanh.py": 1
+      },
+      "ok": true
+     },
+     "copies": {
+      "new_object": true,
+      "QS_shared": true,
+      "RS_shared": true,
+      "TS_shared": true,
+      "lock_shared": true,
+      "held": true,
+      "fork": {
+       "grandchild_seconds": 0.03,
+       "exit": 0,
+       "grandchild": {
+        "hooks_first": 1,
+        "hooks_second": 1,
+        "one_lock": true,
+        "new_lock": true,
+        "free": true,
+        "load_same": true
+       },
+       "fork_warnings": [
+        "DeprecationWarning: This process (pid=9031) is multi-threaded, use of fork() may lead to deadlocks in the child."
+       ],
+       "ok": true
+      },
+      "parent_lock_kept": true,
+      "ok": true
+     },
+     "ok": true,
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    }
+   },
+   "seconds": 9.4
+  },
+  "mps": {
+   "ok": true,
+   "children": {
+    "mps.make": {
+     "ok": true,
+     "block": {
+      "tfm-qswiglu-layernorm": {
+       "requested": "default",
+       "used": "metal",
+       "reason": null
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "requested": "default",
+       "used": "metal",
+       "reason": null
+      },
+      "tfm-rswiglu-layernorm": {
+       "requested": "default",
+       "used": "metal",
+       "reason": null
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "requested": "default",
+       "used": "metal",
+       "reason": null
+      }
+     },
+     "seconds": 1.9,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.default.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      }
+     },
+     "seconds": 1.1,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.default.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      }
+     },
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.saved.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      }
+     },
+     "seconds": 1.1,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.saved.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "default",
+        "used": "metal",
+        "reason": null
+       },
+       "ok": true
+      }
+     },
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.torch.tfm_q": {
+     "ok": true,
+     "cases": {
+      "tfm-qswiglu-layernorm": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "torch",
+        "used": "torch",
+        "reason": null
+       },
+       "ok": true
+      },
+      "tfm-qswiglu-rmsnorm": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "torch",
+        "used": "torch",
+        "reason": null
+       },
+       "ok": true
+      }
+     },
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.torch.tfm_r": {
+     "ok": true,
+     "cases": {
+      "tfm-rswiglu-layernorm": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "torch",
+        "used": "torch",
+        "reason": null
+       },
+       "ok": true
+      },
+      "tfm-rswiglu-rmsnorm": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "block": {
+        "requested": "torch",
+        "used": "torch",
+        "reason": null
+       },
+       "ok": true
+      }
+     },
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.mlp.mlp_q": {
+     "ok": true,
+     "cases": {
+      "mlp-qsilu": {
+       "after_load": {
+        "QS": true,
+        "RS": false,
+        "TS": false
+       },
+       "bits": true,
+       "ok": true
+      }
+     },
+     "seconds": 0.9,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.mlp.mlp_r": {
+     "ok": true,
+     "cases": {
+      "mlp-rsilu": {
+       "after_load": {
+        "QS": false,
+        "RS": true,
+        "TS": false
+       },
+       "bits": true,
+       "ok": true
+      }
+     },
+     "seconds": 0.9,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.mlp.mlp_t": {
+     "ok": true,
+     "cases": {
+      "mlp-tanh": {
+       "after_load": {
+        "QS": false,
+        "RS": false,
+        "TS": true
+       },
+       "bits": true,
+       "ok": true
+      }
+     },
+     "seconds": 0.5,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.fallback_dropout": {
+     "env_disable": null,
+     "after_load": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "block": {
+      "requested": "default",
+      "used": "torch",
+      "reason": "dropout: dropout or attn_dropout > 0 in training mode"
+     },
+     "bits": true,
+     "ok": true,
+     "seconds": 1.1,
+     "torch": "2.13.0",
+     "rc": 0
+    },
+    "mps.fallback_disable": {
+     "env_disable": "1",
+     "after_load": {
+      "QS": true,
+      "RS": false,
+      "TS": false
+     },
+     "block": {
+      "requested": "default",
+      "used": "torch",
+      "reason": "metal unavailable: NNX_METAL_DISABLE is set"
+     },
+     "bits": true,
+     "ok": true,
+     "seconds": 1.0,
+     "torch": "2.13.0",
+     "rc": 0
+    }
+   },
+   "seconds": 12.5
+  }
+ },
+ "version": "1.7.0",
+ "torch": "2.13.0",
+ "skippedParts": [],
+ "pass": true,
+ "seconds": 46.8
+}

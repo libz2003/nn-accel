@@ -1,0 +1,515 @@
+// Grouped weight-gradient kernel (DESIGN-metal.md §5.2, §5.3; step 2, wgrad.mode = "kernel"): two dispatches per layer.
+// W1 (this template without RED): every threadgroup of the table computes one partial block
+//   P_j[s][o][i] = sum over the rows r of segment s of A_j[r][o] B_j[r][i],  o in [o0, o0 + @P@_TO), i in [i0, i0 + @P@_TI)
+// of one of the four sub-problems j (§5.2):
+//   j 0  dW2    = dy^T     hid   rows WI RC  B: hid, or (BM0 = 2) the gate of u computed on load
+//   j 1  dW1    = du^T     x~2   rows RC     B: x~2, or (BM1 = 1) (x_mid - mu2) r2 lnw2 + lnb2 computed on load
+//   j 2  dWproj = dx_mid^T o     rows RC
+//   j 3  dWqkv  = dqkv^T   x~1   rows WI N   B: x~1, or (BM3 = 1) from x, mu1, r1, lnw1, lnb1 computed on load
+// ONEj: B_j has one more column of ones at index I_j, so the block rows are IE_j = I_j + 1 wide and that column holds the bias
+// gradient's partial (the column sums of A_j). Threadgroup table (no floating-point atomics): j, then segment s (WI SC / SN
+// segments of WI RWC / RWN rows; runtime), then output tile (to, ti). Inside a threadgroup the @P@_SG simdgroups form a
+// @P@_KS x @P@_SGO x @P@_SGI grid: k slice kq takes the 8-row steps kq, kq + KS, ... of the segment, (so, si) owns @P@_RA x @P@_CA
+// accumulator tiles of the output tile. Operands straight from device memory (A^T by a transposed simdgroup_load; register form).
+// KS > 1: the k slices are added by a pairwise tree in threadgroup memory. CS: threadgroups past the table compute level 1 of
+// the 1-D column sums (colsum.mode = in_wgrad) over the @P@_NSEG partial-sum segments (one thread per (segment, chunk, column),
+// the order of colsum.metal.in level 1).
+// W2 (RED): one thread per output element: dW_j[o][i] = pairwise sum over the segments of P_j[s][o][i] (fixed binary-counter
+// tree, mm_common nnx_pairwise); ONEj biases from the ones column; CS: level 2 of the 1-D column sums, routed to db2, db1,
+// dlnw2, dlnb2, dbproj, dbqkv, dlnw1, dlnb1 (the column order of the G1 then G3 partial rows).
+//@if !RED
+template <uint O, uint I, uint IE, uint BM, bool ONES>
+static inline void @P@_tile(device const float* A, device const float* Bp, device const float* lmu, device const float* lrs,
+                            device const float* lw, device const float* lb, long r_beg, long r_end, uint o0, uint i0,
+                            device float* Pb, threadgroup float* red, uint sgid, uint lane, uint tid)
+{
+  const uint fr = nnx_frag_row(lane), fc = nnx_frag_col(lane);
+  const uint kq = sgid / (@P@_SGO * @P@_SGI);
+  const uint rem = sgid - kq * (@P@_SGO * @P@_SGI);
+  const uint so = rem / @P@_SGI, si = rem - so * @P@_SGI;
+  const uint ob = o0 + so * @P@_RA * NNX_MMA, ib = i0 + si * @P@_CA * NNX_MMA;
+  simdgroup_float8x8 acc[@P@_RA * @P@_CA];
+  _Pragma("clang loop unroll(full)")
+  for (uint q = 0; q < @P@_RA * @P@_CA; ++q) { acc[q] = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f); }
+  // LN on load (BM 1): gain / bias of this lane's two columns of each B tile (0 past I)
+  float gw0[@P@_CA], gw1[@P@_CA], gb0[@P@_CA], gb1[@P@_CA];
+  _Pragma("clang loop unroll(full)")
+  for (uint b = 0; b < @P@_CA; ++b) {
+    const uint col = ib + b * NNX_MMA + fc;
+    const bool ln = BM == 1;
+    gw0[b] = (ln && col < I) ? lw[col] : 0.0f;
+    gw1[b] = (ln && col + 1 < I) ? lw[col + 1] : 0.0f;
+//@if !NOLNB
+    gb0[b] = (ln && col < I) ? lb[col] : 0.0f;
+    gb1[b] = (ln && col + 1 < I) ? lb[col + 1] : 0.0f;
+//@endif
+  }
+  for (long r = r_beg + long(kq) * NNX_MMA; r < r_end; r += long(@P@_KS * NNX_MMA)) {
+    const bool full = r + NNX_MMA <= r_end;
+    simdgroup_float8x8 at[@P@_RA];
+    _Pragma("clang loop unroll(full)")
+    for (uint a = 0; a < @P@_RA; ++a) {
+      const uint o = ob + a * NNX_MMA;
+      if (full && o + NNX_MMA <= O) {
+        simdgroup_load(at[a], A + r * O + o, O, ulong2(0, 0), true);
+      } else {
+        _Pragma("clang loop unroll(full)")
+        for (uint e = 0; e < 2; ++e) {
+          const long rr = r + fc + e;
+          at[a].thread_elements()[e] = (rr < r_end && o + fr < O) ? A[rr * O + o + fr] : 0.0f;
+        }
+      }
+    }
+    const long row = r + fr;
+    const bool rok = row < r_end;
+    float mur = 0.0f, rsr = 0.0f;
+    if (BM == 1 && rok) {
+//@if !RMS
+      mur = lmu[row];
+//@endif
+      rsr = lrs[row];
+    }
+    simdgroup_float8x8 bt[@P@_CA];
+    _Pragma("clang loop unroll(full)")
+    for (uint b = 0; b < @P@_CA; ++b) {
+      const uint i = ib + b * NNX_MMA;
+      if (full && i + NNX_MMA <= I) {
+        if (BM == 2) {           // hid = gate(u_a, u_c) of the forward (nnx_gate: bit-identical to F3's hid)
+          simdgroup_float8x8 ua, uc;
+          simdgroup_load(ua, Bp + r * NNX_FF1 + i, NNX_FF1);
+          if (NNX_FF1 != NNX_HID) {
+            simdgroup_load(uc, Bp + r * NNX_FF1 + NNX_HID + i, NNX_FF1);
+          } else {
+            uc = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+          }
+          _Pragma("clang loop unroll(full)")
+          for (uint e = 0; e < 2; ++e) { bt[b].thread_elements()[e] = nnx_gate(ua.thread_elements()[e], uc.thread_elements()[e]); }
+        } else {
+          simdgroup_load(bt[b], Bp + r * I + i, I);
+          if (BM == 1) {         // x~ = (x - mu) r lnw + lnb, the forward's expression and order
+//@if !RMS
+//@if MUT_LN_ONLOAD_CANCEL
+            bt[b].thread_elements()[0] = (bt[b].thread_elements()[0] * rsr - mur * rsr) * gw0[b] + gb0[b];
+            bt[b].thread_elements()[1] = (bt[b].thread_elements()[1] * rsr - mur * rsr) * gw1[b] + gb1[b];
+//@else
+            bt[b].thread_elements()[0] = ((bt[b].thread_elements()[0] - mur) * rsr) * gw0[b] + gb0[b];
+            bt[b].thread_elements()[1] = ((bt[b].thread_elements()[1] - mur) * rsr) * gw1[b] + gb1[b];
+//@endif
+//@else
+            // RMSNorm (step 2b): x~ = (x r) lnw (+ lnb), the RMS forward's expression and order; mu is not read
+//@if MUT_RMS_ONLOAD_NO_GAIN
+            bt[b].thread_elements()[0] = bt[b].thread_elements()[0] * rsr;
+            bt[b].thread_elements()[1] = bt[b].thread_elements()[1] * rsr;
+//@else
+            bt[b].thread_elements()[0] = (bt[b].thread_elements()[0] * rsr) * gw0[b];
+            bt[b].thread_elements()[1] = (bt[b].thread_elements()[1] * rsr) * gw1[b];
+//@endif
+//@if !NOLNB
+            bt[b].thread_elements()[0] = bt[b].thread_elements()[0] + gb0[b];
+            bt[b].thread_elements()[1] = bt[b].thread_elements()[1] + gb1[b];
+//@endif
+//@endif
+          }
+        }
+      } else {
+        _Pragma("clang loop unroll(full)")
+        for (uint e = 0; e < 2; ++e) {
+          const uint col = i + fc + e;
+          float v = 0.0f;
+          if (rok && col < I) {
+            if (BM == 2) {
+              const float uav = Bp[row * NNX_FF1 + col];
+              const float ucv = (NNX_FF1 != NNX_HID) ? Bp[row * NNX_FF1 + NNX_HID + col] : 0.0f;
+              v = nnx_gate(uav, ucv);
+            } else if (BM == 1) {
+//@if !RMS
+//@if MUT_LN_ONLOAD_CANCEL
+              v = (Bp[row * I + col] * rsr - mur * rsr) * lw[col] + lb[col];
+//@else
+              v = ((Bp[row * I + col] - mur) * rsr) * lw[col] + lb[col];
+//@endif
+//@else
+//@if MUT_RMS_ONLOAD_NO_GAIN
+              v = Bp[row * I + col] * rsr;
+//@else
+              v = (Bp[row * I + col] * rsr) * lw[col];
+//@endif
+//@if !NOLNB
+              v = v + lb[col];
+//@endif
+//@endif
+            } else {
+              v = Bp[row * I + col];
+            }
+          } else if (ONES && rok && col == I) {
+            v = 1.0f;
+          }
+          bt[b].thread_elements()[e] = v;
+        }
+      }
+    }
+    _Pragma("clang loop unroll(full)")
+    for (uint a = 0; a < @P@_RA; ++a) {
+      _Pragma("clang loop unroll(full)")
+      for (uint b = 0; b < @P@_CA; ++b) {
+        simdgroup_multiply_accumulate(acc[a * @P@_CA + b], at[a], bt[b], acc[a * @P@_CA + b]);
+      }
+    }
+  }
+//@if KRED
+  // the k slices: each simdgroup's tiles into red[kq][TO][TI], then a pairwise tree over kq per element
+  _Pragma("clang loop unroll(full)")
+  for (uint a = 0; a < @P@_RA; ++a) {
+    _Pragma("clang loop unroll(full)")
+    for (uint b = 0; b < @P@_CA; ++b) {
+      simdgroup_store(acc[a * @P@_CA + b], red + kq * (@P@_TO * @P@_TI) + (so * @P@_RA + a) * NNX_MMA * @P@_TI
+                      + (si * @P@_CA + b) * NNX_MMA, @P@_TI);
+    }
+  }
+  threadgroup_barrier(mem_flags::mem_threadgroup);
+  for (uint e = tid; e < @P@_TO * @P@_TI; e += @P@_NTHR) {
+    const uint lo = e / @P@_TI, li = e - lo * @P@_TI;
+    float v[@P@_KS];
+    _Pragma("clang loop unroll(full)")
+    for (uint k = 0; k < @P@_KS; ++k) { v[k] = red[k * (@P@_TO * @P@_TI) + e]; }
+    const float s = nnx_tree_sum<@P@_KS>(v);
+    if (o0 + lo < O && i0 + li < IE) { Pb[ulong(o0 + lo) * IE + i0 + li] = s; }
+  }
+//@else
+  _Pragma("clang loop unroll(full)")
+  for (uint a = 0; a < @P@_RA; ++a) {
+    _Pragma("clang loop unroll(full)")
+    for (uint b = 0; b < @P@_CA; ++b) {
+      const uint o = ob + a * NNX_MMA, i = ib + b * NNX_MMA;
+      if (o < O && i < IE) { nnx_frag_store(acc[a * @P@_CA + b], Pb, o, O, IE, i, IE, fr, fc, @P@_FSIMD); }
+    }
+  }
+//@endif
+}
+
+kernel void @K@(
+    device const float* a0 [[buffer(@B@)]],
+    device const float* a1 [[buffer(@B@)]],
+    device const float* a2 [[buffer(@B@)]],
+    device const float* a3 [[buffer(@B@)]],
+    device const float* b0 [[buffer(@B@)]],
+    device const float* b1 [[buffer(@B@)]],
+//@if LN2
+    device const float* mu2 [[buffer(@B@)]],
+    device const float* rs2 [[buffer(@B@)]],
+    device const float* lnw2 [[buffer(@B@)]],
+//@if !NOLNB
+    device const float* lnb2 [[buffer(@B@)]],
+//@endif
+//@endif
+    device const float* b2 [[buffer(@B@)]],
+    device const float* b3 [[buffer(@B@)]],
+//@if LN1
+    device const float* mu1 [[buffer(@B@)]],
+    device const float* rs1 [[buffer(@B@)]],
+    device const float* lnw1 [[buffer(@B@)]],
+//@if !NOLNB
+    device const float* lnb1 [[buffer(@B@)]],
+//@endif
+//@endif
+    device float* part [[buffer(@B@)]],
+//@if CS
+    device const float* p0 [[buffer(@B@)]],
+//@if SEG1
+    device const float* p1 [[buffer(@B@)]],
+//@endif
+//@if SEG2
+    device const float* p2 [[buffer(@B@)]],
+//@endif
+//@if SEG3
+    device const float* p3 [[buffer(@B@)]],
+//@endif
+//@if SEG4
+    device const float* p4 [[buffer(@B@)]],
+//@endif
+    device float* l1 [[buffer(@B@)]],
+//@endif
+    constant long* wi [[buffer(@B@)]],
+    uint tgx [[threadgroup_position_in_grid]],
+    uint tid [[thread_index_in_threadgroup]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+//@if KRED
+  threadgroup float red[@P@_KS * @P@_TO * @P@_TI];
+//@else
+  threadgroup float* red = nullptr;
+//@endif
+//@if MUT_BWD_SKIP_LAST
+  const bool mut_skip = true;          // bwd_drop_last_rowgroup: the last row segment of every sub-problem adds nothing
+//@else
+  const bool mut_skip = false;
+//@endif
+  const long rc = wi[NNX_WI_RC], nn = wi[NNX_WI_N];
+  const long rwc = wi[NNX_WI_RWC], rwn = wi[NNX_WI_RWN];
+  const ulong sc = ulong(wi[NNX_WI_SC]), sn = ulong(wi[NNX_WI_SN]);
+  const ulong t1 = sc * @P@_NOI0, t2 = t1 + sc * @P@_NOI1, t3 = t2 + sc * @P@_NOI2, t4 = t3 + sn * @P@_NOI3;
+  ulong t = tgx;
+  if (t < t4) {
+    ulong s, oi, nseg, noi, ni;
+    long rr, rw;
+    if (t < t1) { noi = @P@_NOI0; ni = @P@_NI0; nseg = sc; rr = rc; rw = rwc; }
+    else if (t < t2) { t -= t1; noi = @P@_NOI1; ni = @P@_NI1; nseg = sc; rr = rc; rw = rwc; }
+    else if (t < t3) { t -= t2; noi = @P@_NOI2; ni = @P@_NI2; nseg = sc; rr = rc; rw = rwc; }
+    else { t -= t3; noi = @P@_NOI3; ni = @P@_NI3; nseg = sn; rr = nn; rw = rwn; }
+    s = t / noi;
+    oi = t - s * noi;
+    const uint to = uint(oi / ni), ti = uint(oi - (oi / ni) * ni);
+    const long rb = long(s) * rw;
+    const long re = (mut_skip && s + 1 == nseg) ? rb : min(rr, rb + rw);
+    const uint o0 = to * @P@_TO, i0 = ti * @P@_TI;
+    if (tgx < t1) {
+      @P@_tile<@P@_O0, @P@_I0, @P@_IE0, @P@_BM0, @P@_ONE0>(a0, b0, b0, b0, b0, b0, rb, re, o0, i0,
+                                                            part + s * @P@_OIE0, red, sgid, lane, tid);
+    } else if (tgx < t2) {
+//@if LN2
+//@if !NOLNB
+      @P@_tile<@P@_O1, @P@_I1, @P@_IE1, @P@_BM1, @P@_ONE1>(a1, b1, mu2, rs2, lnw2, lnb2, rb, re, o0, i0,
+//@else
+      @P@_tile<@P@_O1, @P@_I1, @P@_IE1, @P@_BM1, @P@_ONE1>(a1, b1, mu2, rs2, lnw2, lnw2, rb, re, o0, i0,
+//@endif
+                                                            part + sc * @P@_OIE0 + s * @P@_OIE1,
+                                                            red, sgid, lane, tid);
+//@else
+      @P@_tile<@P@_O1, @P@_I1, @P@_IE1, @P@_BM1, @P@_ONE1>(a1, b1, b1, b1, b1, b1, rb, re, o0, i0,
+                                                            part + sc * @P@_OIE0 + s * @P@_OIE1,
+                                                            red, sgid, lane, tid);
+//@endif
+    } else if (tgx < t3) {
+      @P@_tile<@P@_O2, @P@_I2, @P@_IE2, @P@_BM2, @P@_ONE2>(a2, b2, b2, b2, b2, b2, rb, re, o0, i0,
+                                                            part + sc * (@P@_OIE0 + @P@_OIE1) + s * @P@_OIE2, red, sgid, lane, tid);
+    } else {
+//@if LN1
+//@if !NOLNB
+      @P@_tile<@P@_O3, @P@_I3, @P@_IE3, @P@_BM3, @P@_ONE3>(a3, b3, mu1, rs1, lnw1, lnb1, rb, re, o0, i0,
+//@else
+      @P@_tile<@P@_O3, @P@_I3, @P@_IE3, @P@_BM3, @P@_ONE3>(a3, b3, mu1, rs1, lnw1, lnw1, rb, re, o0, i0,
+//@endif
+                                                            part + sc * (@P@_OIE0 + @P@_OIE1 + @P@_OIE2) + s * @P@_OIE3,
+                                                            red, sgid, lane, tid);
+//@else
+      @P@_tile<@P@_O3, @P@_I3, @P@_IE3, @P@_BM3, @P@_ONE3>(a3, b3, b3, b3, b3, b3, rb, re, o0, i0,
+                                                            part + sc * (@P@_OIE0 + @P@_OIE1 + @P@_OIE2) + s * @P@_OIE3,
+                                                            red, sgid, lane, tid);
+//@endif
+    }
+    return;
+  }
+//@if CS
+  // level 1 of the 1-D column sums: l1_s[q][c] = pairwise sum of partial rows q CH .. min(R_s, (q + 1) CH) - 1 of column c
+//@if MUT_COLSUM_DROP_LAST
+  const bool mut = true;
+//@else
+  const bool mut = false;
+//@endif
+  ulong g = (t - t4) * @P@_NTHR + tid;
+  ulong lo = 0;
+  {
+    const ulong q_s = ulong(wi[NNX_WI_Q0]), r_s = ulong(wi[NNX_WI_R0]);
+    if (g < q_s * @P@_CW0) {
+      const ulong q = g / @P@_CW0, c = g - q * @P@_CW0, r0 = q * @P@_CH;
+      l1[lo + g] = nnx_pairwise(p0 + r0 * @P@_CW0 + c, min(ulong(@P@_CH), r_s - r0), @P@_CW0, mut && q + 1 == q_s);
+      return;
+    }
+    g -= q_s * @P@_CW0;
+    lo += q_s * @P@_CW0;
+  }
+//@if SEG1
+  {
+    const ulong q_s = ulong(wi[NNX_WI_Q1]), r_s = ulong(wi[NNX_WI_R1]);
+    if (g < q_s * @P@_CW1) {
+      const ulong q = g / @P@_CW1, c = g - q * @P@_CW1, r0 = q * @P@_CH;
+      l1[lo + g] = nnx_pairwise(p1 + r0 * @P@_CW1 + c, min(ulong(@P@_CH), r_s - r0), @P@_CW1, mut && q + 1 == q_s);
+      return;
+    }
+    g -= q_s * @P@_CW1;
+    lo += q_s * @P@_CW1;
+  }
+//@endif
+//@if SEG2
+  {
+    const ulong q_s = ulong(wi[NNX_WI_Q2]), r_s = ulong(wi[NNX_WI_R2]);
+    if (g < q_s * @P@_CW2) {
+      const ulong q = g / @P@_CW2, c = g - q * @P@_CW2, r0 = q * @P@_CH;
+      l1[lo + g] = nnx_pairwise(p2 + r0 * @P@_CW2 + c, min(ulong(@P@_CH), r_s - r0), @P@_CW2, mut && q + 1 == q_s);
+      return;
+    }
+    g -= q_s * @P@_CW2;
+    lo += q_s * @P@_CW2;
+  }
+//@endif
+//@if SEG3
+  {
+    const ulong q_s = ulong(wi[NNX_WI_Q3]), r_s = ulong(wi[NNX_WI_R3]);
+    if (g < q_s * @P@_CW3) {
+      const ulong q = g / @P@_CW3, c = g - q * @P@_CW3, r0 = q * @P@_CH;
+      l1[lo + g] = nnx_pairwise(p3 + r0 * @P@_CW3 + c, min(ulong(@P@_CH), r_s - r0), @P@_CW3, mut && q + 1 == q_s);
+      return;
+    }
+    g -= q_s * @P@_CW3;
+    lo += q_s * @P@_CW3;
+  }
+//@endif
+//@if SEG4
+  {
+    const ulong q_s = ulong(wi[NNX_WI_Q4]), r_s = ulong(wi[NNX_WI_R4]);
+    if (g < q_s * @P@_CW4) {
+      const ulong q = g / @P@_CW4, c = g - q * @P@_CW4, r0 = q * @P@_CH;
+      l1[lo + g] = nnx_pairwise(p4 + r0 * @P@_CW4 + c, min(ulong(@P@_CH), r_s - r0), @P@_CW4, mut && q + 1 == q_s);
+      return;
+    }
+  }
+//@endif
+//@endif
+}
+//@else
+kernel void @K@(
+    device const float* part [[buffer(@B@)]],
+//@if CS
+    device const float* l1 [[buffer(@B@)]],
+//@endif
+    device float* dw0 [[buffer(@B@)]],
+    device float* dw1 [[buffer(@B@)]],
+    device float* dw2 [[buffer(@B@)]],
+    device float* dw3 [[buffer(@B@)]],
+//@if BO0
+    device float* db0 [[buffer(@B@)]],
+//@endif
+//@if BO1
+    device float* db1 [[buffer(@B@)]],
+//@endif
+//@if BO2
+    device float* db2 [[buffer(@B@)]],
+//@endif
+//@if BO3
+    device float* db3 [[buffer(@B@)]],
+//@endif
+//@if CS
+    device float* dlnw2 [[buffer(@B@)]],
+    device float* dlnb2 [[buffer(@B@)]],
+    device float* dlnw1 [[buffer(@B@)]],
+    device float* dlnb1 [[buffer(@B@)]],
+//@endif
+    constant long* wi [[buffer(@B@)]],
+    uint gid [[thread_position_in_grid]])
+{
+//@if MUT_COLSUM_DROP_LAST
+  const bool mut = true;               // colsum_drop_last: every 1-D gradient loses its last partial (ones-column biases too)
+//@else
+  const bool mut = false;
+//@endif
+  const ulong sc = ulong(wi[NNX_WI_SC]), sn = ulong(wi[NNX_WI_SN]);
+  const ulong pb1 = sc * @P@_OIE0, pb2 = pb1 + sc * @P@_OIE1, pb3 = pb2 + sc * @P@_OIE2;
+  ulong g = gid;
+  if (g < @P@_O0 * @P@_I0) {
+    const ulong o = g / @P@_I0, i = g - o * @P@_I0;
+    dw0[g] = nnx_pairwise(part + o * @P@_IE0 + i, sc, @P@_OIE0, false);
+    return;
+  }
+  g -= @P@_O0 * @P@_I0;
+  if (g < @P@_O1 * @P@_I1) {
+    const ulong o = g / @P@_I1, i = g - o * @P@_I1;
+    dw1[g] = nnx_pairwise(part + pb1 + o * @P@_IE1 + i, sc, @P@_OIE1, false);
+    return;
+  }
+  g -= @P@_O1 * @P@_I1;
+  if (g < @P@_O2 * @P@_I2) {
+    const ulong o = g / @P@_I2, i = g - o * @P@_I2;
+    dw2[g] = nnx_pairwise(part + pb2 + o * @P@_IE2 + i, sc, @P@_OIE2, false);
+    return;
+  }
+  g -= @P@_O2 * @P@_I2;
+  if (g < @P@_O3 * @P@_I3) {
+    const ulong o = g / @P@_I3, i = g - o * @P@_I3;
+    dw3[g] = nnx_pairwise(part + pb3 + o * @P@_IE3 + i, sn, @P@_OIE3, false);
+    return;
+  }
+  g -= @P@_O3 * @P@_I3;
+//@if ONE0
+  if (g < @P@_O0) { db0[g] = nnx_pairwise(part + g * @P@_IE0 + @P@_I0, sc, @P@_OIE0, mut); return; }
+  g -= @P@_O0;
+//@endif
+//@if ONE1
+  if (g < @P@_O1) { db1[g] = nnx_pairwise(part + pb1 + g * @P@_IE1 + @P@_I1, sc, @P@_OIE1, mut); return; }
+  g -= @P@_O1;
+//@endif
+//@if ONE2
+  if (g < @P@_O2) { db2[g] = nnx_pairwise(part + pb2 + g * @P@_IE2 + @P@_I2, sc, @P@_OIE2, mut); return; }
+  g -= @P@_O2;
+//@endif
+//@if ONE3
+  if (g < @P@_O3) { db3[g] = nnx_pairwise(part + pb3 + g * @P@_IE3 + @P@_I3, sn, @P@_OIE3, mut); return; }
+  g -= @P@_O3;
+//@endif
+//@if CS
+  // level 2 of the 1-D column sums: column g of the concatenated segments [G1 partial row | G3 partial row]
+  if (g >= @P@_CWT) { return; }
+  float v = 0.0f;
+  {
+    ulong c = g, lo = 0;
+    const ulong q0 = ulong(wi[NNX_WI_Q0]);
+    if (c < @P@_CW0) {
+      v = nnx_pairwise(l1 + lo + c, q0, @P@_CW0, false);
+    }
+//@if SEG1
+    else if (c - @P@_CW0 < @P@_CW1) {
+      c -= @P@_CW0;
+      lo += q0 * @P@_CW0;
+      v = nnx_pairwise(l1 + lo + c, ulong(wi[NNX_WI_Q1]), @P@_CW1, false);
+    }
+//@endif
+//@if SEG2
+    else if (c - @P@_CW0 - @P@_CW1 < @P@_CW2) {
+      c -= @P@_CW0 + @P@_CW1;
+      lo += q0 * @P@_CW0 + ulong(wi[NNX_WI_Q1]) * @P@_CW1;
+      v = nnx_pairwise(l1 + lo + c, ulong(wi[NNX_WI_Q2]), @P@_CW2, false);
+    }
+//@endif
+//@if SEG3
+    else if (c - @P@_CW0 - @P@_CW1 - @P@_CW2 < @P@_CW3) {
+      c -= @P@_CW0 + @P@_CW1 + @P@_CW2;
+      lo += q0 * @P@_CW0 + ulong(wi[NNX_WI_Q1]) * @P@_CW1 + ulong(wi[NNX_WI_Q2]) * @P@_CW2;
+      v = nnx_pairwise(l1 + lo + c, ulong(wi[NNX_WI_Q3]), @P@_CW3, false);
+    }
+//@endif
+//@if SEG4
+    else {
+      c -= @P@_CW0 + @P@_CW1 + @P@_CW2 + @P@_CW3;
+      lo += q0 * @P@_CW0 + ulong(wi[NNX_WI_Q1]) * @P@_CW1 + ulong(wi[NNX_WI_Q2]) * @P@_CW2 + ulong(wi[NNX_WI_Q3]) * @P@_CW3;
+      v = nnx_pairwise(l1 + lo + c, ulong(wi[NNX_WI_Q4]), @P@_CW4, false);
+    }
+//@endif
+  }
+  if (g < @P@_OB1) {
+//@if CSB0
+    db0[g] = v;
+//@endif
+  } else if (g < @P@_OG2) {
+//@if CSB1
+    db1[g - @P@_OB1] = v;
+//@endif
+  } else if (g < @P@_OBE2) {
+    dlnw2[g - @P@_OG2] = v;
+  } else if (g < @P@_OBP) {
+    dlnb2[g - @P@_OBE2] = v;
+  } else if (g < @P@_OBQ) {
+//@if CSB2
+    db2[g - @P@_OBP] = v;
+//@endif
+  } else if (g < @P@_OG1) {
+//@if CSB3
+    db3[g - @P@_OBQ] = v;
+//@endif
+  } else if (g < @P@_OBE1) {
+    dlnw1[g - @P@_OG1] = v;
+  } else {
+    dlnb1[g - @P@_OBE1] = v;
+  }
+//@endif
+}
+//@endif

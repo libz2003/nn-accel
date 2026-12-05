@@ -1,0 +1,10 @@
+{
+ "global_script": true,
+ "esm_default": true,
+ "esm_named": true,
+ "mjs_up_to_date": true,
+ "esm_type_module_project": true,
+ "rsilu_minus0": true,
+ "deriv_at_0": 0.5,
+ "passed": true
+}

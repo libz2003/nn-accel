@@ -1,0 +1,951 @@
+{
+ "version": "1.7.0",
+ "gate": {
+  "pairs": 1052672,
+  "specialPairs": 2500,
+  "midpointPairs": 400005,
+  "js": {
+   "vsQsiluLibGateF32": {
+    "diff": 0,
+    "first": -1
+   }
+  },
+  "c": {
+   "neon_h85": {
+    "aPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "cPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "hid": {
+     "diff": 0,
+     "first": -1
+    }
+   },
+   "neon_h13": {
+    "aPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "cPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "hid": {
+     "diff": 0,
+     "first": -1
+    }
+   },
+   "port_h85": {
+    "aPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "cPrime": {
+     "diff": 0,
+     "first": -1
+    },
+    "hid": {
+     "diff": 0,
+     "first": -1
+    }
+   }
+  },
+  "torch": {
+   "aPrime": {
+    "diff": 0,
+    "first": -1
+   },
+   "cPrime": {
+    "diff": 0,
+    "first": -1
+   },
+   "emu": {
+    "diff": 0,
+    "first": -1
+   },
+   "trainEagerCpu": {
+    "diff": 0,
+    "first": -1
+   },
+   "trainNaiveCpu": {
+    "diff": 0,
+    "first": -1
+   },
+   "rt02Gate": {
+    "diff": 0,
+    "first": -1
+   },
+   "info": {
+    "n": 1052672,
+    "torch": "2.13.0",
+    "rt02": {
+     "sha256": "931203487af12469c9d9de168250106cd1842cb6bb9cd20fdaf0a156a74b2e11",
+     "a": 1.7064976694215805,
+     "aHex": "0x1.b4dd0800ddac2p+0",
+     "n": [
+      1
+     ],
+     "d": [
+      2,
+      0,
+      1.7064976694215805
+     ],
+     "source": "runs/swiglu-approx/fit02/fit02.json（键 x/(2+a x²)：C¹ 和范数最优）"
+    },
+    "qsiluA": 1.7064976694215805,
+    "rt02ASameBits": true
+   }
+  },
+  "doubleGateDiffers": 479274,
+  "rswigluGateDiffers": 839140,
+  "coverage": {
+   "hidNaN": 160,
+   "hidInf": 7505,
+   "hidSubnormal": 17064,
+   "hidNegZero": 7573,
+   "tAbove1e6": 133282
+  },
+  "pass": true
+ },
+ "beforeAfter": {
+  "models": 687,
+  "qswigluModels": 134,
+  "jsSeconds": 19.428,
+  "byKind": {
+   "relu": {
+    "models": 157,
+    "same": 157,
+    "differ": 0,
+    "outputsSame": 157,
+    "oldError": {}
+   },
+   "swiglu": {
+    "models": 141,
+    "same": 141,
+    "differ": 0,
+    "outputsSame": 141,
+    "oldError": {}
+   },
+   "rswiglu": {
+    "models": 129,
+    "same": 129,
+    "differ": 0,
+    "outputsSame": 129,
+    "oldError": {}
+   },
+   "mlp-rsilu": {
+    "models": 64,
+    "same": 64,
+    "differ": 0,
+    "outputsSame": 64,
+    "oldError": {}
+   },
+   "mlp-relu": {
+    "models": 62,
+    "same": 62,
+    "differ": 0,
+    "outputsSame": 62,
+    "oldError": {}
+   },
+   "qswiglu": {
+    "models": 134,
+    "same": 0,
+    "differ": 0,
+    "outputsSame": 0,
+    "oldError": {
+     "E_VALUE ffn.kind": 134
+    }
+   }
+  },
+  "manifest": {
+   "made": "2026-11-05",
+   "madeWith": {
+    "version": "1.1.0",
+    "tfmJsSha256": "10371c56ca3956224ac61a99f94cf50c3259fca9a184a69cd4dbedd0f5c72853",
+    "runJsSegSha256": "e2ada43192276995f289963dbaa763b7fa097cda06afd693c0401c239822ec51"
+   },
+   "entries": 687,
+   "structureMismatch": 0,
+   "oldReaders": {
+    "qswiglu": {
+     "js": {
+      "code": "E_VALUE",
+      "path": "ffn.kind"
+     },
+     "python": {
+      "code": "E_VALUE",
+      "path": "ffn.kind",
+      "version": "1.1.0"
+     },
+     "c": {
+      "code": "E_VALUE",
+      "path": "ffn.kind"
+     }
+    },
+    "noKind": {
+     "js": {
+      "code": "loaded",
+      "ffn": "rswiglu"
+     },
+     "python": {
+      "code": "loaded",
+      "ffn": "rswiglu",
+      "version": "1.1.0"
+     },
+     "c": {
+      "code": "loaded"
+     }
+    },
+    "noFfn": {
+     "js": {
+      "code": "loaded",
+      "ffn": "rswiglu"
+     },
+     "python": {
+      "code": "loaded",
+      "ffn": "rswiglu",
+      "version": "1.1.0"
+     },
+     "c": {
+      "code": "loaded"
+     }
+    }
+   },
+   "noKindOld": [
+    {
+     "variant": "noKind",
+     "values": 9560,
+     "valuesDiffer": 7640
+    },
+    {
+     "variant": "noFfn",
+     "values": 9560,
+     "valuesDiffer": 7640
+    }
+   ]
+  },
+  "c": {
+   "neon": {
+    "values": 8689684,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "port": {
+    "values": 8689684,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "old110": {
+   "qswigluRefusedCleanly": true,
+   "noKindReadAsRswiglu": true,
+   "noKindOutputsDifferFrom120": true
+  },
+  "pass": true
+ },
+ "negativeControls": {
+  "gate_nobarrier_fast": {
+   "selftest": 285,
+   "kprobe": 282,
+   "kprobeGroups": 10048,
+   "qsiluGroup": true,
+   "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_NO_BARRIER"
+  },
+  "gate_nobarrier_fast_port": {
+   "selftest": 212,
+   "kprobe": 209,
+   "kprobeGroups": 10048,
+   "qsiluGroup": true,
+   "flags": "-O3 -mcpu=native -ffp-contract=fast -DRSILU_NO_BARRIER -DNNX_NO_NEON"
+  },
+  "break11": {
+   "selftest": 37,
+   "kprobe": 35,
+   "kprobeGroups": 512,
+   "qsiluGroup": true,
+   "flags": "-O3 -mcpu=native -ffp-contract=off -DNNX_TRACE -DNNX_TEST_BREAK=11"
+  },
+  "gate_nobarrier_off": {
+   "selftest": 0,
+   "kprobe": 0,
+   "kprobeGroups": 0,
+   "qsiluGroup": false,
+   "flags": "-O3 -mcpu=native -ffp-contract=off -DRSILU_NO_BARRIER"
+  },
+  "neon": {
+   "selftest": 0,
+   "kprobe": 0,
+   "kprobeGroups": 0,
+   "qsiluGroup": false,
+   "flags": "-O3 -mcpu=native -ffp-contract=off"
+  },
+  "port": {
+   "selftest": 0,
+   "kprobe": 0,
+   "kprobeGroups": 0,
+   "qsiluGroup": false,
+   "flags": "-O3 -mcpu=native -ffp-contract=off -DNNX_NO_NEON"
+  },
+  "jsQsiluF32Rounded": {
+   "qswigluLoad": "E_UNSUPPORTED",
+   "rswigluLoad": "loaded",
+   "reluLoad": "loaded",
+   "selfTestFailures": 2
+  },
+  "jsQsiluF32Missing": {
+   "qswigluLoad": "E_UNSUPPORTED",
+   "rswigluLoad": "loaded",
+   "reluLoad": "loaded",
+   "selfTestFailures": 2
+  },
+  "jsQsiluAChanged": {
+   "qswigluLoad": "E_UNSUPPORTED",
+   "rswigluLoad": "loaded",
+   "reluLoad": "loaded",
+   "selfTestFailures": 3
+  },
+  "jsQsiluF32Variants": {
+   "referenceInputs": 1000011,
+   "probeInputs": 4128,
+   "variants": 15,
+   "missed": 0,
+   "equivalentNames": [
+    "canonical (control)",
+    "rounding x left out"
+   ],
+   "minProbeHitsOfDiffering": 1,
+   "byVariant": {
+    "canonical (control)": {
+     "refInputsDiffer": 0,
+     "probeInputsDiffer": 0,
+     "qswigluLoad": "loaded",
+     "ok": true
+    },
+    "a +1 ulp": {
+     "refInputsDiffer": 55339,
+     "probeInputsDiffer": 897,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "a -1 ulp": {
+     "refInputsDiffer": 226596,
+     "probeInputsDiffer": 931,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "a in double": {
+     "refInputsDiffer": 81,
+     "probeInputsDiffer": 10,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "2 +1 ulp": {
+     "refInputsDiffer": 491352,
+     "probeInputsDiffer": 1620,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "2 -1 ulp": {
+     "refInputsDiffer": 439800,
+     "probeInputsDiffer": 918,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "rounding x left out": {
+     "refInputsDiffer": 0,
+     "probeInputsDiffer": 0,
+     "qswigluLoad": "loaded",
+     "ok": true
+    },
+    "rounding D.mulA left out": {
+     "refInputsDiffer": 18836,
+     "probeInputsDiffer": 282,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "rounding D.mulT left out": {
+     "refInputsDiffer": 4045,
+     "probeInputsDiffer": 122,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "rounding D.add left out": {
+     "refInputsDiffer": 39980,
+     "probeInputsDiffer": 543,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "rounding R.div left out": {
+     "refInputsDiffer": 3116,
+     "probeInputsDiffer": 106,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "rounding y left out": {
+     "refInputsDiffer": 135599,
+     "probeInputsDiffer": 1188,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "no guard": {
+     "refInputsDiffer": 170929,
+     "probeInputsDiffer": 62,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "max instead of select": {
+     "refInputsDiffer": 1,
+     "probeInputsDiffer": 1,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    },
+    "double QSiLU rounded once": {
+     "refInputsDiffer": 67401,
+     "probeInputsDiffer": 977,
+     "qswigluLoad": "E_UNSUPPORTED",
+     "ok": true
+    }
+   }
+  },
+  "pass": true
+ },
+ "defaultKind": {
+  "schemaDefault": "qswiglu",
+  "schemaEnum": [
+   "relu",
+   "swiglu",
+   "rswiglu",
+   "qswiglu"
+  ],
+  "jsEmbeddedDefault": "qswiglu",
+  "jsDefaultConst": "qswiglu",
+  "jsEmbeddedUpToDate": true,
+  "cHeaderUpToDate": true,
+  "cCompiled": {
+   "neon": {
+    "ffnKind": "qswiglu",
+    "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+    "mlpAct": "relu",
+    "mlpActs": [
+     "relu",
+     "rsilu",
+     "qsilu",
+     "tanh"
+    ],
+    "normKinds": [
+     "layernorm",
+     "rmsnorm"
+    ],
+    "normBiasDefault": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    },
+    "normBiasOffRefused": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    }
+   },
+   "port": {
+    "ffnKind": "qswiglu",
+    "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+    "mlpAct": "relu",
+    "mlpActs": [
+     "relu",
+     "rsilu",
+     "qsilu",
+     "tanh"
+    ],
+    "normKinds": [
+     "layernorm",
+     "rmsnorm"
+    ],
+    "normBiasDefault": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    },
+    "normBiasOffRefused": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    }
+   }
+  },
+  "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+  "genRandomKinds": [
+   "relu",
+   "swiglu",
+   "rswiglu",
+   "qswiglu"
+  ],
+  "jsBuildModelWrites": {
+   "kind": "qswiglu",
+   "hidden": 3,
+   "bias": true
+  },
+  "files": {
+   "models": 13,
+   "variants": 19,
+   "noFfn": 6
+  },
+  "js": {
+   "values": 1338816,
+   "diff": 0,
+   "structure": 0,
+   "errors": 0,
+   "modelIdDiff": 0,
+   "exit": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "kinds": [
+    "qswiglu"
+   ]
+  },
+  "c": {
+   "neon": {
+    "values": 1338816,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "modelIdDiff": 0,
+    "exit": 0
+   },
+   "port": {
+    "values": 1338816,
+    "diff": 0,
+    "structure": 0,
+    "errors": 0,
+    "modelIdDiff": 0,
+    "exit": 0
+   }
+  },
+  "addon": {
+   "models": 19,
+   "values": 20401,
+   "diff": 0,
+   "kinds": [
+    "qswiglu"
+   ],
+   "modelIdDiff": 0,
+   "errors": 0
+  },
+  "python": {
+   "specDefault": "qswiglu",
+   "packageDefault": "qswiglu",
+   "ffnKinds": [
+    "relu",
+    "swiglu",
+    "rswiglu",
+    "qswiglu"
+   ],
+   "schemaDefault": "qswiglu",
+   "schemaEnum": [
+    "relu",
+    "swiglu",
+    "rswiglu",
+    "qswiglu"
+   ],
+   "writeModel_noKind": {
+    "ffn": {
+     "kind": "qswiglu",
+     "hidden": 85,
+     "bias": true
+    },
+    "producer": "nnx-tfm 1.7.0",
+    "modelIdSame": true
+   },
+   "writeModel_noFfn": {
+    "ffn": {
+     "kind": "qswiglu",
+     "hidden": 85,
+     "bias": true
+    },
+    "producer": "nnx-tfm 1.7.0",
+    "modelIdSame": true
+   },
+   "pairs": [
+    {
+     "a": "m500.json",
+     "b": "m500.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m537.json",
+     "b": "m537.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m537.json",
+     "b": "m537.noffn.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m552.json",
+     "b": "m552.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m552.json",
+     "b": "m552.noffn.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m566.json",
+     "b": "m566.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 153,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 153,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m573.json",
+     "b": "m573.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 153,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 153,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m573.json",
+     "b": "m573.noffn.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 153,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 153,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m606.json",
+     "b": "m606.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 6,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 6,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m609.json",
+     "b": "m609.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m610.json",
+     "b": "m610.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 756,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 756,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m610.json",
+     "b": "m610.noffn.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 756,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 756,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m611.json",
+     "b": "m611.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 2646,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 2646,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m611.json",
+     "b": "m611.noffn.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 2646,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 2646,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m623.json",
+     "b": "m623.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 15,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m490.json",
+     "b": "m490.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 63,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m494.json",
+     "b": "m494.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 135,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 135,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m494.json",
+     "b": "m494.noffn.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 135,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 135,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    },
+    {
+     "a": "m491.json",
+     "b": "m491.nokind.json",
+     "kindA": "qswiglu",
+     "kindB": "qswiglu",
+     "canonSame": true,
+     "modelIdSame": true,
+     "f32": {
+      "values": 192,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     },
+     "emu": {
+      "values": 192,
+      "differ": 0,
+      "kindModel": "qswiglu"
+     }
+    }
+   ],
+   "checkQsiluConsts": {
+    "a+1ulp": "E_UNSUPPORTED",
+    "a-1ulp": "E_UNSUPPORTED",
+    "aFloat32": "E_UNSUPPORTED",
+    "guard1e5": "E_UNSUPPORTED",
+    "control": "ok"
+   },
+   "pass": true
+  },
+  "singleSource": true,
+  "noKindFiles": true,
+  "pass": true
+ },
+ "seconds": 30,
+ "skippedParts": [],
+ "pass": true
+}

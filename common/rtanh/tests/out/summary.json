@@ -1,0 +1,13 @@
+{
+ "remez": true,
+ "literals": true,
+ "parity": true,
+ "js_global": true,
+ "accuracy": true,
+ "accuracy_f32": true,
+ "torch": true,
+ "proto_identity": "not run",
+ "proof": true,
+ "all_passed": true,
+ "note": "only the tests run by this invocation count; 'not run' = skipped now (an older output file may exist)"
+}

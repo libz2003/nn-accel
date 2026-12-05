@@ -1,0 +1,54 @@
+{
+ "date": "2026-11-26T18:32:49.494Z",
+ "node": "v26.7.0",
+ "v8": "14.6.202.34-node.28",
+ "rounds": 15,
+ "reps_per_round": 500,
+ "load1_before_after": [
+  4.6,
+  4.6
+ ],
+ "ns_per_element": {
+  "MLP step rtanh (act + y + Float32Array z)": {
+   "median": 3.86,
+   "min": 3.856,
+   "max": 3.879
+  },
+  "MLP step relu": {
+   "median": 0.547,
+   "min": 0.508,
+   "max": 0.57
+  },
+  "MLP step rsilu": {
+   "median": 1.302,
+   "min": 1.288,
+   "max": 1.914
+  },
+  "MLP step qsilu": {
+   "median": 0.884,
+   "min": 0.824,
+   "max": 0.951
+  },
+  "rtanh (double, loop)": {
+   "median": 3.745,
+   "min": 3.74,
+   "max": 3.765
+  },
+  "rtanhArray": {
+   "median": 4.328,
+   "min": 4.323,
+   "max": 4.995
+  },
+  "rtanhStoreF32": {
+   "median": 4.374,
+   "min": 4.369,
+   "max": 4.389
+  },
+  "[reference] Math.tanh (loop)": {
+   "median": 4.786,
+   "min": 4.749,
+   "max": 4.895
+  }
+ },
+ "note": "4096 elements, x uniform in [-6, 6]; interleaved rounds, starting kernel rotates; not niced; preliminary unless the load was low"
+}

@@ -1,0 +1,103 @@
+{
+ "nets": 283,
+ "refused": [],
+ "prepErrors": [],
+ "runExit": 0,
+ "b": {
+  "items": 730,
+  "values": 2645502556,
+  "diff": 0,
+  "traces": 14798,
+  "traceDiff": 0,
+  "structure": 0,
+  "errors": 0,
+  "modelIdDiff": 0,
+  "bad": [],
+  "perVariant": {
+   "trace": {
+    "items": 283,
+    "values": 6461194,
+    "diff": 0,
+    "traces": 14798,
+    "traceDiff": 0
+   },
+   "neon": {
+    "items": 443,
+    "values": 1319520681,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0
+   },
+   "port": {
+    "items": 443,
+    "values": 1319520681,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0
+   }
+  }
+ },
+ "f": {
+  "play": {
+   "contexts": 400,
+   "rows": 1116,
+   "values": 3710832,
+   "diff": 0,
+   "traces": 2632,
+   "traceDiff": 0
+  },
+  "rt25": {
+   "contexts": 400,
+   "rows": 1116,
+   "values": 3710832,
+   "diff": 0,
+   "traces": 2632,
+   "traceDiff": 0
+  },
+  "rt02": {
+   "contexts": 400,
+   "rows": 1116,
+   "values": 3710832,
+   "diff": 0,
+   "traces": 2632,
+   "traceDiff": 0
+  },
+  "bid": {
+   "contexts": 300,
+   "rows": 3450,
+   "values": 1757700,
+   "diff": 0,
+   "traces": 7200,
+   "traceDiff": 0
+  }
+ },
+ "d": {
+  "nets": 270,
+  "kvNets": 59,
+  "mlpNets": 211,
+  "rows": 2992054,
+  "diff": 0,
+  "condRows": 61504,
+  "condDiff": 0,
+  "skipped": [],
+  "meanPoolNotSupported": 9,
+  "unavailable": null,
+  "netsWithDiff": []
+ },
+ "prepSeconds": 14.466,
+ "runSeconds": 117.27,
+ "seconds": 136,
+ "positions": {
+  "plays": 8336,
+  "playRows": 27720,
+  "bids": 2033,
+  "bidRows": 17225,
+  "trumps": 2033
+ },
+ "tmp": {
+  "tasks": 48,
+  "inputMB": 3121,
+  "peakMB": 5905
+ },
+ "pass": true
+}

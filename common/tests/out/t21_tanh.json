@@ -1,0 +1,1975 @@
+{
+ "version": "1.7.0",
+ "ref": "1.5.1",
+ "rosetta": true,
+ "act": {
+  "inputs": 13421308,
+  "js": {
+   "goldenModel": "golden-mlp-tanh",
+   "mlpCallsRtanhJs": true,
+   "ownVsRtanhJs": {
+    "values": 13421308,
+    "diff": 0
+   },
+   "arrayVsScalar": {
+    "values": 13421308,
+    "diff": 0
+   },
+   "storeF32VsZ": {
+    "values": 13421308,
+    "diff": 0
+   }
+  },
+  "c": {
+   "neon_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "neon_h64": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "neon_h13": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_h13": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "neon_O0_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_O0_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "neon_O2_generic_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "contract_on_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "contract_fast_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_contract_fast_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "trace_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "trace_port_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "unsafe_assoc_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "unsafe_recip_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "unsafe_afn_nsz_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "unsafe_port_assoc_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "x86_64_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "x86_64_O0_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "x86_64_fma_fast_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "x86_64_fpfast_h85": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   }
+  },
+  "cOtherActs": {
+   "neon_relu": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "neon_rsilu": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "neon_qsilu": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_relu": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_rsilu": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   },
+   "port_qsilu": {
+    "y": {
+     "values": 13421308,
+     "diff": 0
+    },
+    "z": {
+     "values": 13421308,
+     "diff": 0
+    }
+   }
+  },
+  "torch": {
+   "act64": {
+    "values": 13421308,
+    "diff": 0
+   },
+   "ref": {
+    "values": 13421308,
+    "diff": 0
+   },
+   "emuZ": {
+    "values": 13421308,
+    "diff": 0
+   },
+   "refStore": {
+    "values": 13421308,
+    "diff": 0
+   },
+   "act32VsTorchTanh": 0,
+   "bwdVsNumpy": 0,
+   "f32TrainingZDiffersFromSpec": 156981,
+   "info": {
+    "n": 13421308,
+    "torch": "2.13.0"
+   }
+  },
+  "coverage": {
+   "yNaN": 517,
+   "yByThreshold": 1151978,
+   "clampActs": 205121,
+   "ySubnormal": 27310,
+   "yNegZero": 2,
+   "zSubnormal": 22956,
+   "zOneBelowOne": 6835352
+  },
+  "pass": true,
+  "seconds": 15.417
+ },
+ "models": {
+  "models": 73,
+  "byGroup": {
+   "random": 40,
+   "wizardSize": 8,
+   "stress": 18,
+   "wide": 6,
+   "zexp": 1
+  },
+  "zexp": {
+   "units": 256,
+   "maxDistUlp": 1,
+   "sumsExact": 256
+  },
+  "js": {
+   "rows": 2817,
+   "refDiff": 0,
+   "listDiff": 0,
+   "batchCalls": 52902,
+   "batchRowDiff": 0,
+   "batchListDiff": 0,
+   "emptyListWrote": 0,
+   "traceBatchDiff": 0,
+   "paths": {
+    "sparse": 175152,
+    "dense": 392370,
+    "fix0": 336937,
+    "union": 64758,
+    "rows": 134400
+   },
+   "tanhSums": {
+    "sums": 228231,
+    "aboveC": 6006,
+    "clampActs": 15
+   },
+   "pass": true
+  },
+  "c": {
+   "items": 146,
+   "jsNoTrace": {
+    "values": 3645429,
+    "diff": 0
+   },
+   "variants": {
+    "neon": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "port": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "neon_O0": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "port_O0": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "neon_O2_generic": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "contract_on": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "contract_fast": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "port_contract_fast": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_port": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_O0": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_assoc": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_recip": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_afn_nsz": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "unsafe_port_assoc": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_unsafe_assoc": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "trace_unsafe_recip": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_union": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_rows": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_union_port": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_rows_port": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_union_trace": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "mb_rows_trace": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "asan": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "asan_port": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "asan_trace": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_trace": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_fma_fast": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_O0": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_fpfast": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 0,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    },
+    "x86_64_fpfast_trace": {
+     "values": 3645429,
+     "diff": 0,
+     "traces": 73242,
+     "traceDiff": 0,
+     "structure": 0,
+     "errors": 0,
+     "exit": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "bad": []
+    }
+   },
+   "negative": {
+    "break29": {
+     "traceDiff": 43108,
+     "diff": 2898,
+     "errors": 0,
+     "caught": true
+    },
+    "gate_nobarrier_fast": {
+     "traceDiff": 0,
+     "diff": 2691,
+     "errors": 0,
+     "caught": true
+    },
+    "gate_nobarrier_fast_port": {
+     "traceDiff": 0,
+     "diff": 2691,
+     "errors": 0,
+     "caught": true
+    }
+   },
+   "pass": true
+  },
+  "addon": {
+   "models": 73,
+   "rows": 11268,
+   "diff": 0,
+   "traceDiff": 0,
+   "infoAct": [
+    "tanh"
+   ],
+   "pass": true
+  },
+  "torch": {
+   "py": {
+    "models": 73,
+    "actTanh": 73,
+    "roundTripSame": 73,
+    "errors": []
+   },
+   "ordDiff": 0,
+   "emuBitDiff": 0,
+   "emuGateFail": 0,
+   "f32GateFail": 0,
+   "f32Compared": 164598,
+   "values": 270663,
+   "sizeErrors": 0,
+   "train": {
+    "loss0": 1.0540539026260376,
+    "loss40": 0.5672441720962524,
+    "gradsFinite": true,
+    "gradcheck": true,
+    "gradgradcheck": true,
+    "mps": {
+     "forwardMaxDiff": 6.705522537231445e-8,
+     "afterStepParamMaxDiff": 1.4901161193847656e-8
+    },
+    "compile": {
+     "maxDiff": 0,
+     "f64BitsDiffer": 0
+    },
+    "pass": true
+   },
+   "pass": true
+  },
+  "pass": true,
+  "seconds": 29.839
+ },
+ "before151": {
+  "refSha256": {
+   "infer/js/tfm.js": "885c0e78c04de5426a1de29b622b585cdf73d109cc13938a5c92da1f3c747fba",
+   "common/spec/golden/golden.json": "e586f409327fd58a31c63f48ecdff03a769dfdf9a359ad59a4d664e016e61353",
+   "infer/c/nnx_golden.h": "e0107159812421b825f3cc3721181919722a3e96776e225b614b90a7173fbd5e"
+  },
+  "oldVersions": {
+   "js": "1.5.1",
+   "c": "1.5.1"
+  },
+  "js": {
+   "models": 72,
+   "byAct": {
+    "qsilu": 27,
+    "relu": 18,
+    "rsilu": 27
+   },
+   "rows": 2808,
+   "outDiff": 0,
+   "listDiff": 0,
+   "batchDiff": 0,
+   "traceDiff": 0,
+   "pass": true
+  },
+  "c": {
+   "now": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 73008,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "nowNeon": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "nowPort": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "old": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 73008,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "oldNeon": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "oldPort": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "pass": true
+  },
+  "written": {
+   "rewrite": {
+    "files": 72,
+    "producers": [
+     "nnx-tfm 1.7.0"
+    ],
+    "errors": []
+   },
+   "jsFiles": 72,
+   "jsDiff": 0,
+   "jsErrors": [],
+   "cOld": {
+    "values": 2912013,
+    "diff": 0,
+    "traces": 0,
+    "traceDiff": 0,
+    "structure": 0,
+    "errors": 0,
+    "exit": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "bad": []
+   },
+   "pass": true
+  },
+  "torch": {
+   "versions": [
+    "1.7.0",
+    "1.5.1",
+    "1.5.1"
+   ],
+   "errors": [],
+   "tensorsDiffer": 0,
+   "producersWritten": [
+    "nnx-tfm 1.7.0"
+   ],
+   "values": 643383,
+   "diffOld": 0,
+   "diffOldWritten": 0,
+   "sizeErrors": 0,
+   "pass": true
+  },
+  "golden": {
+   "old": 9,
+   "now": 10,
+   "prefixSame": true,
+   "jsPrefixSame": true,
+   "cBlocksOld": 9,
+   "cBlocksNow": 10,
+   "cPrefixSame": true,
+   "firstSha256Same": true,
+   "selfTest": 0,
+   "added": [
+    "golden-mlp-tanh"
+   ],
+   "pass": true
+  },
+  "oldReaders": {
+   "js": {
+    "code": "E_VALUE",
+    "path": "act"
+   },
+   "python": {
+    "code": "E_VALUE",
+    "path": "act",
+    "version": "1.5.1"
+   },
+   "c": {
+    "code": "E_VALUE",
+    "path": "act"
+   },
+   "pass": true
+  },
+  "pass": true,
+  "seconds": 18.16
+ },
+ "negativeControls": {
+  "c": {
+   "gate_nobarrier_fast": {
+    "selftest": 285,
+    "kprobe": 282,
+    "kprobeGroups": 10048,
+    "tanhGroup": true
+   },
+   "gate_nobarrier_fast_port": {
+    "selftest": 212,
+    "kprobe": 209,
+    "kprobeGroups": 10048,
+    "tanhGroup": true
+   },
+   "break29": {
+    "selftest": 63,
+    "kprobe": 63,
+    "kprobeGroups": 8192,
+    "tanhGroup": true
+   },
+   "gate_nobarrier_off": {
+    "selftest": 0,
+    "kprobe": 0,
+    "kprobeGroups": 0,
+    "tanhGroup": false
+   },
+   "neon": {
+    "selftest": 0,
+    "kprobe": 0,
+    "kprobeGroups": 0,
+    "tanhGroup": false
+   },
+   "port": {
+    "selftest": 0,
+    "kprobe": 0,
+    "kprobeGroups": 0,
+    "tanhGroup": false
+   }
+  },
+  "js": {
+   "rtanhRoundedF32": {
+    "tanhMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "rtanhMissing": {
+    "tanhMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "rtanhMathTanh": {
+    "tanhMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "coeffsQ10Changed": {
+    "tanhMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "coeffsCChanged": {
+    "tanhMlpLoad": "E_UNSUPPORTED",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 1
+   },
+   "unpatched": {
+    "tanhMlpLoad": "loaded",
+    "reluLoad": "loaded",
+    "rsiluLoad": "loaded",
+    "qsiluLoad": "loaded",
+    "qswigluLoad": "loaded",
+    "selfTestFailures": 0
+   },
+   "mutants": {
+    "referenceInputs": 13421308,
+    "probeInputs": 4160,
+    "variants": 65,
+    "controls": 5,
+    "missed": 0,
+    "byVariant": {
+     "canonical (control)": {
+      "control": true,
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "tanhMlpLoad": "loaded",
+      "ok": true
+     },
+     "c +1 ulp (control)": {
+      "control": true,
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "tanhMlpLoad": "loaded",
+      "ok": true
+     },
+     "c -1 ulp (control)": {
+      "control": true,
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "tanhMlpLoad": "loaded",
+      "ok": true
+     },
+     "a >= c (control)": {
+      "control": true,
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "tanhMlpLoad": "loaded",
+      "ok": true
+     },
+     "s = |x| * |x| (control)": {
+      "control": true,
+      "refInputsDiffer": 0,
+      "probeInputsDiffer": 0,
+      "tanhMlpLoad": "loaded",
+      "ok": true
+     },
+     "p0 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1905,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p0 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1024,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p1 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 293,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p1 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 346,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p2 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 184,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p2 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 156,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p3 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 215,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p3 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 158,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p4 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 272,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p4 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 284,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p5 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 253,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p5 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 234,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p6 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 92,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p6 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 106,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p7 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 32,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p7 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 26,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p8 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 10,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p8 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 6,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p9 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": 300,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "p9 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": 277,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q0 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1765,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q0 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 943,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q1 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 253,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q1 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 269,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q2 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 258,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q2 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 344,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q3 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 115,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q3 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 246,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q4 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 413,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q4 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 386,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q5 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 268,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q5 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 223,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q6 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 214,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q6 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 186,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q7 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 60,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q7 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 54,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q8 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 15,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q8 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 17,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q9 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 4,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q9 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 5,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q10 +1 ulp": {
+      "control": false,
+      "refInputsDiffer": 19,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "q10 -1 ulp": {
+      "control": false,
+      "refInputsDiffer": 28,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "P Horner fused": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 897,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "Q Horner fused": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1040,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "P by Estrin": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1610,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "Q by Estrin": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1868,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "x * (P / Q)": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1497,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "(x * P) * (1 / Q)": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 1039,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "no clamp": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 9,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "clamp NaN -> 1": {
+      "control": false,
+      "refInputsDiffer": 517,
+      "probeInputsDiffer": 1,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "no |x| > c branch": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 254,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "result in float32": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 3875,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "subnormal x flushed to 0": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 3,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "Math.tanh": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 2529,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "threshold 19": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "threshold 19.5": {
+      "control": false,
+      "refInputsDiffer": ">= 1000",
+      "probeInputsDiffer": 5,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "threshold c - 2^-30": {
+      "control": false,
+      "refInputsDiffer": 294,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "threshold c + 2^-30": {
+      "control": false,
+      "refInputsDiffer": 262,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "threshold c - 11 ulp": {
+      "control": false,
+      "refInputsDiffer": 4,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     },
+     "threshold c + 17 ulp": {
+      "control": false,
+      "refInputsDiffer": 4,
+      "probeInputsDiffer": 2,
+      "tanhMlpLoad": "E_UNSUPPORTED",
+      "ok": true
+     }
+    }
+   },
+   "withoutRtanhJs": {
+    "threw": true,
+    "message": "nnx-tfm: needs crexp.js, rsilu.js, qsilu.js, rtanh.js and sha256.js loaded first",
+    "withAll": true
+   }
+  },
+  "cPatched": {
+   "control": {
+    "selftest": 0,
+    "kprobeGroups": 0,
+    "tanhGroup": false,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "control_port": {
+    "selftest": 0,
+    "kprobeGroups": 0,
+    "tanhGroup": false,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "fmaP": {
+    "selftest": 137,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "fmaP_port": {
+    "selftest": 102,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "fmaQ": {
+    "selftest": 186,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "fmaQ_port": {
+    "selftest": 139,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "thr19": {
+    "selftest": 7,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "thr19_port": {
+    "selftest": 5,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "loaded",
+     "m41.json": "loaded",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "q10Plus1ulp": {
+    "selftest": 10,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "E_UNSUPPORTED",
+     "m41.json": "E_UNSUPPORTED",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   },
+   "q10Plus1ulp_port": {
+    "selftest": 8,
+    "kprobeGroups": 8192,
+    "tanhGroup": true,
+    "load": {
+     "m40.json": "E_UNSUPPORTED",
+     "m41.json": "E_UNSUPPORTED",
+     "relu": "loaded",
+     "rsilu": "loaded",
+     "qsilu": "loaded"
+    }
+   }
+  },
+  "python": {
+   "constOk": "ok",
+   "constCPlus": "E_UNSUPPORTED",
+   "constCMinus": "E_UNSUPPORTED",
+   "constP9Plus": "E_UNSUPPORTED",
+   "constQ10Plus": "E_UNSUPPORTED",
+   "constQ1F32": "E_UNSUPPORTED",
+   "constQ10Missing": "E_UNSUPPORTED",
+   "jsonOk": "ok",
+   "readTanhBadJson": "E_UNSUPPORTED",
+   "readReluBadJson": "ok",
+   "writeTanhBadJson": "E_UNSUPPORTED",
+   "writeTanhBadJsonWroteNothing": true,
+   "readTanhGood": "ok",
+   "writeTanhGood": "ok",
+   "writeTanhGoodWrote": true,
+   "rtanhModuleBad": {
+    "code": "E_UNSUPPORTED",
+    "msg": "E_UNSUPPORTED: rtanh constants differ from the tanh definition (DESIGN.md §2.7)"
+   },
+   "pass": true
+  },
+  "pass": true,
+  "seconds": 21.411
+ },
+ "format": {
+  "schema": {
+   "enum": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "default": "relu"
+  },
+  "jsEmbedded": {
+   "enum": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "default": "relu"
+  },
+  "cCompiled": {
+   "neon": {
+    "ffnKind": "qswiglu",
+    "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+    "mlpAct": "relu",
+    "mlpActs": [
+     "relu",
+     "rsilu",
+     "qsilu",
+     "tanh"
+    ],
+    "normKinds": [
+     "layernorm",
+     "rmsnorm"
+    ],
+    "normBiasDefault": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    },
+    "normBiasOffRefused": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    }
+   },
+   "port": {
+    "ffnKind": "qswiglu",
+    "schemaSha256": "3d2027da2bd26ed19a55aec125a0cf4ef688e867c25085477d05f1eb58f7a288",
+    "mlpAct": "relu",
+    "mlpActs": [
+     "relu",
+     "rsilu",
+     "qsilu",
+     "tanh"
+    ],
+    "normKinds": [
+     "layernorm",
+     "rmsnorm"
+    ],
+    "normBiasDefault": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    },
+    "normBiasOffRefused": {
+     "layernorm": 1,
+     "rmsnorm": 0
+    }
+   }
+  },
+  "genRandom": [
+   "relu",
+   "rsilu",
+   "qsilu",
+   "tanh"
+  ],
+  "python": {
+   "specActs": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "specDefault": "relu",
+   "pkgActs": [
+    "relu",
+    "rsilu",
+    "qsilu",
+    "tanh"
+   ],
+   "pkgDefault": "relu",
+   "version": "1.7.0",
+   "specVersion": "1.7.0",
+   "writeTanh": {
+    "act": "tanh",
+    "producer": "nnx-tfm 1.7.0"
+   }
+  },
+  "cEnums": {
+   "actTanh": true,
+   "groups": 14,
+   "tanhBit": 13,
+   "qsiludBit": 10
+  },
+  "upToDate": {
+   "schemaJs": true,
+   "schemaC": true,
+   "golden": true,
+   "goldenC": true,
+   "probe": true,
+   "bundle": true
+  },
+  "versions": {
+   "js": "1.7.0",
+   "python": "1.7.0",
+   "pythonSpec": "1.7.0",
+   "c": "1.7.0",
+   "addon": "1.7.0"
+  },
+  "jsBuildModelTanh": "tanh",
+  "inspect": {
+   "exit": 0,
+   "act": "tanh"
+  },
+  "t1Cases": [
+   [
+    "v-mt",
+    "ok"
+   ],
+   [
+    "t01",
+    "E_VALUE"
+   ],
+   [
+    "t02",
+    "E_VALUE"
+   ],
+   [
+    "t03",
+    "E_VALUE"
+   ]
+  ],
+  "rtanhJson": {
+   "sha256": "052044aec4e80bbe17eeb30d9f8b701486b6234edf267b4322ab5c144e1cd859",
+   "coeffsEqualJsonHex": true
+  },
+  "pass": true,
+  "seconds": 0.844
+ },
+ "seconds": 86,
+ "pass": true
+}

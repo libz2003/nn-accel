@@ -1,0 +1,169 @@
+// bwd_mm (tiled backward path, DESIGN-metal.md §3.4; step 2), register form: y[rows, @P@_NO] = A W with A = a[rows, @P@_K] and
+// W [@P@_K, @P@_NO] row-major (NOT transposed: the backward multiplies by the weight itself: dy W2, du W1, dx_mid Wproj, dqkv
+// Wqkv). Grid x = row groups of @P@_M rows, y = column blocks of @P@_CT 8x8 tiles. Each simdgroup owns @P@_RS = 8 @P@_RA rows;
+// A and W tiles straight from device memory, accumulators in registers; no threadgroup memory, no barrier.
+// Epilogue GBWD (dhid = dy W2 -> gate backward): the output tile is dhid; u is read at the same columns (a half) and h + columns
+// (c half); writes du [rows, F1] (and hid when HOUT, dhid when DHID). Otherwise y [rows, @P@_NO].
+kernel void @K@(
+    device const float* a [[buffer(@B@)]],
+    device const float* w [[buffer(@B@)]],
+//@if GBWD
+    device const float* u [[buffer(@B@)]],
+    device float* du [[buffer(@B@)]],
+//@if HOUT
+    device float* hid [[buffer(@B@)]],
+//@endif
+//@if DHID
+    device float* dhid [[buffer(@B@)]],
+//@endif
+//@else
+    device float* y [[buffer(@B@)]],
+//@endif
+    constant long* rp [[buffer(@B@)]],
+//@if MUT_BWD_SKIP_LAST
+    uint2 ntg [[threadgroups_per_grid]],
+//@endif
+    uint2 tgp [[threadgroup_position_in_grid]],
+    uint sgid [[simdgroup_index_in_threadgroup]],
+    uint lane [[thread_index_in_simdgroup]])
+{
+//@if MUT_BWD_SKIP_LAST
+  if (tgp.x + 1 == ntg.x) { return; }
+//@endif
+  const long nrows = rp[NNX_RP_N];
+  const long rs0 = long(tgp.x) * @P@_M + long(sgid) * @P@_RS;
+  if (rs0 >= nrows) { return; }
+  const uint fr = nnx_frag_row(lane), fc = nnx_frag_col(lane);
+  const uint cb = tgp.y;
+
+  simdgroup_float8x8 acc[@P@_RA * @P@_CT];
+  _Pragma("clang loop unroll(full)")
+  for (uint j = 0; j < @P@_CT; ++j) {
+    _Pragma("clang loop unroll(full)")
+    for (uint i = 0; i < @P@_RA; ++i) { acc[i * @P@_CT + j] = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f); }
+  }
+//@if BLK
+  // step 3 (decisions S3-1 (2)): the blocked sum. blk holds r_j, the chain of the current block (block 1 from the start value
+  // +0 now in acc, every later block from +0); acc holds S (S := r_1 at the end of block 1, then S := fl(S + r_j)).
+  const simdgroup_float8x8 bz = make_filled_simdgroup_matrix<float, NNX_MMA, NNX_MMA>(0.0f);
+  simdgroup_float8x8 blk[@P@_RA * @P@_CT];
+  _Pragma("clang loop unroll(full)")
+  for (uint t = 0; t < @P@_RA * @P@_CT; ++t) { blk[t] = acc[t]; }
+//@endif
+  for (uint k = 0; k < @P@_KT; ++k) {          // a runtime loop: the reduction can be long
+//@if BLK
+    const uint bk = k * NNX_MMA;                                                // the first column of this step's 8
+    const bool bend = k + 1 == @P@_KT || (bk + NNX_MMA) % @P@_BLK == 0;          // this step ends a block
+//@if MUT_BLK_NONE
+    const bool bskip = bk + NNX_MMA == @P@_BLK && k + 1 < @P@_KT;               // mutant: block 1's last tile in no block
+//@endif
+//@if MUT_BLK_OVERLAP
+    const bool bdup = bk + NNX_MMA == @P@_BLK && k + 1 < @P@_KT;                // mutant: block 1's last tile in block 2 too
+    simdgroup_float8x8 tp[@P@_RA * @P@_CT];
+    _Pragma("clang loop unroll(full)")
+    for (uint t = 0; t < @P@_RA * @P@_CT; ++t) { tp[t] = bz; }
+//@endif
+//@endif
+    simdgroup_float8x8 at[@P@_RA];
+    _Pragma("clang loop unroll(full)")
+    for (uint i = 0; i < @P@_RA; ++i) {
+      at[i] = nnx_frag_a(a, rs0 + i * NNX_MMA, nrows, @P@_K, k * NNX_MMA, @P@_K, fr, fc, 0.0f);
+    }
+    _Pragma("clang loop unroll(full)")
+    for (uint j = 0; j < @P@_CT; ++j) {
+      const uint n0 = (cb * @P@_CT + j) * NNX_MMA;
+      if (n0 < @P@_NO) {
+        const simdgroup_float8x8 b = nnx_frag_w(w, k * NNX_MMA, n0, @P@_K, @P@_NO, fr, fc);
+//@if !BLK
+        _Pragma("clang loop unroll(full)")
+        for (uint i = 0; i < @P@_RA; ++i) { simdgroup_multiply_accumulate(acc[i * @P@_CT + j], at[i], b, acc[i * @P@_CT + j]); }
+//@else
+        _Pragma("clang loop unroll(full)")
+        for (uint i = 0; i < @P@_RA; ++i) {
+//@if MUT_BLK_NONE
+          if (bskip) { continue; }
+//@endif
+          simdgroup_multiply_accumulate(blk[i * @P@_CT + j], at[i], b, blk[i * @P@_CT + j]);
+//@if MUT_BLK_OVERLAP
+          if (bdup) { simdgroup_multiply_accumulate(tp[i * @P@_CT + j], at[i], b, bz); }
+//@endif
+        }
+//@endif
+      }
+    }
+//@if BLK
+    if (bend) {                                     // block end: S := r_1 (block 1) or S := fl(S + r_j) (block j >= 2); r := +0
+      const bool bfirst = bk < @P@_BLK;
+      bool badd = !bfirst;
+//@if MUT_BLK_DROP_ONE
+      badd = badd && !(bk < @P@_BLK + @P@_BLK);     // mutant: r_2 is not added
+//@endif
+//@if MUT_BLK_DROP_LAST
+      badd = badd && k + 1 != @P@_KT;               // mutant: the last block is not added
+//@endif
+      _Pragma("clang loop unroll(full)")
+      for (uint t = 0; t < @P@_RA * @P@_CT; ++t) {
+        if (bfirst) {
+          acc[t] = blk[t];
+        } else if (badd) {
+          for (uint e = 0; e < 2; ++e) {
+            acc[t].thread_elements()[e] = acc[t].thread_elements()[e] + blk[t].thread_elements()[e];
+          }
+        }
+        blk[t] = bz;
+//@if MUT_BLK_OVERLAP
+        if (bdup) { blk[t] = tp[t]; }
+//@endif
+      }
+    }
+//@endif
+  }
+  _Pragma("clang loop unroll(full)")
+  for (uint j = 0; j < @P@_CT; ++j) {
+    const uint n0 = (cb * @P@_CT + j) * NNX_MMA;
+    if (n0 < @P@_NO) {
+      _Pragma("clang loop unroll(full)")
+      for (uint i = 0; i < @P@_RA; ++i) {
+        const long r0i = rs0 + i * NNX_MMA;
+//@if GBWD
+//@if DHID
+        nnx_frag_store(acc[i * @P@_CT + j], dhid, r0i, nrows, @P@_NO, n0, @P@_NO, fr, fc, @P@_FSIMD);
+//@endif
+        const simdgroup_float8x8 ua = nnx_frag_a(u, r0i, nrows, NNX_FF1, n0, NNX_HID, fr, fc, 0.0f);
+//@if GATED
+        const simdgroup_float8x8 uc = nnx_frag_a(u + NNX_HID, r0i, nrows, NNX_FF1, n0, NNX_HID, fr, fc, 0.0f);
+//@endif
+        simdgroup_float8x8 ga, gc, hv;
+        _Pragma("clang loop unroll(full)")
+        for (uint e = 0; e < 2; ++e) {
+          const float av = ua.thread_elements()[e];
+//@if GATED
+          const float cv = uc.thread_elements()[e];
+//@else
+          const float cv = 0.0f;
+//@endif
+          float da, dc, h1;
+          nnx_gate_bwd(av, cv, acc[i * @P@_CT + j].thread_elements()[e], da, dc, h1);
+//@if MUT_GATE_BWD_SWAP_AC
+          ga.thread_elements()[e] = dc;
+          gc.thread_elements()[e] = da;
+//@else
+          ga.thread_elements()[e] = da;
+          gc.thread_elements()[e] = dc;
+//@endif
+          hv.thread_elements()[e] = h1;
+        }
+        nnx_frag_store(ga, du, r0i, nrows, NNX_FF1, n0, NNX_HID, fr, fc, @P@_FSIMD);
+//@if GATED
+        nnx_frag_store(gc, du + NNX_HID, r0i, nrows, NNX_FF1, n0, NNX_HID, fr, fc, @P@_FSIMD);
+//@endif
+//@if HOUT
+        nnx_frag_store(hv, hid, r0i, nrows, NNX_HID, n0, NNX_HID, fr, fc, @P@_FSIMD);
+//@endif
+//@else
+        nnx_frag_store(acc[i * @P@_CT + j], y, r0i, nrows, @P@_NO, n0, @P@_NO, fr, fc, @P@_FSIMD);
+//@endif
+      }
+    }
+  }
+}
